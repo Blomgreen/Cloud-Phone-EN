@@ -71,6 +71,10 @@ export function createToolbarActionPresentation({
       return !isWebCastSession();
     }
 
+    if (action.kind === "paste-clipboard") {
+      return !isWebCastSession();
+    }
+
     if (action.kind === "record") {
       if (!isWebCastSession() || recordBusy.value) {
         return true;

@@ -171,6 +171,30 @@ export function createToolbarActionHandlers({
     });
   }
 
+  async function handlePasteClipboard() {
+    if (!isCasting.value) {
+      return;
+    }
+
+    const viewport = castViewportRef.value;
+
+    if (!viewport?.pasteClipboardToDevice) {
+      onHint?.("Paste is not ready");
+      return;
+    }
+
+    try {
+      await viewport.pasteClipboardToDevice();
+      onHint?.("Clipboard text pasted to the phone");
+      logInfo("ui", "toolbar.paste", "Paste PC clipboard to device", {
+        deviceSerial: device.serial,
+        deviceName: device.displayName ?? device.serial,
+      });
+    } catch (error) {
+      onHint?.(getErrorMessage(error, "Paste failed"));
+    }
+  }
+
   function handleToolbarClick(action, event, { usesPressHold, isActionDisabled, toggleVolumeMenu }) {
     if (usesPressHold(action)) {
       event.preventDefault();
@@ -206,6 +230,11 @@ export function createToolbarActionHandlers({
       return;
     }
 
+    if (action.kind === "paste-clipboard") {
+      void handlePasteClipboard();
+      return;
+    }
+
     if (action.kind === "volume-menu") {
       toggleVolumeMenu();
       return;
@@ -220,6 +249,7 @@ export function createToolbarActionHandlers({
     finalizeRecordingOnCastEnd,
     handleRecordToggle,
     handleScreenshot,
+    handlePasteClipboard,
     handleInstantNavigation,
     handleVolumeSubAction,
     handlePreviewRotate,
