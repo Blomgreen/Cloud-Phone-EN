@@ -18,8 +18,23 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        release {
+            def keystoreProps = new Properties()
+            def keystorePropsFile = rootProject.file("keystore.properties")
+            if (keystorePropsFile.exists()) {
+                keystorePropsFile.withInputStream { keystoreProps.load(it) }
+            }
+            storeFile rootProject.file(keystoreProps.getProperty("storeFile", "cloud-phone-EN.keystore"))
+            storePassword keystoreProps.getProperty("storePassword")
+            keyAlias keystoreProps.getProperty("keyAlias")
+            keyPassword keystoreProps.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

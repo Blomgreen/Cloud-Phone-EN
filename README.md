@@ -291,6 +291,8 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes.
 
 Source: `frontend/android/`. Uses the same Node backend and session model as the web UI — handy on the LAN for watching device screens and driving them fullscreen from a phone.
 
+**Prebuilt release APK:** grab `Cloud-Phone-EN-v1.29.0.apk` from the [Releases page](https://github.com/Blomgreen/Cloud-Phone-EN/releases) — no Android SDK or build tools needed; sideload it and point it at the same backend (default port `3000`).
+
 ### Connect & sign in
 
 - First launch: server **host** defaults to the LAN gateway (`.1` on the current subnet, e.g. `192.168.31.1`), **port** `3000`
@@ -523,6 +525,13 @@ More details: [backend/source/scrcpy/CLOUD_PHONE.md](backend/source/scrcpy/CLOUD
 ## Docker
 
 Configure root `.env` (`BACKEND_PORT`, `FRONTEND_PORT`, `DOCKERHUB_NAMESPACE`).
+
+**Prebuilt English images** (this fork): `ghcr.io/blomgreen/cloud-phone-backend` and `ghcr.io/blomgreen/cloud-phone-frontend`, tags `v1.29.0-en` and `latest`. Skip building locally:
+
+```bash
+cd docker-cloud-phone
+DOCKERHUB_NAMESPACE=ghcr.io/blomgreen IMAGE_TAG=v1.29.0-en ./compose.sh up -d
+```
 
 ```bash
 cd docker-cloud-phone
