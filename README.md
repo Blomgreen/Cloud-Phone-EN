@@ -1,5 +1,7 @@
 <div align="center">
 
+# Setup.md for setup guide
+
 # Cloud Phone
 
 **Manage real Android devices in the browser: cast, control, files, apps, and shell — plus an Android companion app for the gallery and fullscreen cast on your phone.**
