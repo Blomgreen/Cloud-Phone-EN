@@ -69,31 +69,31 @@ const bitRateOptions = computed(() =>
 const webPcmHelp = computed(() => {
   const sdkHint =
     sdk.value > 0 && sdk.value < ANDROID_SDK_AUDIO_DUP_MIN
-      ? `本机 SDK ${sdk.value}：--audio-dup / playback 需 Android 13（SDK ${ANDROID_SDK_AUDIO_DUP_MIN}）+；未勾选复制时手机静音，仅浏览器播放。`
+      ? `This device SDK ${sdk.value}: --audio-dup / playback requires Android 13 (SDK ${ANDROID_SDK_AUDIO_DUP_MIN})+; without duplication the phone stays muted and only the browser plays audio.`
       : "";
 
   if (!props.videoDisabled) {
-    return ["Web 投屏与视频同传时使用 PCM 到浏览器。", sdkHint].filter(Boolean).join(" ");
+    return ["Web casting sends PCM to the browser alongside video.", sdkHint].filter(Boolean).join(" ");
   }
 
-  return ["仅音频模式：48 kHz 立体声 PCM 经 WebSocket 播放。", sdkHint].filter(Boolean).join(" ");
+  return ["Audio-only mode: 48 kHz stereo PCM played over WebSocket.", sdkHint].filter(Boolean).join(" ");
 });
 
 const audioDupHelp = computed(() => {
   if (!audioDupSupported.value && sdk.value > 0) {
-    return `需要 Android 13（SDK ${ANDROID_SDK_AUDIO_DUP_MIN}）及以上；本机仅浏览器出声。`;
+    return `Requires Android 13 (SDK ${ANDROID_SDK_AUDIO_DUP_MIN}) or above; only the browser will produce sound on this device.`;
   }
   if (audioDupSupported.value) {
-    return "开启后使用 playback 源，手机与浏览器同时出声；关闭则仅浏览器播放。";
+    return "When on, uses the playback source so the phone and the browser play audio together; when off, only the browser plays.";
   }
-  return "将设备播放的音频复制回扬声器（需 Android 13+ 与 playback 源）。";
+  return "Duplicates audio played on the device back to its speakers (requires Android 13+ and the playback source).";
 });
 
 const audioCodeHelp = computed(() => {
   if (props.encodersLoading) {
-    return "正在加载设备音频编码器…";
+    return "Loading the device audio encoders…";
   }
-  return "对应 --audio-code；Web 投屏以 PCM 传输，此项主要对齐桌面 scrcpy 配置。";
+  return "Maps to --audio-code; web casting transmits PCM, so this mainly aligns the desktop scrcpy configuration.";
 });
 
 watch(audioDupSupported, (supported) => {
@@ -108,24 +108,24 @@ watch(audioDupSupported, (supported) => {
 </script>
 
 <template>
-  <NCollapseItem title="音频" name="audio" :disabled="fieldsDisabled && !videoDisabled">
+  <NCollapseItem title="Audio" name="audio" :disabled="fieldsDisabled && !videoDisabled">
     <NForm size="small" label-placement="left">
-      <MirrorSettingRow label="传输说明" variant="banner" :help="webPcmHelp" />
+      <MirrorSettingRow label="Transport notes" variant="banner" :help="webPcmHelp" />
 
       <MirrorSettingRow
         v-if="!videoDisabled"
-        label="禁用音频"
-        help="对应 --no-audio；关闭后仅传输视频。"
+        label="Disable audio"
+        help="Maps to --no-audio; when off, only video is transmitted."
         variant="checkbox"
       >
         <template #control>
-          <!-- 须始终可点：fieldsDisabled 时其它项已灰，若此处也 disabled 则无法关闭「禁用音频」 -->
+          <!-- Must stay clickable: when fieldsDisabled the other fields are greyed out; if this were also disabled, "Disable audio" could never be turned back off -->
           <NSwitch v-model:value="audio.disabled" />
         </template>
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="音频复制到设备"
+        label="Duplicate audio to device"
         :help="audioDupHelp"
         variant="checkbox"
       >
@@ -138,8 +138,8 @@ watch(audioDupSupported, (supported) => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="音频源"
-        help="对应 --audio-source；output 为设备输出，playback 需 Android 13+ 且通常配合 audio-dup。"
+        label="Audio source"
+        help="Maps to --audio-source; output is the device output, playback requires Android 13+ and is usually paired with audio-dup."
       >
         <MirrorSearchableSelect
           v-model:value="audio.source"
@@ -148,7 +148,7 @@ watch(audioDupSupported, (supported) => {
         />
       </MirrorSettingRow>
 
-      <MirrorSettingRow label="音频编码" :help="audioCodeHelp">
+      <MirrorSettingRow label="Audio codec" :help="audioCodeHelp">
         <MirrorSearchableSelect
           v-model:value="audio.audioCode"
           :options="audioCodeSelectOptions"
@@ -156,7 +156,7 @@ watch(audioDupSupported, (supported) => {
         />
       </MirrorSettingRow>
 
-      <MirrorSettingRow label="比特率" help="音频编码目标比特率（kbps），影响音质与带宽。">
+      <MirrorSettingRow label="Bit rate" help="Target audio encoding bitrate (kbps); affects audio quality and bandwidth.">
         <MirrorSearchableSelect
           v-model:value="audio.bitRateKbps"
           :options="bitRateOptions"
@@ -165,8 +165,8 @@ watch(audioDupSupported, (supported) => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="缓冲 (ms)"
-        help="对应桌面 scrcpy --audio-buffer；Web 投屏当前忽略，仅保留配置项。"
+        label="Buffer (ms)"
+        help="Maps to the desktop scrcpy --audio-buffer; currently ignored by web casting, kept only as a config option."
       >
         <NInputNumber
           v-model:value="audio.bufferMs"
@@ -179,8 +179,8 @@ watch(audioDupSupported, (supported) => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="输出缓冲 (ms)"
-        help="对应 --audio-output-buffer；Web 投屏当前忽略。"
+        label="Output buffer (ms)"
+        help="Maps to --audio-output-buffer; currently ignored by web casting."
       >
         <NInputNumber
           v-model:value="audio.outputBufferMs"

@@ -1,11 +1,11 @@
-/* T-434：深色模式组件级收口。
-   只写深色作用域的修补，颜色值统一走 win-tokens.css 的 --win-* 语义 token。
-   选择器一律加 `html[data-theme="dark"]` 前缀：windows-desktop.css 在 main.js 里晚于
-   本文件导入，靠 (0,2,1) > (0,2,0) 的特异度取胜，避免依赖导入顺序。
-   —— 浅色模式不命中任何一条，不会回归。 */
+/* T-434: dark-mode component-level closure.
+      Only dark-scoped patches are written; color values go through the --win-* semantic tokens in win-tokens.css.
+      Selectors are all prefixed with html[data-theme=dark]: windows-desktop.css is imported later than
+      this file in main.js, so (0,2,1) > (0,2,0) specificity wins instead of relying on import order.
+      —— Light mode matches none of them, so there are no regressions. */
 
-/* 主题切换过渡：只过渡颜色类属性（180ms < 200ms），不做布局动画。
-   reduced-motion 下整块跳过；base.css 的 *{transition-duration:.01ms} 是第二道保险。 */
+/* Theme-switch transition: only color properties transition (180ms < 200ms); no layout animation.
+      Skipped entirely under reduced-motion; base.css's *{transition-duration:.01ms} is the second safety net. */
 @media (prefers-reduced-motion: no-preference) {
   .multi-app-desktop,
   .multi-app-desktop__wallpaper,
@@ -29,14 +29,14 @@
   }
 }
 
-/* —— 桌面壳：深色壁纸下补一圈内描边，和宿主页面（浅色面板）分开 —— */
+/* —— Desktop shell: a dark wallpaper gets an inner border ring to separate it from the host page (light panels) —— */
 html[data-theme="dark"] .multi-app-desktop {
   color-scheme: dark;
   background: var(--win-wallpaper-mid);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-/* 深色壁纸中央压一点暗角，避免大面积纯色发灰 */
+/* A subtle vignette in the middle of the dark wallpaper keeps large flat areas from looking washed out */
 html[data-theme="dark"] .multi-app-desktop__wallpaper {
   background:
     radial-gradient(circle at 50% 120%, rgba(0, 0, 0, 0.45), transparent 60%),
@@ -50,7 +50,7 @@ html[data-theme="dark"] .multi-app-desktop__wallpaper {
     );
 }
 
-/* —— 任务栏：深色玻璃 + 上边缘高光，和壁纸分层 —— */
+/* —— Taskbar: dark glass + top-edge highlight, layered against the wallpaper —— */
 html[data-theme="dark"] .win11-taskbar {
   background: var(--win-taskbar-bg);
   border-top-color: var(--win-taskbar-border);
@@ -75,7 +75,7 @@ html[data-theme="dark"] .win11-taskbar__clock.is-active {
   background: var(--win-hover-overlay);
 }
 
-/* 运行中应用的高亮：亮色主题原本靠白底，深色改用半透明白 */
+/* Running-app highlight: the light theme used a white fill; dark mode uses translucent white instead */
 html[data-theme="dark"] .win11-taskbar__app:hover {
   background: var(--win-hover-fill);
 }
@@ -90,7 +90,7 @@ html[data-theme="dark"] .win11-taskbar__app-icon {
   color: var(--win-text-control);
 }
 
-/* —— 多应用窗口：描边 + 双层阴影，深色下窗口才浮得起来 —— */
+/* —— Multi-app windows: border + double shadow so windows actually float in dark mode —— */
 html[data-theme="dark"] .win11-window {
   background: var(--win-window-bg);
   border-color: var(--win-window-border);
@@ -110,7 +110,7 @@ html[data-theme="dark"] .win11-window.is-maximized {
   border-color: var(--win-border-subtle);
 }
 
-/* —— 窗口标题栏：未聚焦 / 聚焦两态在深色下都要可读 —— */
+/* —— Window title bars: both unfocused and focused states must stay readable in dark mode —— */
 html[data-theme="dark"] .win11-window__titlebar {
   background: var(--win-surface-alt);
   border-bottom: 1px solid var(--win-border-subtle);
@@ -130,7 +130,7 @@ html[data-theme="dark"] .win11-window__chrome-btn {
   color: var(--win-text);
 }
 
-/* 关窗外：浅色下用白字压 #e81123，深色保持一致（红块本身就是实色） */
+/* Close button: light mode uses white text on #e81123; dark mode keeps it consistent (the red block is solid anyway) */
 html[data-theme="dark"] .win11-window__chrome-btn.is-close:hover {
   background: var(--win-danger-strong);
   color: var(--win-text-on-solid);
@@ -141,7 +141,7 @@ html[data-theme="dark"] .win11-window__app-icon {
   color: var(--win-text-control);
 }
 
-/* —— 多应用画布：深色下画布与窗口 body 不能出现亮缝 —— */
+/* —— Multi-app canvas: no bright seams between canvas and window body in dark mode —— */
 html[data-theme="dark"] .win11-window__body,
 html[data-theme="dark"] .multi-app-window-stream,
 html[data-theme="dark"] .multi-app-window-stream__canvas {
@@ -153,7 +153,7 @@ html[data-theme="dark"] .multi-app-window-stream__status {
   background: var(--win-canvas-scrim);
 }
 
-/* —— 开始菜单 / 快捷设置 / 日期浮层：深色面板补内描边（不改尺寸，用 inset 阴影） —— */
+/* —— Start menu / quick settings / date popover: dark panels get an inner border (inset shadow, no size change) —— */
 html[data-theme="dark"] .win11-start-menu,
 html[data-theme="dark"] .win11-flyout,
 html[data-theme="dark"] .win11-quick-settings,
@@ -203,7 +203,7 @@ html[data-theme="dark"] .win11-quick-settings__slider-icon {
   color: var(--win-text);
 }
 
-/* 快捷设置磁贴：选中态用亮蓝（#4cc2ff），文字走 accent-strong 保证 ≥4.5:1 */
+/* Quick-settings tiles: the selected state uses bright blue (#4cc2ff); text uses accent-strong for ≥4.5:1 */
 html[data-theme="dark"] .win11-quick-settings__tile {
   background: var(--win-hover-overlay-2);
   color: var(--win-text);
@@ -224,7 +224,7 @@ html[data-theme="dark"] .win11-quick-settings__range::-webkit-slider-thumb {
   border-color: var(--win-thumb-border);
 }
 
-/* 通知卡片：半透明白在深色下会发灰，换成 token 叠层 */
+/* Notification cards: translucent white goes gray in dark mode; switched to a token overlay */
 html[data-theme="dark"] .win11-date-flyout__notification {
   background: rgba(255, 255, 255, 0.06);
 }
@@ -238,20 +238,20 @@ html[data-theme="dark"] .win11-date-flyout__calendar-body {
   border-top-color: var(--win-border-subtle);
 }
 
-/* 今日胶囊在深色下用深一档的实色蓝，白字保持 ≥4.5:1 */
+/* The today capsule uses a darker solid blue in dark mode; white text stays ≥4.5:1 */
 html[data-theme="dark"] .win11-date-flyout__day.is-today {
   background: var(--win-accent-taskbar);
   color: var(--win-text-on-solid);
 }
 
-/* 深色滚动条：默认浅色滚动条在深面板上非常刺眼 */
+/* Dark scrollbars: the default light scrollbar is glaring on dark panels */
 html[data-theme="dark"] .win11-start-menu__body,
 html[data-theme="dark"] .win11-date-flyout__notifications-body,
 html[data-theme="dark"] .win11-taskbar__apps {
   scrollbar-color: var(--win-border) transparent;
 }
 
-/* Naive popover 外壳（任务栏托盘）：深色下描边与阴影跟随 token */
+/* Naive popover shell (taskbar tray): border and shadow follow the tokens in dark mode */
 html[data-theme="dark"] .win11-taskbar-popover .n-popover {
   border-color: var(--win-border) !important;
   box-shadow: var(--win-popover-shadow) !important;

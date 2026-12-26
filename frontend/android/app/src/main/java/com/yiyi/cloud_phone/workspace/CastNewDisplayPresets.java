@@ -9,9 +9,9 @@ final class CastNewDisplayPresets {
 
     static List<CastOptionLists.Option> all() {
         List<CastOptionLists.Option> items = new ArrayList<>();
-        items.add(new CastOptionLists.Option("", "关闭（使用 display-id）"));
-        items.add(new CastOptionLists.Option("__main__", "主屏尺寸与密度"));
-        items.add(new CastOptionLists.Option("__custom__", "自定义分辨率 / DPI"));
+        items.add(new CastOptionLists.Option("", "Off (use display-id)"));
+        items.add(new CastOptionLists.Option("__main__", "Main screen size and density"));
+        items.add(new CastOptionLists.Option("__custom__", "Custom resolution / DPI"));
         addDesktop(items);
         addMac(items);
         addUltrawide(items);

@@ -79,7 +79,7 @@ public final class GroupSlotCastSession {
                     if (!STATE_STREAMING.equals(state)) {
                         setState(STATE_STREAMING, "");
                         bootstrap.hideLogs();
-                        appendLog("视频帧已就绪");
+                        appendLog("Video frame ready");
                     }
                     applyLetterbox();
                 });

@@ -1,5 +1,5 @@
-# Bridge 网络叠加（Mac/Windows Docker Desktop 或无需 host 网络时使用）
-# 用法:
+# Bridge-network overlay (for Mac/Windows Docker Desktop, or when host networking is not wanted)
+# Usage:
 #   ./compose.sh -f docker-compose.yml -f docker-compose.bridge.yml up -d
 #   ./compose.sh -f docker-compose.build.yml -f docker-compose.bridge.yml up -d --build
 name: cloud-phone

@@ -20,7 +20,7 @@ export async function handleDeviceAppStopRoute(req, res, method, pathname) {
   const serial = decodeURIComponent(match[1]);
   const packageName = decodeURIComponent(match[2]);
 
-  // 停止应用同样是「抢设备」的操作：strict 模式下非控制者不得把别人正在操作的应用停掉
+  // Stopping an app is also a “grab the device” operation: under strict, non-controllers must not stop an app someone else is operating
   if (denyWriteIfNotController(req, res, serial, "app_stop")) {
     return true;
   }
@@ -42,7 +42,7 @@ export async function handleDeviceAppStopRoute(req, res, method, pathname) {
       serial,
       packageName,
       error: error?.code ?? "stop_failed",
-      message: error instanceof Error ? error.message : "停止应用失败",
+      message: error instanceof Error ? error.message : "Failed to stop the app",
     });
   }
 
@@ -86,7 +86,7 @@ export async function handleDeviceAppForceStopRoute(req, res, method, pathname) 
       serial,
       packageName,
       error: error?.code ?? "force_stop_failed",
-      message: error instanceof Error ? error.message : "强制停止应用失败",
+      message: error instanceof Error ? error.message : "Failed to force-stop the app",
     });
   }
 

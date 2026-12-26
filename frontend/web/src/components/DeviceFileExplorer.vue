@@ -63,14 +63,14 @@ const canGoForward = computed(() => navIndex.value < navHistory.value.length - 1
 const isEmpty = computed(() => !loading.value && !errorMessage.value && entries.value.length === 0);
 const navDisabled = computed(() => loading.value || transferBusy.value);
 
-const backButtonTitle = computed(() => (canGoBack.value ? "后退" : "没有可后退的记录"));
-const forwardButtonTitle = computed(() => (canGoForward.value ? "前进" : "没有可前进的记录"));
+const backButtonTitle = computed(() => (canGoBack.value ? "Back" : "No back history"));
+const forwardButtonTitle = computed(() => (canGoForward.value ? "Forward" : "No forward history"));
 const upButtonTitle = computed(() => {
   if (atRoot.value) {
-    return "已在文件系统根目录（/），无法继续向上";
+    return "Already at the filesystem root (/); cannot go up";
   }
 
-  return parentPath.value ? `上一级：${parentPath.value}` : "上一级";
+  return parentPath.value ? `Up: ${parentPath.value}` : "Up";
 });
 
 function rememberHistory(path) {
@@ -87,7 +87,7 @@ function rememberHistory(path) {
 
 async function loadDirectory(path = currentPath.value, options = {}) {
   if (!props.device?.serial) {
-    errorMessage.value = "设备序列号无效";
+    errorMessage.value = "Invalid device serial number";
     return;
   }
 
@@ -106,7 +106,7 @@ async function loadDirectory(path = currentPath.value, options = {}) {
       rememberHistory(currentPath.value);
     }
   } catch (error) {
-    errorMessage.value = getErrorMessage(error, "读取目录失败");
+    errorMessage.value = getErrorMessage(error, "Failed to read directory");
     entries.value = [];
   } finally {
     loading.value = false;
@@ -147,7 +147,7 @@ function goUp() {
   }
 
   if (atRoot.value || parentPath.value == null) {
-    errorMessage.value = "已在文件系统根目录（/），无法继续向上";
+    errorMessage.value = "Already at the filesystem root (/); cannot go up";
     return;
   }
 
@@ -177,7 +177,7 @@ function openEntry(entry) {
         : joinDevicePath(currentPath.value, entry.linkTarget);
       void loadDirectory(target);
     } catch (error) {
-      errorMessage.value = getErrorMessage(error, "无法打开链接目标");
+      errorMessage.value = getErrorMessage(error, "Failed to open link target");
     }
   }
 }
@@ -241,18 +241,18 @@ watch(
         class="device-files"
         role="dialog"
         aria-modal="true"
-        aria-label="文件管理"
+        aria-label="File manager"
         @click.stop
       >
         <header class="device-files__header">
           <div class="device-files__title">
             <AppIcon name="folder" />
             <div>
-              <h3>文件管理</h3>
+              <h3>File manager</h3>
               <p>{{ device.displayName }} · {{ device.serial }}</p>
             </div>
           </div>
-          <button type="button" class="device-files__close" title="关闭" @click="handleClose">
+          <button type="button" class="device-files__close" title="Close" @click="handleClose">
             ×
           </button>
         </header>
@@ -289,7 +289,7 @@ watch(
             type="button"
             class="device-files__nav-btn"
             :disabled="navDisabled"
-            title="刷新"
+            title="Refresh"
             @click="loadDirectory(currentPath)"
           >
             <AppIcon name="refresh" />
@@ -298,7 +298,7 @@ watch(
             type="button"
             class="device-files__nav-btn"
             :disabled="navDisabled"
-            title="上传文件到当前目录"
+            title="Upload files to the current directory"
             @click="triggerUpload"
           >
             <AppIcon name="upload" />
@@ -310,7 +310,7 @@ watch(
             @change="onUploadSelected"
           />
           <form class="device-files__address" @submit.prevent="goToAddress">
-            <label class="visually-hidden" for="device-files-path">路径</label>
+            <label class="visually-hidden" for="device-files-path">Path</label>
             <input
               id="device-files-path"
               v-model="addressInput"
@@ -321,26 +321,26 @@ watch(
               :disabled="navDisabled"
             />
             <button type="submit" class="device-files__address-go" :disabled="navDisabled">
-              前往
+              Go
             </button>
           </form>
         </div>
 
         <div class="device-files__list-head" aria-hidden="true">
-          <span class="device-files__col device-files__col--name">名称</span>
-          <span class="device-files__col device-files__col--size">大小</span>
-          <span class="device-files__col device-files__col--modified">修改时间</span>
-          <span class="device-files__col device-files__col--actions">操作</span>
+          <span class="device-files__col device-files__col--name">Name</span>
+          <span class="device-files__col device-files__col--size">Size</span>
+          <span class="device-files__col device-files__col--modified">Modified</span>
+          <span class="device-files__col device-files__col--actions">Actions</span>
         </div>
 
         <div class="device-files__body">
           <p v-if="loading || transferBusy" class="device-files__status">
-            {{ transferBusy ? "正在传输文件…" : "正在读取目录…" }}
+            {{ transferBusy ? "Transferring files…" : "Reading directory…" }}
           </p>
           <p v-else-if="errorMessage" class="device-files__status device-files__status--error">
             {{ errorMessage }}
           </p>
-          <p v-else-if="isEmpty" class="device-files__status">此文件夹为空</p>
+          <p v-else-if="isEmpty" class="device-files__status">This folder is empty</p>
           <ul v-else class="device-files__entries" role="list">
             <li
               v-for="entry in entries"
@@ -372,7 +372,7 @@ watch(
                   v-if="entry.type === 'file'"
                   type="button"
                   class="device-files__action-btn"
-                  title="下载到电脑"
+                  title="Download to computer"
                   :disabled="navDisabled"
                   @click="downloadEntry(entry)"
                 >
@@ -384,7 +384,7 @@ watch(
         </div>
 
         <footer class="device-files__footer">
-          <span>{{ entries.length }} 项</span>
+          <span>{{ entries.length }} item(s)</span>
           <span class="device-files__footer-path">{{ currentPath }}</span>
         </footer>
       </section>

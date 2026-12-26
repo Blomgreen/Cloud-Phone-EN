@@ -101,9 +101,9 @@ async function captureDeviceScreenshotUnsafe(serial) {
       throw err;
     }
 
-    // exec-out 在部分设备/容器（Waydroid、带 CRLF 转换的 adbd）上会把 PNG 当文本处理，
-    // 拿回来是以 "/vendor/..." 开头的路径字符串，前端 <img> 解码失败只能显示破图。
-    // 不是合法 PNG 就走 shell + pull 的二进制安全路径。
+    // On some devices/containers (Waydroid, adbd with CRLF translation) exec-out treats the PNG as text,
+    // returning a path string starting with "/vendor/..." that the frontend <img> fails to decode (broken image).
+    // When it is not a valid PNG, fall back to the binary-safe shell + pull path.
     if (looksLikePng(stdout)) {
       return stdout;
     }

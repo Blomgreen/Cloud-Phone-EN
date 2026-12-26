@@ -58,7 +58,7 @@ linux_sudo() {
   elif command -v sudo >/dev/null 2>&1; then
     sudo "$@"
   else
-    tui_log err "需要 root 或 sudo 安装系统包"
+    tui_log err "root or sudo is required to install system packages"
     return 1
   fi
 }
@@ -72,7 +72,7 @@ linux_pkg_update() {
     arch) linux_sudo pacman -Sy --noconfirm;;
     suse) linux_sudo zypper refresh;;
     void) linux_sudo xbps-install -S;;
-    *) tui_log warn "未知发行版，跳过包索引更新"; return 0;;
+    *) tui_log warn "Unknown distribution; skipping package index update"; return 0;;
   esac
 }
 
@@ -95,8 +95,8 @@ linux_pkg_install() {
     void)
       linux_sudo xbps-install -y "${pkgs[@]}";;
     *)
-      tui_log err "不支持通过脚本自动安装系统包 ($LINUX_ID)"
-      tui_log info "请手动安装: ${pkgs[*]}"
+      tui_log err "Automatic system package install is not supported for this distribution ($LINUX_ID)"
+      tui_log info "Install manually: ${pkgs[*]}"
       return 1;;
   esac
 }
@@ -150,10 +150,10 @@ linux_android_packages() {
 
 linux_install_node() {
   if cp_check_node; then
-    tui_log ok "Node $(node -v) 已满足 18+"
+    tui_log ok "Node $(node -v) meets the 18+ requirement"
     return 0
   fi
-  tui_log info "通过系统包管理器安装 Node.js..."
+  tui_log info "Installing Node.js via the system package manager..."
   linux_pkg_update || true
   # shellcheck disable=SC2207
   local pkgs=($(linux_node_packages))
@@ -163,13 +163,13 @@ linux_install_node() {
 
 linux_install_jdk() {
   if [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
-    tui_log ok "JAVA_HOME 已设置"
+    tui_log ok "JAVA_HOME is set"
     return 0
   fi
   if command -v java >/dev/null 2>&1; then
     local ver
     ver=$(java -version 2>&1 | head -n1)
-    tui_log ok "Java 已安装: $ver"
+    tui_log ok "Java is installed: $ver"
     return 0
   fi
   # shellcheck disable=SC2207
@@ -189,14 +189,14 @@ linux_install_android_hint() {
   # shellcheck disable=SC2207
   local pkgs=($(linux_android_packages))
   if [ ${#pkgs[@]} -eq 0 ] || [ -z "${pkgs[0]}" ]; then
-    tui_box_line "Alpine 等发行版请手动安装 Android cmdline-tools:"
+    tui_box_line "On distributions like Alpine, install Android cmdline-tools manually:"
     tui_box_line "  https://developer.android.com/studio#command-tools"
-    tui_box_line "  并设置 ANDROID_HOME=\$HOME/Android/Sdk"
+    tui_box_line "  and set ANDROID_HOME=\$HOME/Android/Sdk"
     return 0
   fi
   linux_pkg_update || true
   if linux_pkg_install "${pkgs[@]}"; then
-    tui_log ok "已尝试安装 Android SDK 相关包"
+    tui_log ok "Attempted to install Android SDK packages"
   fi
   cp_export_android_env_hint
 }

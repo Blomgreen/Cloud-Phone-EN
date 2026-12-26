@@ -39,7 +39,7 @@ export async function handleCastWebSocket(ws, serial, early = {}) {
   const earlyClientMessages = early.earlyClientMessages ?? [];
   const detachEarlyMessage = early.detachEarlyMessage ?? (() => {});
   const sessionKey = early.sessionKey || serial;
-  // 只记哈希引用，不落原始 sessionToken；控制帧拦截本身在 ws 上层的 control-guard 完成
+  // Only a hashed reference is kept, never the raw sessionToken; control-frame interception itself happens in control-guard above the ws layer
   const controlSessionKey = sessionKeyOf(early.sessionToken);
 
   const releaseEarly = () => {
@@ -103,7 +103,7 @@ export async function handleCastWebSocket(ws, serial, early = {}) {
         shellPid: session.shellProcess?.pid ?? null,
         earlyPrefetched: earlyClientMessages.length,
       });
-      appendCastStartupLog(session, "后端：WebSocket 客户端已接入");
+      appendCastStartupLog(session, "backend: WebSocket client connected");
 
       await ensureCastVideoPipe(sessionKey);
 

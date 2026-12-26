@@ -2,8 +2,8 @@ FROM node:22-bookworm-slim
 
 WORKDIR /app
 
-# T-415：容器内以非 root 运行。uid/gid 固定 10001，方便宿主机 bind mount 对齐权限。
-# 所有需要 root 的步骤（apt / npm / pip / chmod）都必须留在末尾 USER 之前。
+# T-415: run as non-root inside the container. uid/gid fixed at 10001 so host bind mounts line up on permissions.
+# Every step needing root (apt / npm / pip / chmod) must stay before the final USER.
 RUN groupadd --gid 10001 cloudphone \
   && useradd --uid 10001 --gid 10001 --create-home \
     --home-dir /home/cloudphone --shell /usr/sbin/nologin cloudphone
@@ -44,17 +44,17 @@ RUN set -e; \
     if [ -f "$adb" ]; then chmod +x "$adb"; fi; \
   done
 
-# T-415：把运行期需要写的位置交给 cloudphone，再落 USER。
-# /app 之所以也要可写：adb-path.js:41 会在运行时对自带 adb 补 +x，scrcpy 构建脚本
-# 也会往 backend/bin 下写产物；/data 是持久化数据目录（auth.key、sqlite）。
-# HOME 必须可写，否则 adb 无法生成 ~/.android/adbkey，容器内 adb 直接起不来。
+# T-415: hand the runtime-writable locations to cloudphone, then drop to USER.
+# /app must be writable too: adb-path.js:41 chmods +x onto the bundled adb at runtime, and the scrcpy build script
+# writes artifacts under backend/bin; /data is the persistent data directory (auth.key, sqlite).
+# HOME must be writable, otherwise adb cannot generate ~/.android/adbkey and adb fails to start in the container.
 RUN mkdir -p /data \
   && chown -R 10001:10001 /app /data /home/cloudphone
 
 ENV NODE_ENV=production
 ENV CLOUD_PHONE_PREFER_SYSTEM_ADB=1
 ENV CLOUD_PHONE_PYTHON=python3
-# T-415：数据目录外置为卷，避免容器重建丢数据；权限已在上一步交给 10001
+# T-415: data directory externalized as a volume so container rebuilds keep data; permissions were handed to 10001 in the previous step
 ENV CLOUD_PHONE_DATA_DIR=/data
 ENV HOME=/home/cloudphone
 VOLUME ["/data"]

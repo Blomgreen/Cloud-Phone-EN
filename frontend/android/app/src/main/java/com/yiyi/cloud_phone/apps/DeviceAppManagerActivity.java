@@ -146,7 +146,7 @@ public class DeviceAppManagerActivity extends AppCompatActivity {
 
                 if (allowIcons) {
                     runOnUiThread(() -> {
-                        textStatus.setText("正在安装 / 更新图标服务…");
+                        textStatus.setText("Installing / updating the icon service…");
                         progressAppManager.setIndeterminate(true);
                         progressAppManager.setProgress(0);
                     });
@@ -171,8 +171,8 @@ public class DeviceAppManagerActivity extends AppCompatActivity {
                                     ? Math.max(0, Math.min(100, Math.round((done * 100f) / safeTotal)))
                                     : 0;
                             final String label = safeTotal > 0
-                                    ? "正在提取（" + done + "/" + safeTotal + "）" + (current.isEmpty() ? "" : " · " + current)
-                                    : "正在提取（" + done + "）" + (current.isEmpty() ? "" : " · " + current);
+                                    ? "Extracting (" + done + "/" + safeTotal + ")" + (current.isEmpty() ? "" : " · " + current)
+                                    : "Extracting (" + done + ")" + (current.isEmpty() ? "" : " · " + current);
                             final int safePercent = percent;
                             runOnUiThread(() -> {
                                 progressAppManager.setIndeterminate(false);
@@ -185,7 +185,7 @@ public class DeviceAppManagerActivity extends AppCompatActivity {
                                 progressAppManager.setIndeterminate(false);
                                 progressAppManager.setMax(100);
                                 progressAppManager.setProgress(100);
-                                textStatus.setText("图标提取完成");
+                                textStatus.setText("Icon extraction complete");
                             });
                             break;
                         } else if ("error".equals(phase)) {
@@ -201,7 +201,7 @@ public class DeviceAppManagerActivity extends AppCompatActivity {
                     }
                 } else {
                     runOnUiThread(() -> {
-                        textStatus.setText("正在加载包名…");
+                        textStatus.setText("Loading package names…");
                         progressAppManager.setIndeterminate(true);
                         progressAppManager.setProgress(0);
                     });
@@ -245,14 +245,14 @@ public class DeviceAppManagerActivity extends AppCompatActivity {
         AtomicBoolean allowed = new AtomicBoolean(false);
 
         runOnUiThread(() -> new AlertDialog.Builder(this)
-                .setTitle("安装图标服务应用")
-                .setMessage("需要在设备上安装一个极小的服务应用，用于提取应用名称与图标（图标将通过 ADB 读取）。是否允许安装？")
+                .setTitle("Install icon service app")
+                .setMessage("A tiny service app needs to be installed on the device to extract app names and icons (icons are read via ADB). Allow installation?")
                 .setCancelable(false)
-                .setPositiveButton("允许安装", (d, w) -> {
+                .setPositiveButton("Allow install", (d, w) -> {
                     allowed.set(true);
                     latch.countDown();
                 })
-                .setNegativeButton("暂不安装", (d, w) -> {
+                .setNegativeButton("Not now", (d, w) -> {
                     allowed.set(false);
                     latch.countDown();
                 })

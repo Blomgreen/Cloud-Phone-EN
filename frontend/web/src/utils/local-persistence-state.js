@@ -25,7 +25,7 @@ const state = {
     deviceListIntervalSeconds: 1,
     screenshotIntervalSeconds: 5,
     theme: "light",
-    locale: "zh-CN",
+    locale: "en-US",
   },
   runtimeState: {
     activeTab: "devices",

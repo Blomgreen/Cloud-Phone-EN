@@ -1,12 +1,12 @@
 /**
- * 浏览器 WebCodecs 解码能力探测。
+ * Browser WebCodecs decode capability probing.
  *
- * 为什么要探测：投屏链路用 `VideoDecoder` 解 H.264，编码器下拉却把
- * h265/hevc/av1 也列出来。这些流到前端没有对应解码配置（只构造 avc1.*），
- * 结果就是黑屏。与其让用户踩坑，不如在选之前问浏览器"你能不能解"。
+ * Why probe: the cast pipeline decodes H.264 with `VideoDecoder`, but the encoder dropdown also lists
+ * h265/hevc/av1. Those streams have no matching decode config on the frontend (only avc1.* is constructed),
+ * resulting in a black screen. Rather than letting users hit that, ask the browser "can you decode it" before they choose.
  */
 
-/** 每种编码取一个通用的 codec 字符串做能力探测，不依赖真实码流。 */
+/** Use one generic codec string per codec for capability probing, without depending on a real stream. */
 const CODEC_PROBE_CONFIGS = {
   h264: { codec: "avc1.42E01E" },
   h265: { codec: "hvc1.1.6.L93.B0" },
@@ -17,9 +17,9 @@ const CODEC_PROBE_CONFIGS = {
 const UNCHECKED = Object.freeze({ checked: false, supported: new Set() });
 
 /**
- * 网页播放器（ws-scrcpy-annexb-player + h264-config）目前只解析 H.264 Annex-B，
- * 并只用 avc1.* 构造 VideoDecoder 配置。即便浏览器本身能解 HEVC/AV1，这里也不能放行，
- * 否则用户选中后就是黑屏。
+ * The web player (ws-scrcpy-annexb-player + h264-config) currently parses only H.264 Annex-B
+ * and builds VideoDecoder configs with avc1.* only. Even if the browser itself can decode HEVC/AV1, they must not pass here,
+ * otherwise selecting one yields a black screen.
  */
 export const PLAYER_DECODABLE_CODECS = new Set(["h264"]);
 
@@ -46,19 +46,19 @@ async function probeOnce() {
         supported.add(codec);
       }
     } catch {
-      // 浏览器拒绝该配置（含不认识的 codec 字符串）→ 视为不支持。
+      // The browser rejects the configuration (including unrecognized codec strings) → treat as unsupported.
     }
   }
 
   return { checked: true, supported };
 }
 
-/** 同步读取最近一次探测结果；未探测过时返回 checked=false，调用方据此放行。 */
+/** Synchronously read the latest probe result; returns checked=false when never probed, and callers let it pass accordingly. */
 export function getVideoCodecSupport() {
   return cachedSupport ?? UNCHECKED;
 }
 
-/** 探测一次并缓存；并发调用复用同一个 Promise。 */
+/** Probe once and cache; concurrent calls reuse the same Promise. */
 export function probeVideoCodecSupport() {
   if (cachedSupport) {
     return Promise.resolve(cachedSupport);
@@ -102,7 +102,7 @@ export function isVideoCodecSupported(codec, snapshot = getVideoCodecSupport()) 
 }
 
 /**
- * 编码器条目为什么不能用：player=网页播放器不实现；browser=浏览器 WebCodecs 解不了。
+ * Why an encoder entry is unusable: player = the web player does not implement it; browser = browser WebCodecs cannot decode it.
  * @param {string} codec
  * @param {{ checked: boolean, supported: Set<string> }} [snapshot]
  * @returns {"player" | "browser" | null}
@@ -121,7 +121,7 @@ export function getEncoderBlockReason(codec, snapshot = getVideoCodecSupport()) 
   return null;
 }
 
-/** 仅供测试/重新探测使用。 */
+/** For tests / re-probing only. */
 export function resetVideoCodecSupportProbe() {
   cachedSupport = null;
   pendingProbe = null;

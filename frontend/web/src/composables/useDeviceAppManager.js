@@ -44,7 +44,7 @@ export function useDeviceAppManager(props, emit) {
       detail.value = await fetchDeviceAppDetail(serial, packageName);
       syncSelectedEnabled(detail.value);
     } catch (error) {
-      detailError.value = getErrorMessage(error, "读取详情失败");
+      detailError.value = getErrorMessage(error, "Failed to load details");
     } finally {
       detailLoading.value = false;
     }
@@ -96,10 +96,10 @@ export function useDeviceAppManager(props, emit) {
       await setDeviceAppFrozen(serial, pkg, frozen);
       detail.value = { ...detail.value, enabled: !frozen };
       syncSelectedEnabled(detail.value);
-      actionHint.value = frozen ? "已冻结" : "已解冻";
+      actionHint.value = frozen ? "Frozen" : "Unfrozen";
       await list.loadList({ preferCache: false });
     } catch (error) {
-      actionHint.value = getErrorMessage(error, "操作失败");
+      actionHint.value = getErrorMessage(error, "Action failed");
     } finally {
       actionBusy.value = false;
     }
@@ -120,13 +120,13 @@ export function useDeviceAppManager(props, emit) {
     actionHint.value = "";
     try {
       await uninstallDeviceApp(serial, target.packageName);
-      actionHint.value = "已卸载";
+      actionHint.value = "Uninstalled";
       selected.value = null;
       detail.value = null;
       detailOpen.value = false;
       await list.loadList({ preferCache: false });
     } catch (error) {
-      actionHint.value = getErrorMessage(error, "卸载失败");
+      actionHint.value = getErrorMessage(error, "Uninstall failed");
     } finally {
       actionBusy.value = false;
     }
@@ -142,9 +142,9 @@ export function useDeviceAppManager(props, emit) {
     actionHint.value = "";
     try {
       await downloadDeviceAppApk(serial, pkg);
-      actionHint.value = "APK 已开始下载";
+      actionHint.value = "APK download started";
     } catch (error) {
-      actionHint.value = getErrorMessage(error, "导出失败");
+      actionHint.value = getErrorMessage(error, "Export failed");
     } finally {
       actionBusy.value = false;
     }
@@ -153,7 +153,7 @@ export function useDeviceAppManager(props, emit) {
   function handleOpenDataDir() {
     const dir = detail.value?.dataDir?.trim();
     if (!dir) {
-      actionHint.value = "无 data 目录信息";
+      actionHint.value = "No data directory information";
       return;
     }
     emit("open-files", dir);
@@ -174,10 +174,10 @@ export function useDeviceAppManager(props, emit) {
     actionHint.value = "";
     try {
       await installDeviceApk(serial, file);
-      actionHint.value = "安装成功";
+      actionHint.value = "Installed successfully";
       await list.loadList({ preferCache: false });
     } catch (error) {
-      actionHint.value = getErrorMessage(error, "安装失败");
+      actionHint.value = getErrorMessage(error, "Installation failed");
     } finally {
       installBusy.value = false;
       if (input) {

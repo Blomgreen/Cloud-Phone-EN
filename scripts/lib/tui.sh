@@ -94,7 +94,7 @@ tui_run() {
 
 tui_pause() {
   tui_c_dim
-  printf '\n  按 Enter 继续...'
+  printf '\n  Press Enter to continue...'
   tui_c_reset
   read -r _ </dev/tty 2>/dev/null || read -r _
 }
@@ -120,7 +120,7 @@ tui_menu() {
     done
     tui_box_close
     tui_c_dim
-    printf '  ↑/↓ 选择 · Enter 确认 · q 退出\n'
+    printf '  ↑/↓ select · Enter confirm · q quit\n'
     tui_c_reset
     IFS= read -rsn1 key </dev/tty 2>/dev/null || IFS= read -rsn1 key
     case "$key" in
@@ -170,13 +170,13 @@ tui_banner() {
   tui_c_cyan
   cat <<'EOF'
     ╔═══════════════════════════════════════════════════════╗
-    ║              Cloud Phone · 安装向导                   ║
+    ║              Cloud Phone · Setup Wizard               ║
     ╚═══════════════════════════════════════════════════════╝
 EOF
   tui_c_reset
   tui_c_dim
-  printf '    命令行伪图形界面 · 本地 Web 安卓控制台\n'
-  [ -n "$ver" ] && printf '    版本 %s\n' "$ver"
+  printf '    Command-line pseudo-GUI · local web Android console\n'
+  [ -n "$ver" ] && printf '    Version %s\n' "$ver"
   tui_c_reset
   printf '\n'
 }

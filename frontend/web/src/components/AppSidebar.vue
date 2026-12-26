@@ -27,7 +27,7 @@ const tabs = computed(() => {
     { id: "settings", label: t("sidebar.settings"), icon: "settings" },
   ];
 
-  // 分组控制全是往设备发写指令，只读分享访问下连入口都不给
+  // Group control is all write commands to the device; under read-only share access do not even show the entry
   return props.readOnly ? items.filter((tab) => tab.id !== "group-control") : items;
 });
 </script>
@@ -60,7 +60,7 @@ const tabs = computed(() => {
 
     <div class="sidebar__footer">
       <ThemeToggle />
-      <!-- viewer 无法调用 /api/auth/logout（会被 403），不摆一个按不动的按钮 -->
+      <!-- Viewers cannot call /api/auth/logout (would 403); do not show an unclickable button -->
       <button
         v-if="!readOnly"
         type="button"

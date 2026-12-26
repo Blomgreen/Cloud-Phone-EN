@@ -85,14 +85,14 @@ final class AuthApiClient {
         JSONObject envelope = requestJson(host, port, "/api/auth/login", "POST", encrypted.toString());
 
         if (!envelope.optBoolean("encrypted")) {
-            return failed(envelope.optString("message", "登录响应未加密"));
+            return failed(envelope.optString("message", "Login response not encrypted"));
         }
 
         try {
             byte[] key = ApiCrypto.derivePasswordEnvelopeKey(password, "login-response-v1");
             JSONObject body = ApiCrypto.decryptPayload(envelope, key);
             if (!body.optBoolean("success", true)) {
-                return failed(body.optString("message", "登录失败"));
+                return failed(body.optString("message", "Login failed"));
             }
 
             return new AuthResult(
@@ -105,7 +105,7 @@ final class AuthApiClient {
             );
         } catch (Exception decryptError) {
             JSONObject failedBody = ApiCrypto.decryptPayload(envelope, wireKey);
-            return failed(failedBody.optString("message", "登录失败"));
+            return failed(failedBody.optString("message", "Login failed"));
         }
     }
 
@@ -155,7 +155,7 @@ final class AuthApiClient {
         }
 
         if (!body.optBoolean("success", false)) {
-            return failed(body.optString("message", "密码更新失败"));
+            return failed(body.optString("message", "Password update failed"));
         }
 
         return new AuthResult(

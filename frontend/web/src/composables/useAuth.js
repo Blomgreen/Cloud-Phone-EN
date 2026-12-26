@@ -106,7 +106,7 @@ export function useAuth() {
       if (restored) {
         state.sessionStateText = t("auth.sessionValid");
         resetSessionExpiredGate();
-        logInfo("auth", "auth.session.restore", "通过 Cookie 恢复登录会话", {
+        logInfo("auth", "auth.session.restore", "Restored login session from cookie", {
           details: { sessionExpiresAt: restored.result.sessionExpiresAt },
         });
         return true;
@@ -162,7 +162,7 @@ export function useAuth() {
       logInfo(
         "auth",
         "auth.login.success",
-        fromRemember ? "记住密码自动登录成功" : "登录成功",
+        fromRemember ? "Auto-login with the remembered password succeeded" : "Login succeeded",
       );
       return true;
     } catch (error) {
@@ -170,13 +170,13 @@ export function useAuth() {
         remember.clearOnInvalidRemembered();
         state.loginFeedback = t("auth.rememberedPasswordInvalid");
         state.sessionStateText = t("auth.sessionMissing");
-        logWarn("auth", "auth.login.remembered_failed", "记住的密码已失效，需重新登录");
+        logWarn("auth", "auth.login.remembered_failed", "The remembered password is no longer valid; sign in again");
         return false;
       }
 
       state.sessionStateText = t("auth.loginFailed");
       state.loginFeedback = getErrorMessage(error, t("auth.loginFailedDefault"));
-      logWarn("auth", "auth.login.failed", "登录失败", {
+      logWarn("auth", "auth.login.failed", "Login failed", {
         details: { error: getErrorMessage(error, t("auth.loginFailedDefault")) },
       });
       return false;
@@ -222,7 +222,7 @@ export function useAuth() {
       state.confirmPassword = "";
       passwordChangeDialogOpen.value = false;
       resetSessionExpiredGate();
-      logInfo("auth", "auth.password.change", "修改密码成功");
+      logInfo("auth", "auth.password.change", "Password changed successfully");
       return true;
     } catch (error) {
       state.changeFeedback = getErrorMessage(error, t("auth.changeFailedDefault"));
@@ -271,7 +271,7 @@ export function useAuth() {
       state.sessionStateText = t("auth.sessionLoggedOut");
       remember.skipAutoLoginOnce();
       remember.prefillRememberedPassword();
-      logInfo("auth", "auth.logout.done", "已退出登录");
+      logInfo("auth", "auth.logout.done", "Signed out");
     }
   }
 

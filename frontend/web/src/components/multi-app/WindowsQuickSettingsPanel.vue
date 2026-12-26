@@ -106,7 +106,7 @@ async function refresh({ initial = false } = {}) {
     applySettings(await fetchDeviceQuickSettings(props.serial));
     errorMessage.value = "";
   } catch (error) {
-    errorMessage.value = getErrorMessage(error) || "无法读取设备快速设置";
+    errorMessage.value = getErrorMessage(error) || "Unable to read device quick settings";
   } finally {
     loading.value = false;
     inFlight = false;
@@ -123,7 +123,7 @@ async function applyPatch(patch) {
     applySettings(await patchDeviceQuickSettings(props.serial, patch));
     errorMessage.value = "";
   } catch (error) {
-    errorMessage.value = getErrorMessage(error) || "设置失败";
+    errorMessage.value = getErrorMessage(error) || "Failed to apply settings";
     await refresh({ initial: false });
   } finally {
     busy.value = false;
@@ -175,29 +175,29 @@ function queueSliderPatch(patch) {
 
 function tileSubtitle(kind) {
   if (kind === "wifi") {
-    if (!settings.wifi.supported) return "不支持";
-    if (!settings.wifi.enabled) return "已关闭";
+    if (!settings.wifi.supported) return "Not supported";
+    if (!settings.wifi.enabled) return "Off";
     if (settings.wifi.connected && settings.wifi.name) return settings.wifi.name;
-    return "未连接";
+    return "Not connected";
   }
 
   if (kind === "bluetooth") {
-    if (!settings.bluetooth.supported) return "不支持";
-    if (!settings.bluetooth.enabled) return "已关闭";
+    if (!settings.bluetooth.supported) return "Not supported";
+    if (!settings.bluetooth.enabled) return "Off";
     if (settings.bluetooth.connected && settings.bluetooth.name) {
       return settings.bluetooth.name;
     }
-    return "未连接设备";
+    return "No device connected";
   }
 
-  if (!settings.airplane.supported) return "不支持";
-  return settings.airplane.enabled ? "已开启" : "已关闭";
+  if (!settings.airplane.supported) return "Not supported";
+  return settings.airplane.enabled ? "On" : "Off";
 }
 </script>
 
 <template>
   <div class="win11-quick-settings">
-    <p v-if="loading" class="win11-quick-settings__status">正在同步设备状态…</p>
+    <p v-if="loading" class="win11-quick-settings__status">Syncing device status…</p>
     <p v-else-if="errorMessage" class="win11-quick-settings__status is-error">{{ errorMessage }}</p>
 
     <div class="win11-quick-settings__tiles">
@@ -227,7 +227,7 @@ function tileSubtitle(kind) {
         @click="toggleBluetooth"
       >
         <Icon icon="lucide:bluetooth" :width="18" :height="18" />
-        <span>蓝牙</span>
+        <span>Bluetooth</span>
         <small :title="tileSubtitle('bluetooth')">{{ tileSubtitle("bluetooth") }}</small>
       </button>
 
@@ -242,7 +242,7 @@ function tileSubtitle(kind) {
         @click="toggleAirplane"
       >
         <Icon icon="lucide:plane" :width="18" :height="18" />
-        <span>飞行模式</span>
+        <span>Airplane mode</span>
         <small>{{ tileSubtitle("airplane") }}</small>
       </button>
     </div>

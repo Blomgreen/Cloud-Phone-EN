@@ -53,22 +53,22 @@ const canStartCast = computed(() => {
   return Boolean(props.device?.connected && props.device?.serial);
 });
 
-const startButtonLabel = computed(() => (props.castBusy ? "正在处理…" : "开始投屏"));
+const startButtonLabel = computed(() => (props.castBusy ? "Working…" : "Start casting"));
 
 const castHelpText = computed(() => {
   if (!props.device.connected) {
-    return "设备未在线，无法投屏。";
+    return "Device is not online; cannot cast.";
   }
 
   if (isHarmonyDevice.value) {
-    return "请确认设备已通过 HDC 在线。";
+    return "Make sure the device is online via HDC.";
   }
 
   if (isIosDevice.value) {
-    return "通过 Mac 上的 WebDriverAgent 推送 MJPEG 画面；支持触控与主屏幕/电源/音量键。";
+    return "Pushes MJPEG video via WebDriverAgent on a Mac; supports touch and home/power/volume keys.";
   }
 
-  return "网页投屏只需 adb + scrcpy-server，无需双击 scrcpy.exe。";
+  return "Web casting only needs adb + scrcpy-server; no need to double-click scrcpy.exe.";
 });
 
 const modeOptions = computed(() =>
@@ -77,7 +77,7 @@ const modeOptions = computed(() =>
 
 watch(castMode, (nextMode, previousMode) => {
   if (previousMode && nextMode !== previousMode && !props.casting) {
-    logInfo("cast", "cast.mode.change", `切换投屏模式：${previousMode} → ${nextMode}`, {
+    logInfo("cast", "cast.mode.change", `Cast mode switched: ${previousMode} → ${nextMode}`, {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
       details: { from: previousMode, to: nextMode },
@@ -105,7 +105,7 @@ function buildCastOptions() {
 
 function handleStartClick() {
   const options = buildCastOptions();
-  logInfo("cast", "cast.start.click", "点击开始投屏按钮", {
+  logInfo("cast", "cast.start.click", "Start casting button clicked", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: { options },
@@ -114,7 +114,7 @@ function handleStartClick() {
 }
 
 function handleStopClick() {
-  logInfo("cast", "cast.stop.click", "点击取消投屏按钮", {
+  logInfo("cast", "cast.stop.click", "Stop casting button clicked", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
   });
@@ -127,7 +127,7 @@ function handleSettingsChange(settings) {
   }
 
   const options = buildCastOptions();
-  logDebug("cast", "cast.settings.change", "修改投屏参数", {
+  logDebug("cast", "cast.settings.change", "Cast settings changed", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: {
@@ -147,11 +147,11 @@ defineExpose({ stepPreviewRotationDeg });
 </script>
 
 <template>
-  <aside class="workspace-left" aria-label="投屏设置">
+  <aside class="workspace-left" aria-label="Casting settings">
     <div class="workspace-left__section workspace-left__top">
       <div class="workspace-left__top-row">
         <NForm v-if="!isJpegCastDevice" size="small" :show-feedback="false" style="flex: 1">
-          <NFormItem label="投屏模式" label-placement="top">
+          <NFormItem label="Cast mode" label-placement="top">
             <MirrorSearchableSelect
               v-model:value="castMode"
               :options="modeOptions"
@@ -160,9 +160,9 @@ defineExpose({ stepPreviewRotationDeg });
           </NFormItem>
         </NForm>
         <NText v-else depth="2" style="font-weight: 600">
-          {{ isIosDevice ? "iOS MJPEG 投屏" : "鸿蒙 JPEG 投屏" }}
+          {{ isIosDevice ? "iOS MJPEG casting" : "HarmonyOS JPEG casting" }}
         </NText>
-        <HelpHint :content="castHelpText" title="投屏说明" size="sm" />
+        <HelpHint :content="castHelpText" title="About casting" size="sm" />
       </div>
     </div>
 
@@ -175,7 +175,7 @@ defineExpose({ stepPreviewRotationDeg });
         @settings-change="handleSettingsChange"
       />
       <div v-else-if="isIosDevice" class="workspace-left__placeholder">
-        iOS 设备通过 WDA 推送 MJPEG 画面。
+        iOS devices push MJPEG video via WDA.
       </div>
       <MirrorCastSettings
         v-else-if="castMode === 'mirror'"
@@ -195,9 +195,9 @@ defineExpose({ stepPreviewRotationDeg });
         @camera-control="(payload) => emit('camera-control', payload)"
       />
       <div v-else-if="castMode === 'multiApp'" class="workspace-left__placeholder">
-        多应用投屏将在右侧全屏桌面中打开，左侧设置栏会自动隐藏。
+        Multi-app casting opens in the full-screen desktop on the right; the left settings panel hides automatically.
       </div>
-      <p v-else class="workspace-left__placeholder">该模式的详细设置即将推出。</p>
+      <p v-else class="workspace-left__placeholder">Detailed settings for this mode are coming soon.</p>
     </div>
 
     <div class="workspace-left__section workspace-left__bottom">
@@ -205,11 +205,11 @@ defineExpose({ stepPreviewRotationDeg });
         <PanelAlert
           v-if="!device.connected"
           type="warning"
-          :message="'设备未在线，无法投屏。'"
+          :message="'Device is not online; cannot cast.'"
         />
 
         <NButton v-if="casting" block type="error" ghost :disabled="castBusy" @click="handleStopClick">
-          取消投屏
+          Stop casting
         </NButton>
         <NButton
           v-else

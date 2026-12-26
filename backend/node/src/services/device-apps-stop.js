@@ -16,7 +16,7 @@ import { forceStopPackage } from "./device-apps-mutate.js";
 export async function stopPackage(serial, packageName) {
   const pkg = String(packageName || "").trim();
   if (!pkg) {
-    const err = new Error("包名无效。");
+    const err = new Error("Invalid package name.");
     err.code = "invalid_package";
     throw err;
   }

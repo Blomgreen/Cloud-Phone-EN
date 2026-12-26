@@ -1,14 +1,15 @@
 <script setup>
 /**
- * 只读分享横幅。
- * 放在控制台最顶部（ConsoleLayout 之上）：viewer 一进来就必须知道
- * 「这不是我的管理后台，而是别人给的限时围观」，否则会以为是界面坏了。
+ * Read-only share banner.
+ * Placed at the very top of the console (above ConsoleLayout): a viewer must immediately know
+ * "this is not my admin console, but a time-limited viewing granted by someone else",
+ * otherwise they might think the UI is broken.
  */
 import { Eye } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 
 defineProps({
-  // 分享链接的备注名；后端在创建时允许为空（会回落成「只读分享」）
+  // Note name for the share link; the backend allows it to be empty at creation (falls back to "Read-only share")
   label: {
     type: String,
     default: "",

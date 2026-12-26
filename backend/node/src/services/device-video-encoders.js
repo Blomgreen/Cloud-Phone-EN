@@ -215,8 +215,8 @@ async function listDeviceEncodersOnce(serial) {
 
   if (!videoEncoders.length) {
     const message = castActive
-      ? "设备编码器列表查询超时（投屏进行中）。已使用通用编码器列表，可稍后在停止投屏后刷新。"
-      : "无法从设备读取编码器列表，已使用通用编码器列表。";
+      ? "Timed out querying the device encoder list (cast in progress). The generic encoder list is in use; refresh after stopping the cast."
+      : "Unable to read the encoder list from the device; the generic encoder list is in use.";
 
     const error = new Error(message);
     error.fallback = true;

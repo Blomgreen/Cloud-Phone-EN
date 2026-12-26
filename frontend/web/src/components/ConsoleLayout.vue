@@ -48,7 +48,7 @@ const props = defineProps({
     type: String,
     default: null,
   },
-  // 只读分享访问：所有写入口由各面板按这个标志禁用，壳本身不拦截渲染
+  // Read-only share access: every write entry point is disabled by each panel via this flag; the shell itself does not intercept rendering
   readOnly: {
     type: Boolean,
     default: false,
@@ -59,8 +59,8 @@ const activeTab = defineModel("activeTab", { type: String, required: true });
 const selectedDevice = defineModel("selectedDevice", { type: Object, default: null });
 const { isMobileLayout } = useMobileLayout();
 
-// viewer 不能做批量控制（全是往设备发写指令）；浏览器缓存里可能还留着上次的
-// 分组 Tab，这里直接落回设备画廊，避免打开一个点不动的页面。
+// Viewers cannot do group control (all writes to the device); the browser cache may still hold
+// the last group-control tab, so fall back to the device gallery here to avoid opening a page that does nothing.
 const effectiveTab = computed(() =>
   props.readOnly && activeTab.value === "group-control" ? "devices" : activeTab.value,
 );
@@ -78,7 +78,7 @@ const workspaceDevice = computed(() => {
 const emit = defineEmits(["logout", "save-settings", "refresh-devices", "change-password"]);
 
 function handleOpenDevice(device) {
-  logInfo("device", "device.open", `打开设备工作区：${device.displayName ?? device.serial}`, {
+  logInfo("device", "device.open", `Opened device workspace: ${device.displayName ?? device.serial}`, {
     deviceSerial: device.serial,
     deviceName: device.displayName ?? device.serial,
     details: {
@@ -94,7 +94,7 @@ function handleCloseWorkspace() {
   const device = selectedDevice.value;
 
   if (device?.serial) {
-    logInfo("navigation", "workspace.close", `退出设备工作区：${device.displayName ?? device.serial}`, {
+    logInfo("navigation", "workspace.close", `Left device workspace: ${device.displayName ?? device.serial}`, {
       deviceSerial: device.serial,
       deviceName: device.displayName ?? device.serial,
     });
@@ -107,7 +107,7 @@ function handleTabChange(tabId) {
   const previousTab = activeTab.value;
   activeTab.value = tabId;
 
-  logInfo("navigation", "tab.change", `切换页面：${previousTab} → ${tabId}`, {
+  logInfo("navigation", "tab.change", `Switched page: ${previousTab} → ${tabId}`, {
     details: {
       from: previousTab,
       to: tabId,
@@ -116,7 +116,7 @@ function handleTabChange(tabId) {
 
   if (tabId !== "devices") {
     if (selectedDevice.value?.serial) {
-      logInfo("navigation", "workspace.close", `切换 Tab 关闭设备工作区：${selectedDevice.value.displayName ?? selectedDevice.value.serial}`, {
+      logInfo("navigation", "workspace.close", `Closed device workspace on tab switch: ${selectedDevice.value.displayName ?? selectedDevice.value.serial}`, {
         deviceSerial: selectedDevice.value.serial,
         deviceName: selectedDevice.value.displayName ?? selectedDevice.value.serial,
         details: { reason: "tab-change", tab: tabId },

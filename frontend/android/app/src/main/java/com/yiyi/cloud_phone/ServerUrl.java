@@ -1,11 +1,11 @@
 package com.yiyi.cloud_phone;
 
 /**
- * 后端地址与协议的单一来源。
+ * Single source of truth for the backend address and protocol.
  *
- * 背景：客户端以前把 "http://" 与 "ws://" 硬编码在 7 处，后端上了 TLS 之后
- * 这些调用全部连不上。协议由用户填写的地址决定（https:// 或 wss 由 https 推导），
- * 默认保持 http，不影响既有部署。
+ * Background: the client used to hardcode "http://" and "ws://" in 7 places; once the backend
+ * got TLS, none of those calls could connect. The protocol is decided by the address the user
+ * enters (wss is derived from https); the default stays http so existing deployments are unaffected.
  */
 public final class ServerUrl {
     public static final String SCHEME_HTTP = "http";
@@ -45,8 +45,8 @@ public final class ServerUrl {
     }
 
     /**
-     * 把用户输入的地址拆成「协议 + 主机」。
-     * 接受 "https://1.2.3.4"、"http://example.lan"、"1.2.3.4" 三种写法。
+     * Splits the user-entered address into "protocol + host".
+     * Accepts "https://1.2.3.4", "http://example.lan", and "1.2.3.4".
      */
     public static Split splitInput(String raw) {
         String value = raw == null ? "" : raw.trim();

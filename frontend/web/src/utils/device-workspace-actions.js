@@ -1,54 +1,54 @@
 /** Toolbar buttons above mirror cast viewport. */
 export const DEVICE_WORKSPACE_ACTIONS = [
-  { id: "recents", label: "多任务", icon: "recents", kind: "cast-navigation", pressHold: true },
-  { id: "home", label: "主屏幕", icon: "home", kind: "cast-navigation", pressHold: true },
-  { id: "back", label: "返回", icon: "arrow-left", kind: "cast-navigation", pressHold: true },
-  { id: "screen-off", label: "关闭屏幕", icon: "screen-off", kind: "cast-navigation", pressHold: false },
-  { id: "power", label: "电源", icon: "power", kind: "cast-navigation", pressHold: true },
+  { id: "recents", label: "Recents", icon: "recents", kind: "cast-navigation", pressHold: true },
+  { id: "home", label: "Home", icon: "home", kind: "cast-navigation", pressHold: true },
+  { id: "back", label: "Back", icon: "arrow-left", kind: "cast-navigation", pressHold: true },
+  { id: "screen-off", label: "Screen off", icon: "screen-off", kind: "cast-navigation", pressHold: false },
+  { id: "power", label: "Power", icon: "power", kind: "cast-navigation", pressHold: true },
   {
     id: "rotate",
-    label: "旋转",
+    label: "Rotate",
     icon: "rotate",
     kind: "cast-navigation",
     pressHold: false,
-    title: "顺时针旋转预览 90°（同步左侧「预览旋转」）",
+    title: "Rotate the preview 90° clockwise (syncs with Preview Rotation on the left)",
   },
   {
     id: "volume",
-    label: "音量",
+    label: "Volume",
     icon: "volume",
     kind: "volume-menu",
     pressHold: false,
-    title: "点击展开音量调节",
+    title: "Click to open volume controls",
   },
-  { id: "screenshot", label: "截屏", icon: "camera", kind: "screenshot" },
+  { id: "screenshot", label: "Screenshot", icon: "camera", kind: "screenshot" },
   {
     id: "record",
-    label: "录屏",
+    label: "Record",
     icon: "record",
     kind: "record",
-    title: "录制投屏：有画面保存 MP4，仅音频保存 MP3",
+    title: "Record the cast: saves MP4 with video, MP3 for audio only",
   },
   {
     id: "files",
-    label: "文件管理",
+    label: "Files",
     icon: "folder",
     kind: "files",
-    title: "浏览设备文件系统（根为 /，默认打开 /storage/emulated/0）",
+    title: "Browse the device file system (root is /, opens /storage/emulated/0 by default)",
   },
-  { id: "apps", label: "应用管理", icon: "apps", kind: "apps", title: "列出已安装应用、安装/卸载、冻结与导出 APK" },
+  { id: "apps", label: "Apps", icon: "apps", kind: "apps", title: "List installed apps, install/uninstall, freeze, and export APKs" },
   {
     id: "terminal",
-    label: "终端",
+    label: "Terminal",
     icon: "terminal",
     kind: "terminal",
-    title: "ADB Shell 交互终端（支持 Tab、方向键与彩色输出）",
+    title: "Interactive ADB Shell terminal (supports Tab, arrow keys, and colored output)",
   },
 ];
 
 export const VOLUME_SUB_ACTIONS = [
-  { id: "volume-up", label: "增加", icon: "volume-up" },
-  { id: "volume-down", label: "减小", icon: "volume-down" },
+  { id: "volume-up", label: "Increase", icon: "volume-up" },
+  { id: "volume-down", label: "Decrease", icon: "volume-down" },
 ];
 
 export const CAST_NAVIGATION_ACTION_IDS = new Set(

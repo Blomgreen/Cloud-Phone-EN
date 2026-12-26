@@ -3,11 +3,12 @@ import { computed, ref, watch } from "vue";
 import { getCachedRuntimeState, persistLocalStatePatch } from "../../utils/local-persistence-state.js";
 
 /**
- * 群控页的「网格 + 勾选」状态机（T-430 从 GroupControlPanel 抽出）。
+ * The group-control page "grid + selection" state machine (extracted from GroupControlPanel in T-430).
  *
- * 抽出理由：这块是纯状态与持久化逻辑（谁在网格里、谁被勾选、设备上下线时怎么迁移），
- * 与批量操作的编排（batchMode / 弹窗 / 结果）无关；放在面板里只会把 300 行额度吃光。
- * 状态仍属于调用它的组件实例（composable 只是把代码搬走），父组件通过返回值操作。
+ * Why extracted: this is pure state and persistence logic (who is in the grid, who is selected,
+ * how devices migrate on connect/disconnect), unrelated to batch-operation orchestration
+ * (batchMode / dialogs / results); keeping it in the panel would eat the whole 300-line budget.
+ * State still belongs to the calling component instance (the composable only moves code); the parent operates via the return value.
  */
 export function useGroupControlSelection(devicesRef) {
   const gridSerials = ref([]);
@@ -41,8 +42,9 @@ export function useGroupControlSelection(devicesRef) {
     return onlineDevices.value.map((device) => device.serial);
   }
 
-  // 网格变动后：保留仍然存在的勾选，并自动勾上「这次新进网格」的设备。
-  // 这段顺序（先并集、再按原顺序比较）决定了持久化是否被无谓触发，别随手改写。
+  // After the grid changes: keep selections that still exist and auto-select devices that newly
+  // entered the grid. This ordering (union first, then compare in original order) decides whether
+  // persistence is needlessly triggered - do not rewrite it casually.
   function syncActiveWithGrid(grid, previousGrid) {
     const gridSet = new Set(grid);
     const next = new Set(activeSerials.value.filter((serial) => gridSet.has(serial)));

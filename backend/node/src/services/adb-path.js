@@ -144,13 +144,13 @@ export function resolveAdbPath() {
 
   if (isTermux()) {
     throw new Error(
-      "Termux 未找到 adb。请执行: pkg install android-tools，或设置 CLOUD_PHONE_ADB_PATH。",
+      "adb not found in Termux. Run: pkg install android-tools, or set CLOUD_PHONE_ADB_PATH.",
     );
   }
 
   if (fs.existsSync("/.dockerenv")) {
     throw new Error(
-      "Docker 未找到可执行的 adb。请重建后端镜像（已预装 android-tools-adb），或设置 CLOUD_PHONE_ADB_PATH。",
+      "No executable adb found in Docker. Rebuild the backend image (android-tools-adb is preinstalled) or set CLOUD_PHONE_ADB_PATH.",
     );
   }
 

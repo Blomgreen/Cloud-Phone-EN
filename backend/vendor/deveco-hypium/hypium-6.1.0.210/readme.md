@@ -1,34 +1,34 @@
-## 安装说明
+## Installation instructions
 
-### 自动安装
+### Automatic installation
 
-当前目录下在需要安装包的python环境中执行以下命令安装。
+In the current directory, run the following command in the Python environment where the packages are needed.
 
 ```bash
-# 安装基础包，通过-g执行安装组合模式。
+# Install the base package; use -g to install the combined bundle.
 python install.py -g hypium_basic
 
 
-可以执行以下命令查看目标安装包版本
+Run the following command to see the target package versions
 
 ```bash
 python install.py --show-version
 ```
 
-执行以下命令查看待安装的包
+Run the following command to list the packages to install
 
 ```bash
 python install.py -l
 ```
 
-### 手动安装
+### Manual installation
 
-#### 安装基础包
+#### Install the base package
 
-使用pip install安装目录下的四个pip安装包
-由于存在依赖关系，请按照以下顺序安装
+Use pip install to install the four pip packages in this directory.
+Because of dependencies, install them in this order:
 xdevice, xdevice-devicetest, xdevice-ohos, hypium
-安装命令:
+Install commands:
 
 ```bash
 pip install xdevice-6.1.0.210.tar.gz
@@ -36,4 +36,3 @@ pip install xdevice-devicetest-6.1.0.210.whl
 pip install xdevice-ohos-6.1.0.210.whl
 pip install hypium-6.1.0.210.tar.gz
 ```
-    

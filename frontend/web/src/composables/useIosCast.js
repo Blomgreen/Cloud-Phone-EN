@@ -14,7 +14,7 @@ function delay(ms) {
 
 async function openIosCastWebSocket(serial) {
   const url = buildCastWebSocketUrl(serial);
-  let lastError = new Error("iOS 投屏 WebSocket 连接失败。");
+  let lastError = new Error("iOS cast WebSocket connection failed.");
 
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
@@ -34,7 +34,7 @@ async function openIosCastWebSocket(serial) {
           socket.close();
           if (!settled) {
             settled = true;
-            reject(new Error("iOS 投屏 WebSocket 连接超时。"));
+            reject(new Error("iOS cast WebSocket connection timed out."));
           }
         }, 15_000);
 
@@ -52,7 +52,7 @@ async function openIosCastWebSocket(serial) {
           if (!settled) {
             settled = true;
             clearTimeout(timer);
-            reject(new Error("iOS 投屏 WebSocket 连接失败。"));
+            reject(new Error("iOS cast WebSocket connection failed."));
           }
         };
       });
@@ -91,7 +91,7 @@ export function useIosCast(serialRef, canvasRef, castOptionsRef, rotatorRef, vie
   const getDevice = castHooks.getDevice ?? (() => null);
   const status = ref("idle");
   const errorMessage = ref("");
-  const startupLogText = ref("等待连接日志…");
+  const startupLogText = ref("Waiting for connection logs…");
   const showStartupLogs = ref(false);
   const screenSize = ref({ width: 0, height: 0 });
   const sessionMeta = ref(null);
@@ -266,7 +266,7 @@ export function useIosCast(serialRef, canvasRef, castOptionsRef, rotatorRef, vie
     const serial = unref(serialRef);
 
     if (!serial || !payload?.success) {
-      throw new Error("投屏会话无效。");
+      throw new Error("Invalid cast session.");
     }
 
     errorMessage.value = "";
@@ -277,7 +277,7 @@ export function useIosCast(serialRef, canvasRef, castOptionsRef, rotatorRef, vie
     showStartupLogs.value = true;
     backendSessionActive = true;
     sessionMeta.value = payload;
-    appendStartupLog("iOS 投屏：准备连接…");
+    appendStartupLog("iOS cast: preparing to connect…");
     ingestStartupLogs(payload?.startupLogs ?? []);
     logPollConsumed = Array.isArray(payload?.startupLogs) ? payload.startupLogs.length : 0;
     startLogPolling(serial);
@@ -285,25 +285,25 @@ export function useIosCast(serialRef, canvasRef, castOptionsRef, rotatorRef, vie
     const displaySize = payload?.displaySize ?? getDevice()?.displaySize;
     if (displaySize?.width && displaySize?.height) {
       deviceDisplaySize = { width: displaySize.width, height: displaySize.height };
-      appendStartupLog(`iOS 投屏：设备分辨率 ${displaySize.width} × ${displaySize.height}`);
+      appendStartupLog(`iOS cast: device resolution ${displaySize.width} × ${displaySize.height}`);
     }
 
     const canvas = await resolveCastCanvas(canvasRef, viewportRef);
 
     if (!canvas) {
-      throw new Error("投屏画布未就绪。");
+      throw new Error("Cast canvas not ready.");
     }
 
     try {
       const nextPlayer = new HarmonyJpegPlayer(canvas);
       player.value = nextPlayer;
       socket = await openIosCastWebSocket(serial);
-      appendStartupLog("iOS 投屏：WebSocket 已连接，等待首帧…");
+      appendStartupLog("iOS cast: WebSocket connected, waiting for the first frame…");
 
       socket.onclose = () => {
         if (status.value === "streaming" || status.value === "starting") {
           status.value = "error";
-          errorMessage.value = "iOS 投屏连接已断开。";
+          errorMessage.value = "iOS cast connection lost.";
         }
       };
 
@@ -319,7 +319,7 @@ export function useIosCast(serialRef, canvasRef, castOptionsRef, rotatorRef, vie
           if (status.value !== "streaming") {
             status.value = "streaming";
             showStartupLogs.value = false;
-            appendStartupLog("iOS 投屏：首帧已渲染。");
+            appendStartupLog("iOS cast: first frame rendered.");
           }
         } catch (error) {
           status.value = "error";
@@ -336,7 +336,7 @@ export function useIosCast(serialRef, canvasRef, castOptionsRef, rotatorRef, vie
     } catch (error) {
       status.value = "error";
       errorMessage.value = error instanceof Error ? error.message : "iOS cast failed.";
-      appendStartupLog(`iOS 投屏失败：${errorMessage.value}`);
+      appendStartupLog(`iOS cast failed: ${errorMessage.value}`);
       throw error;
     }
   }

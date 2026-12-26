@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String PREF_NAME = "cloud_phone_settings";
     private static final String KEY_SERVER_HOST = "server_host";
     private static final String KEY_SERVER_PORT = "server_port";
-    // http / https：后端上 TLS 后客户端按此切换 scheme，默认 http 保持向后兼容
+    // http / https: once the backend has TLS the client switches scheme accordingly; the http default keeps backward compatibility
     private static final String KEY_SERVER_SCHEME = "server_scheme";
 
     private LinearLayout serverPanel;
@@ -159,7 +159,7 @@ public class MainActivity extends AppCompatActivity {
                 .putInt(KEY_SERVER_PORT, port)
                 .putString(KEY_SERVER_SCHEME, split.scheme)
                 .apply();
-        // 协议变化会让已保存的 Cookie 失效（域相同但 Secure 语义不同），一并清掉
+        // A protocol change invalidates saved cookies (same domain but different Secure semantics), so clear them too
         ServerUrl.setScheme(split.scheme);
         if (!previousHost.isEmpty()
                 && (!previousHost.equals(host) || previousPort != port
@@ -169,7 +169,7 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    /** 解析地址输入框：允许 "https://host"，协议即时生效（URL 构造都读 ServerUrl）。 */
+    /** Parses the address field: allows "https://host"; the protocol takes effect immediately (all URL building reads ServerUrl). */
     private ServerUrl.Split currentServerInput() {
         ServerUrl.Split split = ServerUrl.splitInput(valueOf(editServerHost));
         ServerUrl.setScheme(split.scheme);

@@ -51,10 +51,10 @@ function backendHealthPlugin() {
 export default defineConfig({
   plugins: [vue(), basicSsl(), backendHealthPlugin()],
   define: {
-      // vue-i18n 的 esm-bundler 版本把这些能力开关留给构建方定义：不定义时走的是
-      // 非 JIT 分支，消息在运行时用 new Function 拼装，会被 CSP 的 script-src 拦死
-      // （现象是整页白屏、控制台只有一条 EvalError）。开启 JIT 后由 AST 直接组装
-      // 渲染函数，全程不 eval，才能在不开 'unsafe-eval' 的前提下正常显示文案。
+      // The esm-bundler build of vue-i18n leaves these capability switches to the bundler config: when undefined it takes the
+      // non-JIT branch, assembling messages at runtime with new Function, which CSP script-src blocks
+      // (symptom: a fully white page with a single EvalError in the console). With JIT enabled the AST assembles
+      // render functions directly with no eval at all, so text renders correctly without 'unsafe-eval'.
       __INTLIFY_JIT_COMPILATION__: true,
       __INTLIFY_DROP_MESSAGE_COMPILER__: false,
       __INTLIFY_PROD_DEVTOOLS__: false,

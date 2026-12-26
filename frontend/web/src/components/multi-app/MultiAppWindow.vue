@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="win11-window__back"
-          title="返回"
+          title="Back"
           @pointerdown.stop
           @click.stop="emit('back')"
           @dblclick.stop
@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="win11-window__chrome-btn"
-          title="最小化"
+          title="Minimize"
           @pointerdown.stop
           @click.stop="emit('minimize')"
           @dblclick.stop
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="win11-window__chrome-btn"
-          :title="window.maximized ? '向下还原' : '最大化'"
+          :title="window.maximized ? 'Restore down' : 'Maximize'"
           @pointerdown.stop
           @click.stop="emit('maximize')"
           @dblclick.stop
@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="win11-window__chrome-btn is-close"
-          title="关闭"
+          title="Close"
           @pointerdown.stop
           @click.stop="emit('close')"
           @dblclick.stop

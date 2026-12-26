@@ -20,7 +20,7 @@ const props = defineProps({
     type: String,
     required: true,
   },
-  /** 控制权快照（T-422），来自 useControlLeaseRegistry；null 表示不显示角标。 */
+  /** Control lease snapshot (T-422) from useControlLeaseRegistry; null means no badge is shown. */
   control: {
     type: Object,
     default: null,
@@ -57,8 +57,9 @@ const displaySrc = ref("");
 const screenshotFailed = ref(false);
 
 /**
- * 对象 URL 解码失败（截图数据损坏、设备中途断开）时浏览器会画破图图标 + alt 文本，
- * 比占位符更难读。这里统一退化成占位态，并释放 URL 避免泄漏。
+ * When object URL decoding fails (corrupt screenshot data, device disconnected mid-way) the
+ * browser draws a broken-image icon + alt text, which is harder to read than a placeholder.
+ * Fall back to the placeholder state uniformly and release the URL to avoid leaks.
  */
 function handleScreenshotError() {
   screenshotFailed.value = true;
@@ -79,8 +80,8 @@ const screenshotAlt = computed(() =>
   t("devices.screenshotAlt", { name: props.device.displayName }),
 );
 
-// 角标只说结论（控制中 / 只读），持有者名字放 title：卡片高度寸土寸金，
-// 长设备名会把右上角两枚胶囊挤到互相遮挡。
+// The badge states only the conclusion (controlled / read-only); the holder name goes in the title:
+// card height is scarce, and long device names would push the two top-right pills into each other.
 const controlBadge = computed(() => {
   const control = props.control;
 

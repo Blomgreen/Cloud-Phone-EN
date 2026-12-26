@@ -12,7 +12,7 @@ export async function ensureHarmonyRpc(session) {
   const rpc = new UitestRpcClient(session.localPort, session.serial);
   await rpc.connectAndCreateDriver();
   session.rpc = rpc;
-  appendHarmonyStartupLog(session, "uitest：Driver 已创建");
+  appendHarmonyStartupLog(session, "uitest: Driver created");
   return rpc;
 }
 
@@ -70,7 +70,7 @@ export async function startHarmonyCastPipe(session) {
 
   if (!session.capture.active) {
     await session.capture.start();
-    appendHarmonyStartupLog(session, "后端：鸿蒙 JPEG 流已启动");
+    appendHarmonyStartupLog(session, "backend: HarmonyOS JPEG stream started");
     logHarmonyCastInfo(session.serial, "cast.pipe.ready", {
       localPort: session.localPort,
       scale: session.castOptions?.scale,
@@ -90,7 +90,7 @@ export async function ensureHarmonyCastPipe(serial) {
   }
 
   await startHarmonyCastPipe(session);
-  appendHarmonyStartupLog(session, "后端：鸿蒙投屏管道就绪");
+  appendHarmonyStartupLog(session, "backend: HarmonyOS cast pipe ready");
   return session;
 }
 

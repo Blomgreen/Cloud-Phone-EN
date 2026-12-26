@@ -44,7 +44,7 @@ export async function ensureServerShell(session, options = {}) {
     socketName: session.socketName,
     localPort: session.localPort,
   });
-  appendCastStartupLog(session, "后端：启动 scrcpy-server shell");
+  appendCastStartupLog(session, "backend: starting the scrcpy-server shell");
 
   const shellProcess = spawnAdbShell(session.serial, shellCommand);
   session.shellProcess = shellProcess;
@@ -57,7 +57,7 @@ export async function ensureServerShell(session, options = {}) {
     scid: session.scid === -1 ? "default" : `0x${session.scid.toString(16)}`,
     tunnel: session.tunnelMode,
   });
-  appendCastStartupLog(session, `后端：scrcpy-server shell 已启动 (pid ${shellProcess.pid ?? "?"})`);
+  appendCastStartupLog(session, `backend: scrcpy-server shell started (pid ${shellProcess.pid ?? "?"})`);
 
   await delay(session.webCast ? 900 : 450);
 

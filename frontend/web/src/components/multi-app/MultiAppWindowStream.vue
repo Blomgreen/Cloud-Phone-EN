@@ -79,9 +79,9 @@ let reconnectAttempts = 0;
 let lastSentVd = { width: 0, height: 0 };
 
 const statusText = computed(() => {
-  if (starting.value) return "正在创建虚拟屏…";
+  if (starting.value) return "Creating virtual display…";
   if (errorMessage.value) return errorMessage.value;
-  if (!ready.value) return "等待画面…";
+  if (!ready.value) return "Waiting for video…";
   return "";
 });
 
@@ -113,7 +113,7 @@ function presentError(raw) {
     showVdError.value = true;
     return;
   }
-  errorMessage.value = text || "投屏启动失败";
+  errorMessage.value = text || "Failed to start casting";
 }
 
 async function releaseBackendConsumer() {
@@ -135,11 +135,11 @@ async function startWindowCast({ force = false, keepBackend = false } = {}) {
 
   const serial = props.device?.serial;
   if (!serial) {
-    presentError("设备序列号无效");
+    presentError("Invalid device serial number");
     return;
   }
   if (props.device?.platform && props.device.platform !== "android") {
-    presentError("多应用窗口投屏目前仅支持 Android 设备");
+    presentError("Multi-app window casting currently supports Android devices only");
     return;
   }
 
@@ -160,7 +160,7 @@ async function startWindowCast({ force = false, keepBackend = false } = {}) {
   try {
     await nextTick();
     if (!canvasRef.value) await nextTick();
-    if (!canvasRef.value) throw new Error("投屏画布未就绪");
+    if (!canvasRef.value) throw new Error("Cast canvas is not ready");
 
     let payload = null;
     if (keepBackend && backendConsumerHeld && backendPayload?.success) {
@@ -170,7 +170,7 @@ async function startWindowCast({ force = false, keepBackend = false } = {}) {
       payload = await withTimeout(
         startDeviceCast(serial, castOptions.value),
         45_000,
-        "创建虚拟屏超时（cast/start），请重试",
+        "Virtual display creation timed out (cast/start); please retry",
       );
       backendPayload = payload;
     }
@@ -211,17 +211,17 @@ async function startWindowCast({ force = false, keepBackend = false } = {}) {
 function scheduleReconnect(reason) {
   if (unmounted || reconnectTimer || starting.value || showVdError.value) return;
   if (reconnectAttempts >= 3) {
-    presentError(reason || "画面中断，重连失败");
+    presentError(reason || "Video interrupted; reconnection failed");
     return;
   }
   reconnectAttempts += 1;
   exitWatch.bumpGrace(15_000);
-  errorMessage.value = "画面中断，正在重连…";
+  errorMessage.value = "Video interrupted; reconnecting…";
   ready.value = false;
   reconnectTimer = window.setTimeout(() => {
     reconnectTimer = null;
     errorMessage.value = "";
-    // keepBackend=true: 重连时不要释放后端 consumer，避免 scrcpy-server 被提前杀掉
+    // keepBackend=true: do not release the backend consumer while reconnecting, to avoid scrcpy-server being killed prematurely
     void startWindowCast({ force: true, keepBackend: true });
   }, 400);
 }

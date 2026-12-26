@@ -7,7 +7,7 @@ function formatTime(date = new Date()) {
 export function createCastStartupLog() {
   const lines = [];
 
-  function reset(placeholder = "等待连接日志…") {
+  function reset(placeholder = "Waiting for connection logs…") {
     lines.length = 0;
     if (placeholder) {
       lines.push(placeholder);
@@ -18,7 +18,7 @@ export function createCastStartupLog() {
     if (!message) {
       return;
     }
-    if (lines.length === 1 && lines[0] === "等待连接日志…") {
+    if (lines.length === 1 && lines[0] === "Waiting for connection logs…") {
       lines.length = 0;
     }
     lines.push(`${formatTime()}  ${message}`);

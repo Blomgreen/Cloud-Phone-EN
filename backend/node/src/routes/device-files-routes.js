@@ -39,11 +39,11 @@ function reportStreamFailure(res, error) {
   const code = error?.code;
 
   if (code === PREMATURE_CLOSE_CODE || res.destroyed) {
-    console.warn("[files] 下载中断：客户端已断开。");
+    console.warn("[files] Download interrupted: client disconnected.");
     return;
   }
 
-  console.error("[files] 下载流写入失败：", error instanceof Error ? error.message : error);
+  console.error("[files] Download stream write failed: ", error instanceof Error ? error.message : error);
 
   if (!res.writableEnded) {
     res.destroy(error instanceof Error ? error : undefined);
@@ -114,7 +114,7 @@ export async function handleDeviceFilesRoute(req, res, method, pathname, url) {
           success: false,
           version: APP_VERSION,
           error: "path_required",
-          message: "缺少 path（查询参数或加密 POST body）。",
+          message: "Missing path (query parameter or encrypted POST body).",
           ...(bodyError ? { detail: bodyError } : {}),
         });
         return true;
@@ -137,7 +137,7 @@ export async function handleDeviceFilesRoute(req, res, method, pathname, url) {
           success: false,
           version: APP_VERSION,
           error: code ?? "device_file_download_failed",
-          message: error instanceof Error ? error.message : "下载失败",
+          message: error instanceof Error ? error.message : "Download failed",
         });
       }
     } finally {
@@ -159,12 +159,12 @@ export async function handleDeviceFilesRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: "path_required",
-        message: "缺少 path（查询参数）。",
+        message: "Missing path (query parameter).",
       });
       return true;
     }
 
-    // 上传会写设备文件系统：strict 下非持有者 409，且在收流前拦下，避免白收一整个包体
+    // Upload writes to the device filesystem: 409 for non-holders under strict, blocked before the body is received so a whole payload is not wasted
     if (denyWriteIfNotController(req, res, serial, "file_upload")) return true;
 
     try {
@@ -181,7 +181,7 @@ export async function handleDeviceFilesRoute(req, res, method, pathname, url) {
           success: false,
           version: APP_VERSION,
           error: "upload_empty_body",
-          message: "上传内容为空。",
+          message: "The upload body is empty.",
         });
         return true;
       }
@@ -196,15 +196,15 @@ export async function handleDeviceFilesRoute(req, res, method, pathname, url) {
         bytes,
       });
     } catch (error) {
-      // 客户端错误要与服务端故障区分开：路径不存在 404、父级不是目录/缺 path 400、
-      // 超限 413，其余才 500。否则「目标目录不存在」会被当成后端故障重试。
+      // Client errors must be distinguished from server faults: missing path 404, parent not a directory / missing path 400,
+      // over limit 413, everything else 500. Otherwise “target directory does not exist” would be retried as a backend fault.
       const status = resolveUploadErrorStatus(error);
 
       sendProtectedJson(res, status, {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "device_file_upload_failed",
-        message: error instanceof Error ? error.message : "上传失败",
+        message: error instanceof Error ? error.message : "Upload failed",
       });
     } finally {
       if (temp?.cleanup) {
@@ -232,7 +232,7 @@ export async function handleDeviceFilesRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: "device_files_failed",
-        message: error instanceof Error ? error.message : "无法读取设备目录",
+        message: error instanceof Error ? error.message : "Unable to read the device directory",
       });
     }
 

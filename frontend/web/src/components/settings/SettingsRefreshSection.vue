@@ -22,7 +22,7 @@ const { t } = useI18n();
 
 <template>
   <div class="settings-section shell-panel-content">
-    <!-- 刷新间隔存在后端（POST /api/local-persistence），viewer 提交会 403 -->
+    <!-- Refresh intervals are stored on the backend (POST /api/local-persistence); a viewer submitting would get 403 -->
     <p v-if="readOnly" class="share-intro">{{ t("access.readOnlyAction") }}</p>
 
     <form @submit.prevent="readOnly ? null : emit('save')">

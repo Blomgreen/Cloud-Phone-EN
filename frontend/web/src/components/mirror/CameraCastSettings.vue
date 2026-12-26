@@ -76,7 +76,7 @@ const cameraIdOptions = computed(() => {
     label: `${camera.id} (${camera.facing}, ${camera.sensorWidth}×${camera.sensorHeight})`,
   }));
 
-  return [{ value: "", label: "按朝向自动选择" }, ...items];
+  return [{ value: "", label: "Auto (by facing)" }, ...items];
 });
 
 const sizeOptions = computed(() => {
@@ -88,11 +88,11 @@ const sizeOptions = computed(() => {
     cameras.value[0];
 
   if (!camera?.sizes?.length) {
-    return [{ value: "", label: "自动（由分辨率/宽高比决定）" }];
+    return [{ value: "", label: "Auto (determined by resolution/aspect ratio)" }];
   }
 
   return [
-    { value: "", label: "自动（由分辨率/宽高比决定）" },
+    { value: "", label: "Auto (determined by resolution/aspect ratio)" },
     ...camera.sizes.map((size) => ({
       value: `${size.width}x${size.height}`,
       label: `${size.width}×${size.height}`,
@@ -106,8 +106,8 @@ const { options: encoderOptions } = useVideoEncoderOptions(
   ({ from, to }) => {
     feedback.warning(
       to
-        ? `当前浏览器无法解码 ${formatCodecPrefix(from.codec)}，已回退 ${formatCodecPrefix(to.codec)}（${to.value}）。`
-        : `当前浏览器无法解码 ${formatCodecPrefix(from.codec)}，且设备未提供其它编码器，投屏会黑屏。`,
+        ? `This browser cannot decode ${formatCodecPrefix(from.codec)}; fell back to ${formatCodecPrefix(to.codec)} (${to.value}).`
+        : `This browser cannot decode ${formatCodecPrefix(from.codec)} and the device provides no other encoder; the cast will show a black screen.`,
     );
   },
 );
@@ -158,15 +158,15 @@ defineExpose({ getSettings });
       <PanelAlert
         v-if="!sdkSupported"
         type="warning"
-        :message="`摄像头投屏需要 Android 12（API 31）及以上，当前设备 SDK ${sdkNumber || '未知'}。`"
+        :message="`Camera casting requires Android 12 (API 31) or above; current device SDK is ${sdkNumber || 'unknown'}.`"
       />
 
       <NCollapse v-else-if="!error" v-model:expanded-names="expandedPanels">
-        <NCollapseItem title="摄像头" name="camera">
+        <NCollapseItem title="Camera" name="camera">
           <NForm size="small" :show-label="true" label-placement="left">
             <MirrorSettingRow
-              label="摄像头"
-              help="对应 scrcpy --camera-id；留空则按朝向选择首个匹配摄像头。"
+              label="Camera"
+              help="Maps to scrcpy --camera-id; leave empty to pick the first matching camera by facing."
             >
               <MirrorSearchableSelect
                 v-model:value="settings.camera.cameraId"
@@ -175,7 +175,7 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="朝向" help="对应 --camera-facing，与摄像头 ID 互斥（指定 ID 时忽略）。">
+            <MirrorSettingRow label="Facing" help="Maps to --camera-facing; mutually exclusive with camera ID (ignored when an ID is set).">
               <MirrorSearchableSelect
                 v-model:value="settings.camera.facing"
                 :options="CAMERA_FACING_OPTIONS"
@@ -183,7 +183,7 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="采集尺寸" help="对应 --camera-size；留空时由分辨率与宽高比自动选择。">
+            <MirrorSettingRow label="Capture size" help="Maps to --camera-size; chosen automatically from resolution and aspect ratio when empty.">
               <MirrorSearchableSelect
                 v-model:value="settings.camera.size"
                 :options="sizeOptions"
@@ -192,8 +192,8 @@ defineExpose({ getSettings });
             </MirrorSettingRow>
 
             <MirrorSettingRow
-              label="宽高比"
-              help="对应 --camera-ar；与显式尺寸互斥，用于在未指定尺寸时筛选分辨率。"
+              label="Aspect ratio"
+              help="Maps to --camera-ar; mutually exclusive with an explicit size; used to filter resolutions when no size is set."
             >
               <MirrorSearchableSelect
                 v-model:value="settings.camera.aspectRatio"
@@ -202,7 +202,7 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="采集帧率" help="对应 --camera-fps，默认 30。">
+            <MirrorSettingRow label="Capture frame rate" help="Maps to --camera-fps; defaults to 30.">
               <NInputNumber
                 v-model:value="settings.camera.fps"
                 :min="1"
@@ -213,8 +213,8 @@ defineExpose({ getSettings });
             </MirrorSettingRow>
 
             <MirrorSettingRow
-              label="高速模式"
-              help="对应 --camera-high-speed，需同时设置帧率且设备支持高速尺寸。"
+              label="High-speed mode"
+              help="Maps to --camera-high-speed; requires a frame rate to be set and the device to support high-speed sizes."
               variant="checkbox"
             >
               <template #control>
@@ -222,13 +222,13 @@ defineExpose({ getSettings });
               </template>
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="启动时打开手电筒" help="对应 --camera-torch。" variant="checkbox">
+            <MirrorSettingRow label="Turn on torch at start" help="Maps to --camera-torch." variant="checkbox">
               <template #control>
                 <NSwitch v-model:value="settings.camera.torch" :disabled="locked" />
               </template>
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="初始变焦" help="对应 --camera-zoom，投屏中可用下方按钮调节。">
+            <MirrorSettingRow label="Initial zoom" help="Maps to --camera-zoom; adjustable with the buttons below while casting.">
               <NInputNumber
                 v-model:value="settings.camera.zoom"
                 :min="1"
@@ -239,20 +239,20 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow v-if="casting" label="投屏中控制">
+            <MirrorSettingRow v-if="casting" label="Controls while casting">
               <NSpace>
-                <NButton size="small" @click="sendCameraControl('torch', { on: true })">手电开</NButton>
-                <NButton size="small" @click="sendCameraControl('torch', { on: false })">手电关</NButton>
-                <NButton size="small" @click="sendCameraControl('zoom-in')">变焦+</NButton>
-                <NButton size="small" @click="sendCameraControl('zoom-out')">变焦−</NButton>
+                <NButton size="small" @click="sendCameraControl('torch', { on: true })">Torch on</NButton>
+                <NButton size="small" @click="sendCameraControl('torch', { on: false })">Torch off</NButton>
+                <NButton size="small" @click="sendCameraControl('zoom-in')">Zoom+</NButton>
+                <NButton size="small" @click="sendCameraControl('zoom-out')">Zoom−</NButton>
               </NSpace>
             </MirrorSettingRow>
           </NForm>
         </NCollapseItem>
 
-        <NCollapseItem title="视频编码" name="video">
+        <NCollapseItem title="Video encoding" name="video">
           <NForm size="small" :show-label="true" label-placement="left">
-            <MirrorSettingRow label="长边上限" :help="'对应 scrcpy -m / max_size，在未指定 camera-size 时生效。'">
+            <MirrorSettingRow label="Max size (long edge)" :help="'Maps to scrcpy -m / max_size; applies when camera-size is not set.'">
               <MirrorSearchableSelect
                 v-model:value="settings.camera.resolution"
                 :options="resolutionOptions"
@@ -260,7 +260,7 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="视频码率 (Mbps)" help="摄像头画面建议使用较高码率。">
+            <MirrorSettingRow label="Video bitrate (Mbps)" help="A higher bitrate is recommended for camera video.">
               <NInputNumber
                 v-model:value="settings.camera.bitRateMbps"
                 :min="1"
@@ -270,7 +270,7 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="编码帧率上限" help="对应 max_fps，与采集帧率取较小值生效。">
+            <MirrorSettingRow label="Max encode frame rate" help="Maps to max_fps; the smaller of this and the capture frame rate takes effect.">
               <NInputNumber
                 v-model:value="settings.camera.maxFps"
                 :min="1"
@@ -280,12 +280,12 @@ defineExpose({ getSettings });
               />
             </MirrorSettingRow>
 
-            <MirrorSettingRow label="视频编码器" :help="encodersError || '优先 H.264 硬件编码。'">
+            <MirrorSettingRow label="Video encoder" :help="encodersError || 'H.264 hardware encoding preferred.'">
               <MirrorSearchableSelect
                 v-model:value="settings.camera.encoder"
                 :options="encoderOptions"
                 :disabled="locked || encodersLoading || !encoderOptions.length"
-                placeholder="选择编码器"
+                placeholder="Select an encoder"
               />
             </MirrorSettingRow>
           </NForm>
@@ -301,8 +301,8 @@ defineExpose({ getSettings });
       </NCollapse>
 
       <div v-if="casting" class="mirror-settings__lock">
-        <NText strong>投屏进行中，参数已锁定</NText>
-        <NText depth="3">停止投屏后可修改</NText>
+        <NText strong>Casting in progress; options are locked</NText>
+        <NText depth="3">Stop the cast to change them</NText>
       </div>
     </NSpin>
   </div>

@@ -61,8 +61,9 @@ const actionFeedback = ref("");
 
 const summary = computed(() => summarizeDevices(props.devices));
 
-// 画廊角标要知道「谁在控制这台设备」。后端没有列表接口（只有按 serial 的单台 GET），
-// 所以这里按当前可见设备串行探测；20 秒一轮，比 45 秒 TTL 富余，又不会打出并发风暴。
+// Gallery badges need to know who controls each device. The backend has no list endpoint
+// (only per-serial GET), so this probes serially over the currently visible devices; a 20s round
+// leaves headroom under the 45s TTL without spawning a concurrency storm.
 const { leases, refreshSerials } = useControlLeaseRegistry();
 let controlPollTimer = null;
 
@@ -90,8 +91,8 @@ const refreshLabel = computed(() => formatRefreshTime(props.lastRefreshedAt));
 const showEmptyState = computed(
   () => !props.devices.length && !props.loading && !props.error,
 );
-// 首屏加载（无任何数据可展示）时用骨架卡占位：既有内容尺寸提示，
-// 也避免空白面板在数据回来时突然撑开造成跳版
+// On first load (no data to show) skeleton cards act as placeholders: they hint at content
+// size and avoid a blank panel suddenly expanding (and reflowing) when data arrives
 const showSkeleton = computed(() => Boolean(props.loading) && !props.devices.length && !props.error);
 const statusText = computed(() => {
   if (props.loading && !props.devices.length) {
@@ -133,7 +134,7 @@ function handleViewDeviceDetails() {
 }
 
 function handleRefreshDevices() {
-  logInfo("device", "devices.refresh", "刷新设备列表");
+  logInfo("device", "devices.refresh", "Refreshing device list");
   emit("refresh");
 }
 
@@ -145,7 +146,7 @@ async function handleDisconnectDevice() {
     return;
   }
 
-  // 断开是写操作（会重启 adbd），只读分享访问下必须明确拒绝而不是静默失败
+  // Disconnect is a write operation (restarts adbd); under read-only share access it must be explicitly rejected rather than failing silently
   if (props.readOnly) {
     actionFeedback.value = t("access.readOnlyAction");
     return;
@@ -168,7 +169,7 @@ async function handleDisconnectDevice() {
     actionFeedback.value = t("devices.contextMenu.disconnectSuccess", {
       name: device.displayName,
     });
-    logInfo("device", "devices.disconnect", `断开无线设备：${device.displayName}`, {
+    logInfo("device", "devices.disconnect", `Disconnected wireless device: ${device.displayName}`, {
       deviceSerial: device.serial,
       deviceName: device.displayName,
     });

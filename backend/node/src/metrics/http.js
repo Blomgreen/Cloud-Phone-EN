@@ -1,11 +1,10 @@
 /**
- * HTTP 埋点与 /metrics 端点。
+ * HTTP instrumentation and the /metrics endpoint.
  *
- * 路由标签为什么要模板化：Prometheus 每条标签组合都是一个独立时间序列，
- * /api/devices/<序列号>/cast/start 这种路径如果原样入标签，几台设备就能把
- * 序列数打爆（还会把序列号带进监控系统）。这里按「资源白名单 + 参数折叠」
- * 归一成 /api/devices/:serial/cast/start，未知片段统一折叠成 :param，
- * registry 里还有 500 条/指标 的硬上限兜底。
+ * Why route labels are templated: every Prometheus label combination is an independent time series. Paths like
+ * /api/devices/<serial>/cast/start would blow up the series count with just a few devices (and leak serials into the
+ * monitoring system). Here a "resource whitelist + parameter folding" normalizes them to /api/devices/:serial/cast/start,
+ * folding unknown segments into :param; the registry additionally enforces a hard cap of 500 series per metric.
  */
 
 import { timingSafeEqual } from "node:crypto";
@@ -15,7 +14,7 @@ import { renderMetrics } from "./registry.js";
 
 const KNOWN_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
 
-/** 后端真实存在的资源名（来自 routes/*.js 的路径定义），只有这些词会原样出现在标签里。 */
+/** Resource names that really exist in the backend (from routes/*.js path definitions); only these words appear verbatim in labels. */
 const DEVICE_RESOURCES = new Set([
   "cast",
   "apps",
@@ -33,7 +32,7 @@ const DEVICE_RESOURCES = new Set([
   "qr-session",
 ]);
 
-/** 资源后面的动作/子资源名；不在表里的片段（包名、文件路径）一律折叠。 */
+/** Action/sub-resource names after a resource; segments not in the table (package names, file paths) are always folded. */
 const ACTION_WORDS = new Set([
   "start",
   "stop",
@@ -75,7 +74,7 @@ const API_PREFIXES = new Set([
   "public",
   "scrcpy",
   "local-persistence",
-  // 两段式端点：/api/ping、/api/access 本身就是完整路径
+  // Two-segment endpoints: /api/ping and /api/access are complete paths themselves
   "ping",
   "access",
 ]);
@@ -99,7 +98,7 @@ function templateDeviceRest(rest) {
   return `/${resource}/${folded.join("/")}`;
 }
 
-/** 把请求路径归一成模板化路由，保证标签基数受控。 */
+/** Normalize a request path into a templated route so label cardinality stays controlled. */
 export function templateRoute(pathname) {
   if (pathname === "/" || pathname === "/index.html") {
     return "/";
@@ -112,7 +111,7 @@ export function templateRoute(pathname) {
   const segments = pathname.split("/").filter(Boolean);
 
   if (segments[0] !== "api") {
-    // 后端不服务静态资源：非 /api 的请求要么是前端代理误打，要么是扫描器
+    // The backend serves no static assets: non-/api requests are either misrouted frontend proxy hits or scanners
     return "/other";
   }
 
@@ -142,8 +141,8 @@ function normalizeMethod(method) {
 }
 
 /**
- * 请求入口埋点：只挂 finish/close 监听，不改任何响应逻辑。
- * close 在客户端提前断开时先于 finish 触发，所以要 de-dupe，避免一次请求记两条。
+ * Request-entry instrumentation: only finish/close listeners are attached; no response logic is changed.
+ * close fires before finish when the client disconnects early, so records are de-duplicated to avoid counting one request twice.
  */
 export function trackHttpRequest(req, res) {
   const startedAt = process.hrtime.bigint();
@@ -157,7 +156,7 @@ export function trackHttpRequest(req, res) {
     recorded = true;
 
     const seconds = Number(process.hrtime.bigint() - startedAt) / 1e9;
-    // 499 不是 HTTP 标准码，是 nginx 的「客户端提前断开」约定，便于和真实状态码区分
+    // 499 is not a standard HTTP code; it is nginx's "client closed request" convention, kept distinct from real status codes
     const status = res.headersSent ? String(res.statusCode) : "499";
     const labels = { method: normalizeMethod(req.method), route: templateRoute(pathname), status };
 
@@ -176,14 +175,14 @@ function isLoopbackRequest(req) {
   if (LOOPBACK_ADDRESSES.has(address)) {
     return true;
   }
-  // 整个 127/8 都是回环；容器 / 反向代理有时给出 127.0.0.x
+  // The whole 127/8 block is loopback; containers / reverse proxies sometimes report 127.0.0.x
   const mapped = address.startsWith("::ffff:") ? address.slice("::ffff:".length) : address;
   return mapped.startsWith("127.");
 }
 
 /**
- * METRICS_TOKEN 在请求时才读：tools/env-loader.js 要等 config/env.js import 后才把
- * .env 灌进 process.env，模块加载期读会读到 undefined。
+ * METRICS_TOKEN is read at request time: tools/env-loader.js only loads .env into process.env after config/env.js is
+ * imported, so reading at module load time would see undefined.
  */
 function configuredMetricsToken() {
   return String(process.env.METRICS_TOKEN ?? "").trim();
@@ -207,7 +206,7 @@ function hasValidMetricsToken(req) {
   const expectedBuffer = Buffer.from(expected, "utf8");
   const providedBuffer = Buffer.from(provided, "utf8");
 
-  // 长度不同直接失败；长度相同再走定长比较，避免按字节提前返回泄露前缀信息
+  // Different lengths fail immediately; equal lengths use a fixed-length comparison so an early byte-wise return does not leak prefix information
   if (expectedBuffer.length !== providedBuffer.length) {
     return false;
   }
@@ -216,15 +215,16 @@ function hasValidMetricsToken(req) {
 }
 
 /**
- * 允许出指标就直接写响应并返回 true；否则返回 false，让调用方走正常的 404。
+ * When metrics are allowed, write the response directly and return true; otherwise return false so the caller falls through
+ * to the normal 404.
  *
- * 为什么拒绝时不自己写 404：本服务对未知路径的 404 是加密信封（sendProtectedJson），
- * 这里若回一段明文 404，攻击者就能用响应差异判断「/metrics 存在但没权限」。
+ * Why not write the 404 here: this service answers unknown paths with an encrypted envelope (sendProtectedJson);
+ * a plaintext 404 here would let an attacker infer "/metrics exists but is unauthorized" from response differences.
  */
 export function serveMetricsIfAuthorized(req, res) {
-  // 一旦配了 METRICS_TOKEN 就一律校验（含本机）：否则「错误 token 也 200」只在回环成立，
-  // 语义会随来源地址漂移，运维很难判断自己配的 token 到底生效没有。
-  // 没配 token 时退回默认策略：只信回环，其它来源一律当作不存在。
+  // Once METRICS_TOKEN is configured it is always verified (including loopback): otherwise "wrong token still gets 200" would only
+  // hold on loopback and the semantics would drift with the source address, making it hard for operators to tell whether their
+  // token actually takes effect. With no token configured, fall back to the default policy: trust loopback only; treat everything else as nonexistent.
   const authorized = configuredMetricsToken() ? hasValidMetricsToken(req) : isLoopbackRequest(req);
 
   if (!authorized) {
@@ -234,7 +234,7 @@ export function serveMetricsIfAuthorized(req, res) {
   const body = renderMetrics();
 
   res.writeHead(200, {
-    // version=0.0.4 是 Prometheus 文本格式的协商版本，抓取端据此解析
+    // version=0.0.4 is the negotiated Prometheus text-format version; scrapers parse accordingly
     "Content-Type": "text/plain; version=0.0.4; charset=utf-8",
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",

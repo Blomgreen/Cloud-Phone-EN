@@ -1,18 +1,18 @@
-**配套Hypium版本: 6.1.0.210**
+**Bundled Hypium version: 6.1.0.210**
 
 # hypium.action.app.launcher
 
-**类型**: `module`
+**Type**: `module`
 
 ## Launcher
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-桌面相关操作，包括滑动找到app并打开，返回桌面首页等, 仅支持手机
+Home-screen operations, including swiping to find and open an app, returning to the home screen, etc.; phones only
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.action.app.launcher import Launcher
@@ -24,31 +24,31 @@ from hypium.action.app.launcher import Launcher
 def find_component(driver: UiDriver, selector: By, max_swipe_times: int = 8) -> UiComponent
 ```
 
-**归属模块**: `hypium.action.app.launcher`
+**Owning module**: `hypium.action.app.launcher`
 
-**归属类**: `Launcher`
+**Owning class**: `Launcher`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在桌面上滑动查找指定控件
+Swipe on the home screen to find the specified control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| selector | By对象指定的控件查找条件 |
-| max_swipe_times | 查找app时，最大滑动桌面屏幕的次数 |
+| selector | Control find condition specified by a By object |
+| max_swipe_times | Maximum number of home-screen swipes when searching for an app |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在桌面滑动查找key为card的控件
+# Swipe on the home screen to find the control with key "card"
 component = Launcher.find_component(driver, BY.key("card"))
 ```
 
@@ -58,32 +58,32 @@ component = Launcher.find_component(driver, BY.key("card"))
 def start_app(driver: UiDriver, app_name: str, match_pattern: MatchPattern = MatchPattern.EQUALS, max_swipe_times: int = 8)
 ```
 
-**归属模块**: `hypium.action.app.launcher`
+**Owning module**: `hypium.action.app.launcher`
 
-**归属类**: `Launcher`
+**Owning class**: `Launcher`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-滑动桌面找到名为 app_name 的应用并点击打开
+Swipe on the home screen to find the app named app_name and tap to open it
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| app_name | 需要查找的app名称(用户看到的app名称，不是包名，用UiView工具看到的text或者description) |
-| max_swipe_times | 查找app时，最大滑动桌面屏幕的次数 |
+| app_name | Name of the app to find (the name the user sees, not the bundle name; the text or description shown by the UiView tool) |
+| max_swipe_times | Maximum number of home-screen swipes when searching for an app |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 桌面点击启动抖音
-Launcher.start_app(driver, "抖音")
+# Tap on the home screen to launch Douyin
+Launcher.start_app(driver, "Douyin")
 ```
 
 ### go_home
@@ -92,30 +92,30 @@ Launcher.start_app(driver, "抖音")
 def go_home(driver: UiDriver)
 ```
 
-**归属模块**: `hypium.action.app.launcher`
+**Owning module**: `hypium.action.app.launcher`
 
-**归属类**: `Launcher`
+**Owning class**: `Launcher`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过按home键回到桌面主页, 如果在其他页面，一般需要连续按2次主页键才能保证回到桌面主页
+Return to the home screen by pressing the home key; if on another page, pressing the home key twice in a row is usually required to guarantee returning to the home screen
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 回到桌面首页
+# Return to the home screen
 Launcher.go_home(driver)
 ```
 
@@ -125,46 +125,46 @@ Launcher.go_home(driver)
 def clear_recent_task(driver: UiDriver, clear_button_id: str = None)
 ```
 
-**归属模块**: `hypium.action.app.launcher`
+**Owning module**: `hypium.action.app.launcher`
 
-**归属类**: `Launcher`
+**Owning class**: `Launcher`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-进入多任务界面并清理后台应用
+Enter the recents screen and clear background apps
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| clear_button_id | 可选, 多任务界面清理按钮的id, 不设置则使用默认的id |
+| clear_button_id | Optional; id of the clear button on the recents screen; uses the default id if not set |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 进入多任务界面清理后台
+# Enter the recents screen and clear background apps
 Launcher.clear_recent_task(driver)
 ```
 
 # hypium.action.device.uidriver
 
-**类型**: `module`
+**Type**: `module`
 
 ## UiDriver
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-设备Ui测试核心功能类, 提供控件查找/设备点击/滑动操作, app启动停止等常用功能
+The core Ui test functionality class for devices; provides common features such as control search, device clicks, swipe operations, and app start/stop
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.action.device.uidriver import UiDriver
@@ -176,30 +176,30 @@ from hypium.action.device.uidriver import UiDriver
 def close_display()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-关闭屏幕, 如果屏幕已经关闭则无动作
+Turn off the screen; no action if the screen is already off
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 关闭屏幕
+# Turn the screen off
 driver.close_display()
 ```
 
@@ -209,30 +209,30 @@ driver.close_display()
 def unlock()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-唤醒并解锁屏幕
+Wake and unlock the screen
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 唤醒并解锁屏幕
+# Wake and unlock the screen
 driver.unlock()
 ```
 
@@ -242,31 +242,31 @@ driver.unlock()
 def set_sleep_time(sleep_time: float)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-设置熄屏时间, 注意该接口设置的熄屏时间仅临时生效, 不会修改系统设置中设置的熄屏时间,
-在屏幕熄屏一次后将恢复设置应用中的熄屏时间
+Set the screen-off time; note that the time set by this interface takes effect only temporarily and does not change the screen-off time set in the system settings,
+After the screen turns off once, the screen-off time set in the Settings app will be restored
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| sleep_time | 熄屏时间, 单位秒 |
+| sleep_time | Screen-off time in seconds |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 设置熄屏时间为600秒
+# Set the screen-off time to 600 seconds
 driver.set_sleep_time(600)
 ```
 
@@ -276,33 +276,33 @@ driver.set_sleep_time(600)
 def restore_sleep_time()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-恢复设置应用中设置的熄屏时间。注意需要先调用driver.set_sleep_time后该接口才能正常调用，否则
-会执行失败。
+Restore the screen-off time set in the Settings app. Note that driver.set_sleep_time must be called first for this interface to work, otherwise
+will fail.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 设置熄屏时间为600秒
+# Set the screen-off time to 600 seconds
 driver.set_sleep_time(600)
-# 恢复设置应用中设置的熄屏时间
+# Restore the screen-off time set in the Settings app
 driver.restore_sleep_time()
 ```
 
@@ -312,33 +312,33 @@ driver.restore_sleep_time()
 def add_hook(hook_type, hook_id, callback)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-添加操作事件钩子
+Add an operation event hook
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| hook_type | 钩子函数触发的事件类型, 当前仅支持EventManager.EVENT_UI_ACTION_START, 该钩子函数会在框架进行设备操作前触发 |
-| hook_id | 钩子函数自定义id, 每个id对应一个钩子函数, 相同的id会覆盖已有的钩子函数, 不同的id可以设置多个钩子函数 |
-| callback | 钩子函数, 函数签名为callback(event_type: str, param: dict) |
+| hook_type | The event type that triggers the hook function; currently only EventManager.EVENT_UI_ACTION_START is supported, which fires before the framework performs a device operation |
+| hook_id | Custom id of the hook function; each id corresponds to one hook function. The same id overwrites the existing hook; different ids can register multiple hook functions |
+| callback | Hook function with signature callback(event_type: str, param: dict) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 from hypium.utils.event_manager import EventManager
-# 为EventManager.EVENT_UI_ACTION_START事件添加一个钩子函数print_test, 钩子函数id为id为perf_hook
+# Add a hook function print_test to the EventManager.EVENT_UI_ACTION_START event; the hook id is perf_hook
 driver.add_hook(EventManager.EVENT_UI_ACTION_START, "perf_hook", print_test)
 ```
 
@@ -348,32 +348,32 @@ driver.add_hook(EventManager.EVENT_UI_ACTION_START, "perf_hook", print_test)
 def remove_hook(hook_type, hook_id)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-移除操作事件钩子
+Remove the operation event hook
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| hook_type | 钩子函数触发的事件类型, 当前仅支持EventManager.EVENT_UI_ACTION_START, 该钩子函数会在框架进行设备操作前触发 |
-| hook_id | 钩子函数自定义id, 每个id对应一个钩子函数 |
+| hook_type | The event type that triggers the hook function; currently only EventManager.EVENT_UI_ACTION_START is supported, which fires before the framework performs a device operation |
+| hook_id | Custom id of the hook function; each id corresponds to one hook function |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 from hypium.utils.event_manager import EventManager
-# 移除EventManager.EVENT_UI_ACTION_START事件中id为perf_hook的钩子
+# Remove the hook with id perf_hook from the EventManager.EVENT_UI_ACTION_START event
 driver.remove_hook(EventManager.EVENT_UI_ACTION_START, "perf_hook")
 ```
 
@@ -383,31 +383,31 @@ driver.remove_hook(EventManager.EVENT_UI_ACTION_START, "perf_hook")
 def remove_all_hooks(hook_type)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-移除指定事件的所有钩子
+Remove all hooks for the specified event
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| hook_type | 钩子函数触发的事件类型 |
+| hook_type | The event type that triggers the hook function |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 from hypium.utils.event_manager import EventManager
-# 移除EventManager.EVENT_UI_ACTION_START事件的所有钩子
+# Remove all hooks from the EventManager.EVENT_UI_ACTION_START event
 driver.remove_all_hooks(EventManager.EVENT_UI_ACTION_START)
 ```
 
@@ -417,42 +417,42 @@ driver.remove_all_hooks(EventManager.EVENT_UI_ACTION_START)
 def connect(connector="hdc", **kwargs) -> 'UiDriver'
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在非hypium用例类中快速创建driver, hypium用例类中请使用UiDriver(self.device1)创建UiDriver
-默认连接第一可用的设备
+Quickly create a driver outside hypium test case classes; inside hypium test case classes, use UiDriver(self.device1) to create the UiDriver
+Connect to the first available device by default
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| connector | 设备连接模式, 当前仅支持hdc |
-| kwargs | 其他配置参数, 当前支持<br>device_sn: 指定连接的设备sn号, 不指定则使用hdc读取的第一个设备<br>report_path: 指定driver落盘日志保存目录, 默认为工作目录reports下当前时间命名的目录, 不存在会自动创建<br>如果指定目录，则日志保存到指定目录中，指定目录必须存在<br>log_level: 指定打印日志级别, 默认info -- 当前支持info/debug<br>connector_server: 远程设备服务器地址, 格式为(ip, port), 在连接远程hdc server时使用。 |
+| connector | Device connection mode; currently only hdc is supported |
+| kwargs | Other configuration parameters; currently supported:<br>device_sn: SN of the device to connect to; uses the first device read by hdc if not specified<br>report_path: directory for driver on-disk logs; defaults to a directory named with the current time under reports/ in the working directory and is created automatically if missing<br>if a directory is specified, logs are saved there and the directory must exist<br>log_level: log level; default info -- currently supports info/debug<br>connector_server: remote device server address in the form (ip, port), used when connecting to a remote hdc server. |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 连接默认设备
+# Connect to the default device
 driver = UiDriver.connect()
-# 连接指定设备
+# Connect to the specified device
 driver = UiDriver.connect(device_sn="xxxxxx")
-# 自定义落盘日志目录
+# Custom on-disk log directory
 driver = UiDriver.connect(report_path="tmp")
-# 开启debug日志
+# Enable debug logging
 driver = UiDriver.connect(log_level="debug")
-# 连接远程设备
+# Connect to the remote device
 driver = UiDriver.connect(connector_server=("10.176.11.11", 8710))
-# 注意结束driver使用后需要调用driver.close清理端口, 释放资源
+# Note: after finishing with the driver, call driver.close to clean up ports and release resources
 driver.close()
 ```
 
@@ -462,37 +462,37 @@ driver.close()
 def close()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-关闭驱动, 断开与设备的连接并清理连接资源。
-仅当使用UiDriver.connect方式创建设备驱动，并且驱动对象不再使用时调用。
-如果在Hypium框架用例工程中创建驱动则无需主动调用，任务直接结束会自动完成释放。
+Close the driver, disconnect from the device, and clean up connection resources.
+Call only when the device driver was created via UiDriver.connect and the driver object is no longer used.
+If the driver is created inside a Hypium framework test project, no explicit call is needed; release is completed automatically when the task ends.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 
-# 通过UiDriver.connect方式连接
+# Connect via UiDriver.connect
 driver = UiDriver.connect()
-# 调用driver执行操作
+# Call driver to perform the operation
 driver.go_home()
-# 不再使用driver时关闭
+# Close it when the driver is no longer used
 driver.close()
 ```
 
@@ -502,15 +502,15 @@ driver.close()
 def device_sn()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 属性
+**Type**: property
 
-**描述**
+**Description**
 
-读取设备的sn号
+Read the device's sn
 
 ### log
 
@@ -518,15 +518,15 @@ def device_sn()
 def log() -> ILog
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 属性
+**Type**: property
 
-**描述**
+**Description**
 
-日志模块, 支持打印记录到用例报告中的日志
+Logging module; supports printing logs recorded into the test case report
 
 ### get_device_type
 
@@ -534,30 +534,30 @@ def log() -> ILog
 def get_device_type() -> str
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-读取设备类型
+Read the device type
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### set_implicit_wait_time
@@ -566,27 +566,27 @@ def get_device_type() -> str
 def set_implicit_wait_time(wait_time: float)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-设置操作控件类的接口在控件未出现时等待的超时时间
+Set the timeout for control-operation interfaces to wait when the control has not appeared
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| wait_time | 操作控件类的接口在控件未出现时等待的时间 |
+| wait_time | Time control-operation interfaces wait when the control has not appeared |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 driver.set_implicit_wait_time(10)
@@ -598,33 +598,33 @@ driver.set_implicit_wait_time(10)
 def hdc(cmd, timeout: float = 60) -> str
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-执行hdc命令
+Execute the hdc command
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| cmd | 执行的hdc命令 |
-| timeout | 超时时间, 单位秒 |
+| cmd | The hdc command to run |
+| timeout | Timeout in seconds |
 
-**返回值**
+**Return value**
 
-命令执行后的回显内容
+The command's echoed output after execution
 
-**示例**
+**Example**
 
 ```python
-# 执行hdc命令list targets
+# Run the hdc command list targets
 echo = driver.hdc("list targets")
-# 执行hdc命令hilog, 设置30秒超时
+# Run the hdc command hilog; set a 30-second timeout
 echo = driver.hdc("hilog", timeout = 30)
 ```
 
@@ -634,33 +634,33 @@ echo = driver.hdc("hilog", timeout = 30)
 def shell(cmd: str, timeout: float = 60) -> str
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在设备端shell中执行命令
+Execute a command in the device-side shell
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| cmd | 执行的shell命令 |
-| timeout | 超时时间, 单位秒 |
+| cmd | The shell command to run |
+| timeout | Timeout in seconds |
 
-**返回值**
+**Return value**
 
-命令执行后的回显内容
+The command's echoed output after execution
 
-**示例**
+**Example**
 
 ```python
-# 在设备shell中执行命令ls -l
+# Run the command ls -l in the device shell
 echo = driver.shell("ls -l")
-# 在设备shell中执行命令top, 设置10秒超时时间
+# Run the command top in the device shell; set a 10-second timeout
 echo = driver.shell("top", timeout=10)
 ```
 
@@ -670,32 +670,32 @@ echo = driver.shell("top", timeout=10)
 def pull_file(device_path: str, local_path: str = None, timeout: int = 60)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-从设备端的传输文件到pc端
+Transfer a file from the device to the PC
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| device_path | 设备侧保存文件的路径 |
-| local_path | PC侧保存文件的路 |
-| timeout | 拉取文件超时时间, 默认60秒 |
+| device_path | Path where the file is saved on the device |
+| local_path | Path where the file is saved on the PC |
+| timeout | File pull timeout; default 60 seconds |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 从设备中拉取文件"/data/local/tmp/test.log"保存到pc端的test.log
+# Pull the file "/data/local/tmp/test.log" from the device and save it as test.log on the PC
 driver.pull_file("/data/local/tmp/test.log", "test.log")
 ```
 
@@ -705,32 +705,32 @@ driver.pull_file("/data/local/tmp/test.log", "test.log")
 def push_file(local_path: str, device_path: str, timeout: int = 60)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-从pc端传输文件到设备端
+Transfer a file from the PC to the device
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| local_path | PC侧文件的路径 |
-| device_path | 设备侧文件的路径 |
-| timeout | 推送文件超时时间 |
+| local_path | Path of the file on the PC |
+| device_path | Path of the file on the device |
+| timeout | File push timeout |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 从设备中推送文件test.hap保存到设备端的"/data/local/tmp/test.hap"
+# Push the file test.hap from the device to the device path "/data/local/tmp/test.hap"
 driver.push_file("test.hap", "/data/local/tmp/test.hap")
 ```
 
@@ -740,30 +740,30 @@ driver.push_file("test.hap", "/data/local/tmp/test.hap")
 def has_file(file_path: str) -> bool
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-查询设备中是否有存在路径为file_path的文件
+Check whether a file exists on the device at the path file_path
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| file_path | 需要检查的设备端文件路径 |
+| file_path | Path of the device-side file to check |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 查询设备端是否存在文件/data/local/tmp/test_file.txt
+# Query whether the file /data/local/tmp/test_file.txt exists on the device
 driver.has_file("/data/local/tmp/test_file.txt")
 ```
 
@@ -773,30 +773,30 @@ driver.has_file("/data/local/tmp/test_file.txt")
 def wait(wait_time: float)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-等待wait_time秒
+Wait wait_time seconds
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| wait_time | 等待秒数 |
+| wait_time | Number of seconds to wait |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 等待5秒钟
+# Wait 5 seconds
 driver.wait(5)
 ```
 
@@ -806,33 +806,33 @@ driver.wait(5)
 def start_app(package_name: str, page_name: str = None, params: str = "", wait_time: float = 1)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据包名启动指定的app
+Launch the specified app by bundle name
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_name | 应用程序包名(bundle_name) |
-| page_name | 应用内页面名称(ability_name) |
-| params | 其他传递给aa命令行参数 |
-| wait_time | 发送启动指令后，等待app启动的时间 |
+| package_name | Application bundle name (bundle_name) |
+| page_name | In-app page name (ability_name) |
+| params | Other command-line arguments passed to aa |
+| wait_time | Time to wait for the app to start after sending the launch command |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 启动包名为com.huawei.hmos.browser应用的MainAbility
+# Launch the MainAbility of the app with bundle name com.huawei.hmos.browser
 driver.start_app("com.huawei.hmos.browser", "MainAbility")
 ```
 
@@ -842,31 +842,31 @@ driver.start_app("com.huawei.hmos.browser", "MainAbility")
 def stop_app(package_name: str, wait_time: float = 0.5)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-停止指定的应用
+Stop the specified app
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_name | 应用程序包名 |
-| wait_time | 停止app后延时等待的时间, 单位为秒 |
+| package_name | Application bundle name |
+| wait_time | Delay after stopping the app, in seconds |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 停止包名为com.huawei.hmos.browser的应用
+# Stop the app with bundle name com.huawei.hmos.browser
 driver.stop_app("com.huawei.hmos.browser")
 ```
 
@@ -876,27 +876,27 @@ driver.stop_app("com.huawei.hmos.browser")
 def has_app(package_name: str) -> bool
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-查询是否安装指定包名的app
+Check whether the app with the specified bundle name is installed
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_name | 需要检查的应用程序包名 |
+| package_name | Bundle name of the application to check |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 has_app = driver.has_app("com.huawei.hmos.settings")
@@ -908,28 +908,28 @@ has_app = driver.has_app("com.huawei.hmos.settings")
 def current_app() -> (str, str)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取当前前台运行的app信息
+Get the currently running foreground app's information
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-app包名和页面名称, 例如('com.huawei.hmos.settings', 'com.huawei.hmos.settings.MainAbility'),
-如果读取失败则返回(None, None)
+The app bundle name and page name, e.g. ('com.huawei.hmos.settings', 'com.huawei.hmos.settings.MainAbility'),
+Returns (None, None) if reading fails
 
-**示例**
+**Example**
 
 ```python
 package_name, page_name = driver.current_app()
@@ -941,33 +941,33 @@ package_name, page_name = driver.current_app()
 def install_app(package_path: str, options: str = "", **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-安装app
+Install the app
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_path | PC端保存的安装包路径 |
-| options | 传递给install命令的额外参数 |
+| package_path | Path where the installation package is stored on the PC |
+| options | Extra parameters passed to the install command |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 安装路径为test.hap的安装包到手机
+# Install the package at path test.hap onto the phone
 driver.install_app(r"test.hap")
-# 替换安装路径为test.hap的安装包到手机(增加-r参数指定替换安装)
+# Replace-install the package at path test.hap onto the phone (add the -r flag for a replacement install)
 driver.install_app(r"test.hap", "-r")
 ```
 
@@ -977,27 +977,27 @@ driver.install_app(r"test.hap", "-r")
 def uninstall_app(package_name: str, **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-卸载App
+Uninstall the app
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_name | 需要卸载的app包名 |
+| package_name | Bundle name of the app to uninstall |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 driver.uninstall_app("com.ohos.devicetest")
@@ -1009,30 +1009,30 @@ driver.uninstall_app("com.ohos.devicetest")
 def clear_app_data(package_name: str)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-清除app的数据
+Clear the app's data
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_name | app包名，对应Openharmony中的bundle name |
+| package_name | App bundle name, corresponding to the bundle name in OpenHarmony |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 清除包名为com.tencent.mm的应用的所有数据
+# Clear all data of the app with bundle name com.tencent.mm
 driver.clear_app_data("com.tencent.mm")
 ```
 
@@ -1042,30 +1042,30 @@ driver.clear_app_data("com.tencent.mm")
 def wake_up_display()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-唤醒屏幕
+Wake the screen
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 唤醒屏幕
+# Wake the screen
 driver.wake_up_display()
 ```
 
@@ -1075,30 +1075,30 @@ driver.wake_up_display()
 def get_display_rotation() -> DisplayRotation
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取当前设备的屏幕显示方向
+Get the current device's display orientation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 获取当前设备的屏幕显示方向
+# Get the current device's display orientation
 display_rotation = driver.get_display_rotation()
 ```
 
@@ -1108,33 +1108,33 @@ display_rotation = driver.get_display_rotation()
 def set_display_rotation(rotation: DisplayRotation)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将设备的屏幕显示方向设置为指定的显示方向。注意部分应用不支持旋转，该接口设置的旋转方向在
-此类应用上不会生效
+Set the device's display orientation to the specified orientation. Note that some apps do not support rotation; the rotation direction set by this interface in
+Has no effect on this type of app
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| rotation | 屏幕旋转方向, 取值范围为DisplayRotation枚举值。 |
+| rotation | Screen rotation direction; values are DisplayRotation enum values. |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 顺时针选择90度
+# Rotate 90° clockwise
 driver.set_display_rotation(DisplayRotation.ROTATION_90)
-# 顺时针选择180度
+# Rotate 180° clockwise
 driver.set_display_rotation(DisplayRotation.ROTATION_180)
 ```
 
@@ -1144,30 +1144,30 @@ driver.set_display_rotation(DisplayRotation.ROTATION_180)
 def set_display_rotation_enabled(enabled: bool)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-启用/禁用设备旋转屏幕的功能
+Enable/disable the device's screen-rotation feature
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| enabled | 能否旋转屏幕的标识 |
+| enabled | Whether the screen can rotate |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 设置开启/关闭设备自动旋转。
+# Enable or disable the device's auto-rotate.
 driver.set_display_rotation_enabled(True)
 driver.set_display_rotation_enabled(False)
 ```
@@ -1178,46 +1178,46 @@ driver.set_display_rotation_enabled(False)
 def drag(start: Union[ISelector, tuple, IUiComponent], end: Union[ISelector, tuple, IUiComponent], area: Union[ISelector, IUiComponent] = None, press_time: float = 1.5, drag_time: float = 1, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据指定的起始和结束位置执行拖拽操作，起始和结束的位置可以为控件或者屏幕坐标
+Perform a drag operation between the specified start and end positions; the start and end can be controls or screen coordinates
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start | 拖拽起始位置，支持三种类型：<br>1. BY控件选择器<br>2. 控件对象<br>3. 屏幕坐标（通过tuple类型指定，例如(100, 200)， 其中100为x轴坐标，200为y轴坐标，<br>或相对于区域长度和宽度的比例坐标，例如(0.1, 0.2)。) |
-| end | 拖拽结束位置<br>1. BY控件选择器<br>2. 控件对象<br>3. 屏幕坐标（通过tuple类型指定，例如(100, 200)， 其中100为x轴坐标，200为y轴坐标，<br>或者相对于区域长度和宽度的比例坐标，例如(0.1, 0.2)。) |
-| area | 拖拽操作区域，可以为控件BY.text("画布"), 或者使用find_component找到的控件对象。<br>目前仅在start或者end为坐标时生效，指定区域后，当start和end为坐标时，其坐标将被视为相对于指定的区域<br>的相对位置坐标。 |
-| press_time | 拖拽操作开始时，长按的时间, 默认为1.5s。 该参数仅设备API level >= 20时支持设置。 |
-| drag_time | 拖动的时间， 默认为1s(整个拖拽操作总时间 = press_time + drag_time) |
-| speed | 拖拽速度, 指定速度时, drag_time不生效 |
+| start | Drag start position; supports three types:<br>1. BY control selector<br>2. Control object<br>3. Screen coordinates (specified via tuple, e.g. (100, 200), where 100 is the x coordinate and 200 is the y coordinate,<br>or ratio coordinates relative to the area's length and width, e.g. (0.1, 0.2).) |
+| end | Drag end position<br>1. BY control selector<br>2. Control object<br>3. Screen coordinates (specified via tuple, e.g. (100, 200), where 100 is the x coordinate and 200 is the y coordinate,<br>or ratio coordinates relative to the area's length and width, e.g. (0.1, 0.2).) |
+| area | Drag operation area; can be the control BY.text("Canvas") or a control object found with find_component.<br>Currently only effective when start or end is a coordinate; after specifying the area, coordinates for start and end are treated as positions relative to the specified area. |
+| press_time | Hold time at the start of the drag operation; default 1.5s. This parameter is only supported on device API level >= 20. |
+| drag_time | Drag time; default 1s (total drag operation time = press_time + drag_time) |
+| speed | Drag speed; when a speed is specified, drag_time has no effect |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 拖拽文本为"文件.txt"的控件到文本为"上传文件"的控件
-driver.drag(BY.text("文件.txt"), BY.text("上传文件"))
-# 拖拽id为"start_bar"的控件到坐标(100, 200)的位置, 拖拽时间为2秒
+# Drag the control with text "File.txt" onto the control with text "Upload file"
+driver.drag(BY.text("File.txt"), BY.text("Upload file"))
+# Drag the control with id "start_bar" to position (100, 200); drag duration 2 seconds
 driver.drag(BY.key("start_bar"), (100, 200), drag_time=2)
 
-# 在id为"Canvas"的控件上执行拖拽操作，从"Canvas"控件中(0.1， 0.5)的位置拖拽到(0.9, 0.5)位置。
-# 假如"Canvas"控件左上角坐标(100, 100), 宽度为200，高度为50，此操作等价于
+# Perform a drag operation on the control with id "Canvas", dragging from (0.1, 0.5) to (0.9, 0.5) inside the "Canvas" control.
+# If the "Canvas" control's top-left corner is at (100, 100) with width 200 and height 50, this operation is equivalent to
 # driver.drag((100 + 0.1 * 200, 100 + 0.5 * 50), (100 + 0.9 * 200, 100 + 0.5 * 50))
 driver.drag((0.1, 0.5), (0.9, 0.5), area=BY.id("Canvas"))
 
-# 在滑动条上执行拖拽操作, 以滑动条组件左上角为原点, 从滑动条区域中的(10, 10)拖拽到(10, 200)。
-# 假设滑动条左上角坐标为(500, 500), 此操作等价于driver.drag((500 + 10, 500 + 10), (500 + 10, 500 + 200))
+# Perform a drag operation on the slider, using the slider component's top-left corner as the origin, dragging from (10, 10) to (10, 200) inside the slider area.
+# Assume the slider's top-left corner is at (500, 500); this operation is equivalent to driver.drag((500 + 10, 500 + 10), (500 + 10, 500 + 200))
 driver.drag((10, 10), (10, 200), area=BY.type("Slider"))
 ```
 
@@ -1227,44 +1227,44 @@ driver.drag((10, 10), (10, 200), area=BY.type("Slider"))
 def touch(target: Union[ISelector, IUiComponent, tuple], mode: str = "normal", scroll_target: Union[ISelector, IUiComponent] = None, wait_time: float = 0.1, offset: tuple = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据选定的控件或者坐标位置执行点击操作
+Perform a click operation at the selected control or coordinate position
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 需要点击的目标，可以为控件(通过By类指定)或者屏幕坐标(通过tuple类型指定，<br>例如(100, 200)， 其中100为x轴坐标，200为y轴坐标), 或者使用find_component找到的控件对象 |
-| mode | 点击模式，目前支持:<br>"normal" 点击<br>"long" 长按（长按后放开）<br>"double" 双击 |
-| scroll_target | 指定可滚动的控件，在该控件中滚动搜索指定的目标控件target。仅在<br>target为`By`对象时有效 |
-| wait_time | 点击后等待响应的时间，默认0.1s |
-| offset | 点击坐标相对目标控件的偏移, 例如(0.5, 0.5)表示点击目标中心, (0, 0)表示左上角, (1, 1)表示右下角<br>支持负数, 每个方向的偏移值取值范围为[-1, 1] |
+| target | The target to click; can be a control (specified via the By class), screen coordinates (specified via tuple,<br>e.g. (100, 200), where 100 is the x coordinate and 200 is the y coordinate), or a control object found with find_component |
+| mode | Click mode; currently supported:<br>"normal" click<br>"long" long press (released after the hold)<br>"double" double click |
+| scroll_target | Specifies the scrollable control in which the target control is searched by scrolling. Only effective<br>when target is a `By` object |
+| wait_time | Time to wait for a response after clicking; default 0.1s |
+| offset | Offset of the click coordinates relative to the target control; e.g. (0.5, 0.5) clicks the target center, (0, 0) the top-left corner, (1, 1) the bottom-right corner<br>Negative values supported; the offset range per direction is [-1, 1] |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 点击文本为"hello"的控件
+# Click the control with text "hello"
 driver.touch(BY.text("hello"))
-# 点击(100, 200)的位置
+# Click the position (100, 200)
 driver.touch((100, 200))
-# 点击比例坐标为(0.8, 0.9)的位置
+# Click the position at ratio coordinates (0.8, 0.9)
 driver.touch((0.8, 0.9))
-# 双击确认按钮(控件文本为"确认", 类型为"Button")
-driver.touch(BY.text("确认").type("Button"), mode=UiParam.DOUBLE)
-# 在类型为Scroll的控件上滑动查找文本为"退出"的控件并点击
-driver.touch(BY.text("退出"), scroll_target=BY.type("Scroll"))
-# 长按比例坐标为(0.8, 0.9)的位置
+# Double-click the Confirm button (control text "Confirm", type "Button")
+driver.touch(BY.text("Confirm").type("Button"), mode=UiParam.DOUBLE)
+# Swipe on the control of type Scroll to find the control with text "Exit" and click it
+driver.touch(BY.text("Exit"), scroll_target=BY.type("Scroll"))
+# Long-press the position at ratio coordinates (0.8, 0.9)
 driver.touch((0.8, 0.9), mode="long")
 ```
 
@@ -1274,34 +1274,34 @@ driver.touch((0.8, 0.9), mode="long")
 def find_image(image_path_pc: str, mode="sift", **kwargs) -> Rect
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在屏幕上查找指定图片的位置
+Find the position of the specified image on the screen
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path_pc | 模板图片的路径 |
-| mode | 图片匹配模式, 支持template和sift, 图片分辨率/旋转变化对sift模式影响相对较小，但sift模式难以处理缺少较复杂图案<br>的纯色，无线条图片 |
-| kwargs | 其他配置参数<br>min_match_point: sift模式支持, 最少匹配特征点数, 值越大匹配越严格, 默认为16<br>similarity: template模式支持，图片最小相似度 |
+| image_path_pc | Path of the template image |
+| mode | Image match mode; supports template and sift. Image resolution/rotation changes affect sift mode relatively little, but sift mode struggles with solid-color images and images without lines that lack complex patterns |
+| kwargs | Other configuration parameters<br>min_match_point: supported in sift mode; minimum number of matched feature points -- higher means stricter matching; default 16<br>similarity: supported in template mode; minimum image similarity |
 
-**返回值**
+**Return value**
 
-图片在屏幕上的矩形区域位置, 如果没有找到则返回None
+The image's rectangular region on the screen; returns None if not found
 
-**示例**
+**Example**
 
 ```python
-# 在屏幕上查找icon.png的位置
+# Find the position of icon.png on the screen
 bounds = driver.find_image("icon.png")
-# 点击图片中心坐标
+# Click the center coordinates of the image
 driver.touch(bounds.get_center())
 ```
 
@@ -1311,42 +1311,42 @@ driver.touch(bounds.get_center())
 def touch_image(image_path_pc: str, mode: str = "normal", similarity: float = 0.95, wait_time: int = 0.1, **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在屏幕上显示内容同图片image_path_pc内容相同的位置执行点击操作， 注意模板图片分辨率需与屏幕目标区域一致，
-如果图片被缩放或旋转将无法正常匹配到正确的位置。
+Click the position on the screen whose displayed content matches the image at image_path_pc; note that the template image's resolution must match the target region on the screen,
+If the image is scaled or rotated, it will not match the correct position properly.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path_pc | 需要点击的图像的存储路径(图片存储在PC端) |
-| mode | 点击模式，目前支持:<br>"normal" 点击<br>"long" 长按（长按后放开）<br>"double" 双击 |
-| wait_time | 点击后等待响应的时间，默认0.1s |
-| kwargs | 其他配置参数<br>min_match_point: 最少匹配特征点数, 值越大匹配越严格, 默认为16个(同similarity参数独立，用于控制另外一种算法匹配图片) |
+| image_path_pc | Storage path of the image to click (stored on the PC) |
+| mode | Click mode; currently supported:<br>"normal" click<br>"long" long press (released after the hold)<br>"double" double click |
+| wait_time | Time to wait for a response after clicking; default 0.1s |
+| kwargs | Other configuration parameters<br>min_match_point: minimum number of matched feature points -- higher means stricter matching; default 16 (independent of the similarity parameter; controls image matching with the other algorithm) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 使用图片的方式点击屏幕上显示内容为button.jpeg的位置
+# Use the image to click the position on the screen whose displayed content matches button.jpeg
 driver.touch_image("button.jpeg")
-# 双击图片button.jpeg的位置
+# Double-click the position of the image button.jpeg
 driver.touch_image("button.jpeg", mode=UiParam.DOUBLE)
-# 长按图片button.jpeg的位置
+# Long-press the position of the image button.jpeg
 driver.touch_image("button.jpeg", mode=UiParam.LONG)
-# 点击图片button.jpeg的位置, 相似度设置为0.8
+# Click the position of the image button.jpeg; similarity set to 0.8
 driver.touch_image("button.jpeg", similarity=0.8)
-# 点击图片button.jpeg的位置, 特征点最少匹配16个
+# Click the position of the image button.jpeg; minimum 16 matched feature points
 driver.touch_image("button.jpeg", min_match_point=16)
 ```
 
@@ -1356,33 +1356,33 @@ driver.touch_image("button.jpeg", min_match_point=16)
 def switch_component_status(component: Union[ISelector, IUiComponent], checked: bool)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-切换带有状态的控件的状态，例如单选框选中与取消选中
+Toggle the state of a stateful control, e.g. select/deselect a radio button
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | 操作的目标控件 |
-| checked | 设置控件的check状态 |
+| component | The target control to operate on |
+| checked | Sets the control's check state |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 切换id为"confirm_checkbox"的控件为选中状态
+# Switch the control with id "confirm_checkbox" to the checked state
 driver.switch_component_status(BY.key("confirm_checkbox"), checked=True)
-# 切换id为"confirm_checkbox"的控件为未选中状态
+# Switch the control with id "confirm_checkbox" to the unchecked state
 driver.switch_component_status(BY.key("confirm_checkbox"), checked=False)
 ```
 
@@ -1392,34 +1392,34 @@ driver.switch_component_status(BY.key("confirm_checkbox"), checked=False)
 def press_combination_key(key1: Union[KeyCode, int], key2: Union[KeyCode, int], key3: Union[KeyCode, int] = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-按下组合键, 支持2键或者3键组合
+Press a key combination; 2-key or 3-key combinations supported
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| key1 | 组合键第一个按键 |
-| key2 | 组合键第二个按键 |
-| key3 | 组合键第三个按键(HMOS不支持三键组合, 第三个按键不会生效) |
+| key1 | First key of the combination |
+| key2 | Second key of the combination |
+| key3 | Third key of the combination (HMOS does not support three-key combinations; the third key has no effect) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 按下音量下键和电源键的组合键
+# Press the volume-down + power key combination
 driver.press_combination_key(KeyCode.VOLUME_DOWN, KeyCode.POWER)
-# 同时按下ctrl, shift和F键
+# Press ctrl, shift and F at the same time
 driver.press_combination_key(KeyCode.CTRL_LEFT, KeyCode.SHIFT_LEFT, KeyCode.F)
 ```
 
@@ -1429,36 +1429,36 @@ driver.press_combination_key(KeyCode.CTRL_LEFT, KeyCode.SHIFT_LEFT, KeyCode.F)
 def press_key(key_code: Union[KeyCode, int], key_code2: Union[KeyCode, int] = None, mode="normal")
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-按下指定按键(按组合键请使用press_combination_key)
+Press the specified key (use press_combination_key for key combinations)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| key_code | 需要按下的按键编码 |
-| key_code2 | 需要按下的按键编码 |
-| mode | 按键模式, 仅在进行单个按键时支持，支持:<br>UiParam.NORMAL 默认, 按一次<br>UiParam.LONG 长按<br>UiParam.DOUBLE 双击 |
+| key_code | The key code to press |
+| key_code2 | The key code to press |
+| mode | Key mode; only supported for a single key press; supports:<br>UiParam.NORMAL default, press once<br>UiParam.LONG long press<br>UiParam.DOUBLE double press |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 按下电源键
+# Press the power key
 driver.press_key(KeyCode.POWER)
-# 长按电源键
+# Long-press the power key
 driver.press_key(KeyCode.POWER, mode=UiParam.LONG)
-# 按下音量下键
+# Press the volume-down key
 driver.press_key(KeyCode.VOLUME_DOWN)
 ```
 
@@ -1468,30 +1468,30 @@ driver.press_key(KeyCode.VOLUME_DOWN)
 def press_home()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-按下HOME键
+Press the HOME key
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 按下home键
+# Press the home key
 driver.press_home()
 ```
 
@@ -1501,30 +1501,30 @@ driver.press_home()
 def go_home()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-返回桌面(不关心返回桌面的方式，自动决定最稳定的返回桌面方式)
+Return to the home screen (the way back does not matter; the most stable method is chosen automatically)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 返回桌面
+# Return to the home screen
 driver.go_home()
 ```
 
@@ -1534,30 +1534,30 @@ driver.go_home()
 def go_back()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-返回上一级(不关心返回桌面的方式，自动决定最稳定的返回方式)
+Go back one level (the way back to the home screen does not matter; the most stable method is chosen automatically)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 返回桌面
+# Return to the home screen
 driver.go_back()
 ```
 
@@ -1567,30 +1567,30 @@ driver.go_back()
 def press_power()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-按下电源键
+Press the power key
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 按下电源键
+# Press the power key
 driver.press_power()
 ```
 
@@ -1600,33 +1600,33 @@ driver.press_power()
 def get_component_bound(component: Union[ISelector, IUiComponent]) -> Rect
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取指定的控件的边界矩形区域
+Get the bounding rectangle of the specified control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | 需要获取边框位置的控件选择器或者控件对象 |
+| component | Control selector or control object whose bounds are needed |
 
-**返回值**
+**Return value**
 
-返回控件边界坐标的Rect对象，如果没找到控件则返回None
+Returns the Rect object with the control's bounds; returns None if the control is not found
 
-**示例**
+**Example**
 
 ```python
-# 获取text为按钮的控件的边框位置
-bounds = driver.get_component_bound(BY.text("按钮"))
-# 获取控件对象的边框位置
-component = driver.find_component(BY.text("按钮"))
+# Get the bounds of the control with text "Button"
+bounds = driver.get_component_bound(BY.text("Button"))
+# Get the bounds of the control object
+component = driver.find_component(BY.text("Button"))
 bounds = driver.get_component_bound(component)
 ```
 
@@ -1636,30 +1636,30 @@ bounds = driver.get_component_bound(component)
 def press_back()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-按下返回键
+Press the back key
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 按下返回键
+# Press the back key
 driver.press_back()
 ```
 
@@ -1669,39 +1669,39 @@ driver.press_back()
 def slide(start: Union[ISelector, tuple], end: Union[ISelector, tuple], area: Union[ISelector, IUiComponent] = None, slide_time: float = DEFAULT_SLIDE_TIME)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据指定的起始和结束位置执行滑动操作，起始和结束的位置可以为控件或者屏幕坐标。该接口用于执行较为精准的滑动操作。
+Perform a swipe operation between the specified start and end positions; the start and end can be controls or screen coordinates. This interface is for relatively precise swipe operations.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start | 滑动起始位置，可以为控件BY.text("滑块")或者坐标(100, 200), 或者使用find_component找到的控件对象 |
-| end | 滑动结束位置，可以为控件BY.text("最大值")或者坐标(100, 200), 或者使用find_component找到的控件对象 |
-| area | 滑动操作区域，可以为控件BY.text("画布")。目前仅在start或者end为坐标<br>时生效，指定区域后，当start和end为坐标时，其坐标将被视为相对于指定的区域<br>的相对位置坐标。 |
-| slide_time | 滑动操作总时间，单位秒 |
+| start | Swipe start position; can be the control BY.text("Slider"), a coordinate such as (100, 200), or a control object found with find_component |
+| end | Swipe end position; can be the control BY.text("Max"), a coordinate such as (100, 200), or a control object found with find_component |
+| area | Swipe operation area; can be the control BY.text("Canvas"). Currently only effective when start or end is a<br>coordinate; after specifying the area, coordinates for start and end are treated as positions relative to the specified area. |
+| slide_time | Total swipe operation time in seconds |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 从类型为Slider的控件滑动到文本为最大的控件
-driver.slide(BY.type("Slider"), BY.text("最大"))
-# 从坐标100, 200滑动到300，400
+# Swipe from the control of type Slider to the control with text "Max"
+driver.slide(BY.type("Slider"), BY.text("Max"))
+# Swipe from coordinates (100, 200) to (300, 400)
 driver.slide((100, 200), (300, 400))
-# 从坐标100, 200滑动到300，400, 滑动时间为3秒
+# Swipe from coordinates (100, 200) to (300, 400); swipe duration 3 seconds
 driver.slide((100, 200), (300, 400), slide_time=3)
-# 在类型为Slider的控件上从(0, 0)滑动到(100, 0)
+# Swipe from (0, 0) to (100, 0) on the control of type Slider
 driver.slide((0, 0), (100, 0), area = BY.type("Slider"))
 ```
 
@@ -1711,46 +1711,46 @@ driver.slide((0, 0), (100, 0), area = BY.type("Slider"))
 def swipe(direction: str, distance: int = 60, area: Union[ISelector, IUiComponent] = None, side: str = None, start_point: tuple = None, swipe_time: float = 0.3, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在屏幕上或者指定区域area中执行朝向指定方向direction的滑动操作。该接口用于执行不太精准的滑动操作。
+Perform a swipe in the specified direction on the screen or within the specified area. This interface is for less precise swipe operations.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| direction | 滑动方向，目前支持:<br>"LEFT" 左滑<br>"RIGHT" 右滑<br>"UP" 上滑<br>"DOWN" 下滑 |
-| distance | 相对滑动区域总长度的滑动距离，范围为1-100, 表示滑动长度为滑动区域总长度的1%到100%， 默认为60 |
-| area | 通过控件指定的滑动区域 |
-| side | 滑动位置， 指定滑动区域内部(屏幕内部)执行操作的大概位置，支持:<br>UiParam.LEFT 靠左区域<br>UiParam.RIGHT 靠右区域<br>UiParam.TOP 靠上区域<br>UiParam.BOTTOM 靠下区域 |
-| start_point | 滑动起始点, 默认为None, 表示在区域中间位置执行滑动操作, 可以传入滑动起始点坐标，支持使用(0.5, 0.5)<br>这样的比例坐标。当同时传入side和start_point的时候, |
-| swipe_time | 滑动时间（s)， 默认0.3s |
-| speed | 滑动速度, 单位像素/秒, 指定速度时, swipe_time不生效 |
+| direction | Swipe direction; currently supports:<br>"LEFT" swipe left<br>"RIGHT" swipe right<br>"UP" swipe up<br>"DOWN" swipe down |
+| distance | Swipe distance relative to the total swipe area length; range 1-100, meaning 1% to 100% of the area's total length; default 60 |
+| area | Swipe area specified via a control |
+| side | Swipe position; specifies the approximate position inside the swipe area (screen) where the operation is performed; supports:<br>UiParam.LEFT left area<br>UiParam.RIGHT right area<br>UiParam.TOP top area<br>UiParam.BOTTOM bottom area |
+| start_point | Swipe start point; None by default, meaning the swipe starts in the middle of the area. A start point can be passed,<br>supporting ratio coordinates such as (0.5, 0.5). When both side and start_point are passed, |
+| swipe_time | Swipe time (s); default 0.3s |
+| speed | Swipe speed in pixels/second; when a speed is specified, swipe_time has no effect |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在屏幕上向上滑动, 距离40
+# Swipe up on the screen, distance 40
 driver.swipe(UiParam.UP, distance=40)
-# 在屏幕上向右滑动, 滑动时间为0.1秒
+# Swipe right on the screen; swipe duration 0.1 seconds
 driver.swipe(UiParam.RIGHT, swipe_time=0.1)
-# 在屏幕起始点为比例坐标为(0.8, 0.8)的位置向上滑动，距离30
+# Swipe up starting from ratio coordinates (0.8, 0.8), distance 30
 driver.swipe(UiParam.UP, 30, start_point=(0.8, 0.8))
-# 在屏幕左边区域向下滑动， 距离30
+# Swipe down in the left area of the screen, distance 30
 driver.swipe(UiParam.DOWN, 30, side=UiParam.LEFT)
-# 在屏幕右侧区域向上滑动，距离30
+# Swipe up in the right area of the screen, distance 30
 driver.swipe(UiParam.UP, side=UiParam.RIGHT)
-# 在类型为Scroll的控件中向上滑动
+# Swipe up inside the control of type Scroll
 driver.swipe(UiParam.UP, area=BY.type("Scroll"))
 ```
 
@@ -1760,36 +1760,36 @@ driver.swipe(UiParam.UP, area=BY.type("Scroll"))
 def find_component(target: ISelector, scroll_target: ISelector = None) -> IUiComponent
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据BY指定的条件查找控件, 返回满足条件的第一个控件对象
+Find controls by the condition specified in BY; returns the first control object matching the condition
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 使用By对象描述的查找条件 |
-| scroll_target | 滑动scroll_target控件, 搜索target |
+| target | Find condition described by a By object |
+| scroll_target | Scrolls the scroll_target control to search for target |
 
-**返回值**
+**Return value**
 
-返回控件对象IUiComponent, 如果没有找到满足条件的控件，则返回None
+Returns the IUiComponent control object; returns None if no control matching the condition is found
 
-**示例**
+**Example**
 
 ```python
-# 查找类型为button的第一个控件对象
+# Find the first control object of type button
 component = driver.find_component(BY.type("button"))
-# 获取控件对象的文本
+# Get the text of the control object
 text = component.getText()
-# 在类型为Scroll的控件上滚动查找文本为"拒绝"的控件
-component = driver.find_component(BY.text("拒绝"), scroll_target=BY.type("Scroll"))
+# Scroll on the control of type Scroll to find the control with text "Deny"
+component = driver.find_component(BY.text("Deny"), scroll_target=BY.type("Scroll"))
 ```
 
 ### find_all_components
@@ -1798,36 +1798,36 @@ component = driver.find_component(BY.text("拒绝"), scroll_target=BY.type("Scro
 def find_all_components(target: ISelector, index: int = None) -> Union[IUiComponent, List[IUiComponent]]
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据BY指定的条件查找控件, 返回满足条件的所有控件对象列表, 或者列表中第index个控件对象
+Find controls by the condition specified in BY; returns the list of all control objects matching the condition, or the index-th control object in the list
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 使用By对象描述的查找条件 |
-| index | 默认为None, 表示返回所有控件列表，当传入整数时, 返回列表中第index个对象 |
+| target | Find condition described by a By object |
+| index | Defaults to None, meaning the full list of controls is returned; when an integer is passed, the index-th object in the list is returned |
 
-**返回值**
+**Return value**
 
-返回控件对象IUiComponent或者控件对象列表, 例如[component1, component2], 每个
-如果没有找到满足条件的控件，则返回None
+Returns an IUiComponent control object or a list of control objects, e.g. [component1, component2], each
+Returns None if no control matching the condition is found
 
-**示例**
+**Example**
 
 ```python
-# 查找所有类型为"button"的控件
+# Find all controls of type "button"
 components = driver.find_all_components(BY.type("Button"))
-# 查找满足条件的第3个控件(index从0开始)
+# Find the 3rd control matching the condition (index starts at 0)
 component = driver.find_all_components(BY.type("Button"), 2)
-# 点击控件
+# Click the control
 driver.touch(component)
 ```
 
@@ -1837,36 +1837,36 @@ driver.touch(component)
 def find_window(filter: WindowFilter) -> UiWindow
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据指定条件查找窗口, 返回窗口对象
+Find windows by the specified condition; returns the window object
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| filter | 使用WindowFilter对象指定查找条件 |
+| filter | Find condition specified with a WindowFilter object |
 
-**返回值**
+**Return value**
 
-如果找到window则返回UiWindow对象, 否则返回None
+Returns the UiWindow object if the window is found, otherwise None
 
-**示例**
+**Example**
 
 ```python
-# 查找标题为日历的窗口
-window = driver.find_window(WindowFilter().title("日历"))
-# 查找包名为com.huawei.hmos.settings，并且处于活动状态的窗口
+# Find the window titled Calendar
+window = driver.find_window(WindowFilter().title("Calendar"))
+# Find the window with bundle name com.huawei.hmos.settings that is in the active state
 window = driver.find_window(WindowFilter().bundle_name("com.huawei.hmos.settings").actived(True))
-# 查找处于活动状态的窗口
+# Find the window in the active state
 window = driver.find_window(WindowFilter().actived(True))
-# 查找聚焦状态的窗口
+# Find the window in the focused state
 window = driver.find_window(WindowFilter().focused(True))
 ```
 
@@ -1876,30 +1876,30 @@ window = driver.find_window(WindowFilter().focused(True))
 def get_display_size() -> (int, int)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-返回屏幕分辨率
+Returns the screen resolution
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-(宽度, 高度)
+(width, height)
 
-**示例**
+**Example**
 
 ```python
-# 获取屏幕分辨率
+# Get the screen resolution
 width, height = driver.get_display_size()
 ```
 
@@ -1909,30 +1909,30 @@ width, height = driver.get_display_size()
 def get_window_size() -> (int, int)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取当前处于活动状态的窗口大小
+Get the size of the currently active window
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-(宽度, 高度), 如果不存在活动/获焦的窗口则返回None
+(width, height); returns None if there is no active/focused window
 
-**示例**
+**Example**
 
 ```python
-# 获取当前活动状态的窗口大小
+# Get the size of the currently active window
 width, height = driver.get_window_size()
 ```
 
@@ -1942,34 +1942,34 @@ width, height = driver.get_window_size()
 def get_current_window() -> UiWindow
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-返回当前用户正在操作的窗口(处于活动或者获焦状态的窗口对)
+Returns the window the user is currently operating (the window in the active or focused state)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-窗口对象，如果不存在活动或者获焦的窗口，则返回None
+Window object; returns None if there is no active or focused window
 
-**示例**
+**Example**
 
 ```python
-# 获取当前活动的窗口对象
+# Get the currently active window object
 window = driver.get_current_window()
-# 读取窗口所属的应用包名
+# Read the app bundle name that owns the window
 bundle_name = window.getBundleName()
-# 读取窗口边框
+# Read the window bounds
 bounds = window.getBounds()
 ```
 
@@ -1979,33 +1979,33 @@ bounds = window.getBounds()
 def get_component_property(component: Union[ISelector, IUiComponent], property_name: str) -> Any
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取指定控件属性
+Get the specified control's property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | By对象指定的控件或者IUiComponent控件对象 |
-| property_name | 属性名称, 目前支持:<br>"id", "text", "key", "type", "enabled", "focused", "clickable", "scrollable"<br>"checked", "checkable" |
+| component | The control specified by a By object, or an IUiComponent control object |
+| property_name | Property name; currently supported:<br>"id", "text", "key", "type", "enabled", "focused", "clickable", "scrollable"<br>"checked", "checkable" |
 
-**返回值**
+**Return value**
 
-指定控件的指定属性值
+Specify a property value of the control
 
-**示例**
+**Example**
 
 ```python
-# 获取类型为"checkbox"的控件的checked状态
+# Get the checked state of the control of type "checkbox"
 checked = driver.get_component_property(BY.type("Toggle"), "checked")
-# 获取id为"text_container"的控件的文本属性
+# Get the text property of the control with id "text_container"
 text = driver.get_component_property(BY.key("text_container"), "text")
 ```
 
@@ -2015,36 +2015,36 @@ text = driver.get_component_property(BY.key("text_container"), "text")
 def capture_screen(save_path: str, in_pc: bool = True, area: Union[Rect, ISelector, IUiComponent] = None) -> str
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过系统命令获取屏幕截图的图片, 并保存到设备或者PC上指定位置
+Take a screenshot via a system command and save it to a specified location on the device or the PC
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| save_path | 截图保存路径(目录 + 文件名) |
-| in_pc | 保存路径是否为PC端路径, True表示为PC端路径, False表示设备端路径 |
-| area | 指定区域截图, 可以通过控件或者Rect对象指定截图区域 |
+| save_path | Screenshot save path (directory + file name) |
+| in_pc | Whether the save path is a PC-side path; True means PC path, False means device-side path |
+| area | Screenshot of a specified area; the area can be specified via a control or a Rect object |
 
-**返回值**
+**Return value**
 
-截图文件保存的路径
+Path where the screenshot file is saved
 
-**示例**
+**Example**
 
 ```python
-# 截屏保存到test.jpeg
+# Take a screenshot and save it to test.jpeg
 driver.capture_screen("test.jpeg")
-# 截取id为icon的控件区域的图片, 保存到area.jpeg
+# Capture the region of the control with id "icon" and save it to area.jpeg
 driver.capture_screen("area.jpeg", area=BY.key("icon"))
-# 截取屏幕中区域(left, right, top, bottom)的图片, 保存到area2.jpeg
+# Capture the screen region (left, right, top, bottom) and save it to area2.jpeg
 driver.capture_screen("area2.jpeg", area=Rect(left, right, top, bottom))
 ```
 
@@ -2054,30 +2054,30 @@ driver.capture_screen("area2.jpeg", area=Rect(left, right, top, bottom))
 def take_screenshot(mode: str = "key")
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟用户触发系统截屏的操作, 例如通过按音量下键+电源键
+Simulate the user triggering a system screenshot, e.g. pressing volume-down + power
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| mode | 进行系统截屏的方式，当前支持<br>"key" 例如通过按音量下键+电源键<br>默认通过按音量下键+电源键实现 |
+| mode | Method of taking the system screenshot; currently supported:<br>"key" e.g. pressing volume-down + power<br>Implemented by pressing volume-down + power by default |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 模拟用户执行截屏操作
+# Simulate the user taking a screenshot
 driver.take_screenshot()
 ```
 
@@ -2087,36 +2087,36 @@ driver.take_screenshot()
 def input_text(component: Union[ISelector, IUiComponent, tuple], text: str, mode: InputTextMode = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-向指定控件中输入文本内容
+Input text content into the specified control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | 需要输入文本的控件，可以使用ISelector对象，<br>或者使用find_component找到的控件对象,<br>以及坐标点(x, y) |
-| text | 需要输入的文本 |
-| mode | 输入模式配置(该参数需要设备API level >= 20支持), 默认模式如下:<br>1. 默认清空指定的控件中的文本后再执行输入<br>2. 英文字符长度<200时, 逐个输入, 超过200时, 通过剪切板粘贴一次输入<br>3. 中文文本通过剪切板粘贴一次输入<br>通过该参数可以配置<br>1. 追加输入. InputTextMode().addition(True)<br>2. 是否不考虑文本长度直接使用剪切板或者逐个文字输入 InputTextMode().paste(True) |
+| component | The control to input text into; can be an ISelector object,<br>a control object found with find_component,<br>or a coordinate point (x, y) |
+| text | The text to input |
+| mode | Input mode configuration (requires device API level >= 20); default behavior:<br>1. Text in the specified control is cleared before input by default<br>2. English text shorter than 200 characters is typed character by character; longer than 200 it is pasted from the clipboard in one step<br>3. Chinese text is pasted from the clipboard in one step<br>This parameter can configure:<br>1. Appending input: InputTextMode().addition(True)<br>2. Whether to use direct clipboard input or character-by-character input regardless of text length: InputTextMode().paste(True) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在类型为"TextInput"的控件中输入文本"hello world"
+# Input the text "hello world" into the control of type "TextInput"
 driver.input_text(BY.type("TextInput"), "hello world")
-# 在类型为"TextInput"的控件中使用剪切板一次性输入文本"hello world"
+# In the control of type "TextInput", use the clipboard to input the text "hello world" in one go
 driver.input_text(BY.type("TextInput"), "hello world", mode=InputTextMode().paste(True))
-# 在类型为"TextInput"的控件中使用剪切板一次性并追加输入文本"hello world"
+# In the control of type "TextInput", use the clipboard to append the text "hello world" in one go
 driver.input_text(BY.type("TextInput"), "hello world", mode=InputTextMode().paste(True).addition(True))
 ```
 
@@ -2126,30 +2126,30 @@ driver.input_text(BY.type("TextInput"), "hello world", mode=InputTextMode().past
 def clear_text(component: Union[ISelector, IUiComponent])
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-清空指定控件中的文本内容
+Clear the text content of the specified control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | 需要清除文本的控件 |
+| component | The control whose text is to be cleared |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 清除类型为"InputText"的控件中的内容
+# Clear the content of the control of type "InputText"
 driver.clear_text(BY.type("InputText"))
 ```
 
@@ -2159,31 +2159,31 @@ driver.clear_text(BY.type("InputText"))
 def move_cursor(direction: str, times: int = 1)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-移动输入框中的光标位置
+Move the cursor position in the input field
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| direction | 光标移动的方向, 支持:<br>UiParam.LEFT 向左移动<br>UiParam.RIGHT 向右移动<br>UiParam.UP 向上移动<br>UiParam.DOWN 向下移动<br>UiParam.END 移动到文本尾部<br>UiParam.BEGIN 移动到文本头部 |
-| times | 光标移动次数 |
+| direction | Cursor movement direction; supports:<br>UiParam.LEFT move left<br>UiParam.RIGHT move right<br>UiParam.UP move up<br>UiParam.DOWN move down<br>UiParam.END move to end of text<br>UiParam.BEGIN move to start of text |
+| times | Number of cursor movements |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### wait_for_idle
@@ -2192,33 +2192,33 @@ def move_cursor(direction: str, times: int = 1)
 def wait_for_idle(idle_time: float = DEFAULT_IDLE_TIME, timeout: float = DEFAULT_TIMEOUT)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-等待控件进入空闲状态
+Wait for the control to become idle
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| idle_time | UI界面处于空闲状态的持续时间，当UI空闲时间>=idle_time时，该函数返回 |
-| timeout | 等待超时时间，如果经过timeout秒后UI空闲时间仍然不满足，则返回 |
+| idle_time | Duration the UI stays idle; the function returns when the idle time >= idle_time |
+| timeout | Wait timeout; if the UI idle time still does not satisfy the condition after timeout seconds, the function returns |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 等待UI界面进入空闲(稳定)状态
+# Wait for the UI to become idle (stable)
 driver.wait_for_idle()
-# 等待UI界面进入空闲(稳定)状态，空闲时间为0.1秒，最长等待时间(超时时间)为10秒
+# Wait for the UI to become idle (stable); idle time 0.1 seconds; maximum wait (timeout) 10 seconds
 driver.wait_for_idle(idle_time=0.1, timeout=10)
 ```
 
@@ -2228,33 +2228,33 @@ driver.wait_for_idle(idle_time=0.1, timeout=10)
 def wait_for_component(by: ISelector, timeout: float = DEFAULT_TIMEOUT) -> IUiComponent
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-等待目标控件出现, 如果出现则返回控件对象
+Wait for the target control to appear; returns the control object if it appears
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| by | 等待出现的控件, 通过By类指定 |
-| timeout | 等待超时时间, 单位秒 |
+| by | The control to wait for, specified via the By class |
+| timeout | Wait timeout in seconds |
 
-**返回值**
+**Return value**
 
-控件在超时前出现则返回IUiComponent控件对象，否则返回None
+Returns the IUiComponent control object if the control appears before the timeout, otherwise None
 
-**示例**
+**Example**
 
 ```python
-# 等待id为"confirm_button"的控件出现，超时时间为10秒
+# Wait for the control with id "confirm_button" to appear; timeout 10 seconds
 driver.wait_for_component(BY.key("confirm_button"), timeout=10)
-# 等待id为"confirm_button"的控件出现
+# Wait for the control with id "confirm_button" to appear
 driver.wait_for_component(BY.key("confirm_button"))
 ```
 
@@ -2264,31 +2264,31 @@ driver.wait_for_component(BY.key("confirm_button"))
 def wait_for_component_disappear(by: ISelector, timeout: float = DEFAULT_TIMEOUT)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-等待控件消失
+Wait for the control to disappear
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| by | 等待消失的控件, 通过By类指定 |
-| timeout | 等待超时时间, 单位秒 |
+| by | The control to wait for disappearing, specified via the By class |
+| timeout | Wait timeout in seconds |
 
-**返回值**
+**Return value**
 
-None表示控件消失, 否则返回控件对象IUiComponent表示等待超时控件仍未消失
+None means the control disappeared; otherwise returns the IUiComponent control object, meaning the control had not disappeared by the wait timeout
 
-**示例**
+**Example**
 
 ```python
-# 等待id为"confirm_button"的控件消失，超时时间为10秒
+# Wait for the control with id "confirm_button" to disappear; timeout 10 seconds
 driver.wait_for_component_disappear(BY.key("confirm_button"), timeout=10)
 ```
 
@@ -2298,31 +2298,31 @@ driver.wait_for_component_disappear(BY.key("confirm_button"), timeout=10)
 def to_abs_pos(x: float, y: float) -> (int, int)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据屏幕分辨率将比例坐标转换为绝对坐标
+Convert ratio coordinates to absolute coordinates using the screen resolution
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| x | 相对x坐标，范围0~1 |
-| y | 相对y坐标，范围0~1 |
+| x | Relative x coordinate; range 0-1 |
+| y | Relative y coordinate; range 0-1 |
 
-**返回值**
+**Return value**
 
-比例坐标对应的绝对坐标
+The absolute coordinates corresponding to the ratio coordinates
 
-**示例**
+**Example**
 
 ```python
-# 将比例坐标(0.1, 0.8)转为屏幕上的绝对坐标
+# Convert ratio coordinates (0.1, 0.8) to absolute coordinates on the screen
 abs_pos = driver.to_abs_pos(0.1, 0.8)
 ```
 
@@ -2332,35 +2332,35 @@ abs_pos = driver.to_abs_pos(0.1, 0.8)
 def pinch_in(area: Union[ISelector, IUiComponent, Rect], scale: float = 0.4, direction: str = "diagonal", **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在控件上捏合缩小
+Pinch to zoom out on the control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| area | 手势执行的区域 |
-| scale | 缩放的比例, [0, 1], 值越小表示缩放操作距离越长, 缩小的越多 |
-| direction | 双指缩放时缩放操作方向, 支持<br>"diagonal" 对角线滑动<br>"horizontal" 水平滑动 |
-| kwargs | 其他可选滑动配置参数<br>dead_zone_ratio 缩放操作时控件靠近边界不可操作的区域占控件长度/宽度的比例, 默认为0.2, 调节范围为(0, 0.5) |
+| area | The area where the gesture is performed |
+| scale | Zoom ratio, [0, 1]; the smaller the value, the longer the pinch distance and the more it zooms out |
+| direction | Pinch-zoom direction; supports<br>"diagonal" diagonal swipe<br>"horizontal" horizontal swipe |
+| kwargs | Other optional swipe configuration parameters<br>dead_zone_ratio: proportion of the control's length/width near the border where pinch operations are not actionable; default 0.2, adjustable range (0, 0.5) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在类型为Image的控件上进行双指捏合缩小操作
+# Perform a two-finger pinch-to-zoom-out operation on the control of type Image
 driver.pinch_in(BY.type("Image"))
-# 在类型为Image的控件上进行双指捏合缩小操作, 设置水平方向捏合
+# Perform a two-finger pinch-to-zoom-out on the control of type Image; set the pinch to the horizontal direction
 driver.pinch_in(BY.type("Image"), direction="horizontal")
 ```
 
@@ -2370,35 +2370,35 @@ driver.pinch_in(BY.type("Image"), direction="horizontal")
 def pinch_out(area: Union[ISelector, IUiComponent, Rect], scale: float = 1.6, direction: str = "diagonal", **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在控件上双指放大
+Pinch to zoom in on the control with two fingers
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| area | 手势执行的区域 |
-| scale | 缩放的比例, 范围1~2, 值越大表示缩放操作滑动的距离越长, 放大的越多 |
-| direction | 双指缩放时缩放操作方向, 支持<br>"diagonal" 对角线滑动<br>"horizontal" 水平滑动 |
-| kwargs | 其他可选滑动配置参数<br>dead_zone_ratio 缩放操作时控件靠近边界不可操作的区域占控件长度/宽度的比例, 默认为0.2, 调节范围为(0, 0.5) |
+| area | The area where the gesture is performed |
+| scale | Zoom ratio, range 1-2; the larger the value, the longer the pinch distance and the more it zooms in |
+| direction | Pinch-zoom direction; supports<br>"diagonal" diagonal swipe<br>"horizontal" horizontal swipe |
+| kwargs | Other optional swipe configuration parameters<br>dead_zone_ratio: proportion of the control's length/width near the border where pinch operations are not actionable; default 0.2, adjustable range (0, 0.5) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在类型为Image的控件上进行双指放大操作
+# Perform a two-finger pinch-to-zoom-in operation on the control of type Image
 driver.pinch_out(BY.type("Image"))
-# 在类型为Image的控件上进行双指捏合缩小操作, 设置水平方向捏合
+# Perform a two-finger pinch-to-zoom-out on the control of type Image; set the pinch to the horizontal direction
 driver.pinch_out(BY.type("Image"), direction="horizontal")
 ```
 
@@ -2408,35 +2408,35 @@ driver.pinch_out(BY.type("Image"), direction="horizontal")
 def fling(direction: str, distance: int = 50, area: Union[ISelector, IUiComponent] = None, speed: str = "fast")
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-执行抛滑操作
+Perform a fling operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| direction | 滑动方向，目前支持:<br>"LEFT" 左滑<br>"RIGHT" 右滑<br>"UP" 上滑<br>"DOWN" 下滑 |
-| distance | 相对滑动区域总长度的滑动距离，范围为1-100, 表示滑动长度为滑动区域总长度的1%到100%， 默认为60 |
-| area | 通过控件指定的滑动区域 |
-| speed | 滑动速度, 目前支持三档:<br>UiParam.FAST 快速<br>UiParam.NORMAL 正常速度<br>UiParam.SLOW 慢速 |
+| direction | Swipe direction; currently supports:<br>"LEFT" swipe left<br>"RIGHT" swipe right<br>"UP" swipe up<br>"DOWN" swipe down |
+| distance | Swipe distance relative to the total swipe area length; range 1-100, meaning 1% to 100% of the area's total length; default 60 |
+| area | Swipe area specified via a control |
+| speed | Swipe speed; currently three levels supported:<br>UiParam.FAST fast<br>UiParam.NORMAL normal speed<br>UiParam.SLOW slow |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 向上抛滑
+# Fling upward
 driver.fling(UiParam.UP)
-# 向下慢速抛滑
+# Fling downward slowly
 driver.fling(UiParam.DOWN, speed=UiParam.SLOW)
 ```
 
@@ -2446,48 +2446,48 @@ driver.fling(UiParam.DOWN, speed=UiParam.SLOW)
 def inject_gesture(gesture: Gesture, speed: int = 2000)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-执行自定义滑动手势操作
+Perform a custom swipe gesture operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| gesture | 描述手势操作的Gesture对象 |
-| speed | 默认操作速度, 当生成Gesture对象的某个步骤中没有传入操作时间的默认使用该速度进行操作 |
+| gesture | Gesture object describing the gesture operation |
+| speed | Default operation speed; used when a step of the Gesture object has no duration specified |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 from hypium import Gesture
-# 创建一个gesture对象
+# Create a gesture object
 gesture = Gesture()
-# 获取控件计算器的位置
-pos = driver.findComponent(BY.text("计算器")).getBoundsCenter()
-# 获取屏幕尺寸
+# Get the position of the "Calculator" control
+pos = driver.findComponent(BY.text("Calculator")).getBoundsCenter()
+# Get the screen size
 size = driver.getDisplaySize()
-# 起始位置, 长按2秒
+# Start position; long-press for 2 seconds
 gesture.start(pos.to_tuple(), 2)
-# 移动到屏幕边缘
+# Move to the screen edge
 gesture.move_to(Point(size.X - 20, int(size.Y / 2)).to_tuple())
-# 停留2秒
+# Stay for 2 seconds
 gesture.pause(2)
-# 移动到(360, 500)的位置
+# Move to the position (360, 500)
 gesture.move_to(Point(360, 500).to_tuple())
-# 停留2秒结束
+# End after staying for 2 seconds
 gesture.pause(2)
-# 执行gesture对象描述的操作
+# Execute the operation described by the gesture object
 driver.inject_gesture(gesture)
 ```
 
@@ -2497,34 +2497,34 @@ driver.inject_gesture(gesture)
 def mouse_double_click(pos: Union[tuple, IUiComponent, ISelector], button_id: MouseButton = MouseButton.MOUSE_BUTTON_LEFT)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-鼠标双击
+Mouse double-click
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| pos | 点击的位置, 例如(100, 200) |
-| button_id | 需要点击的鼠标按键 |
+| pos | Position to click, e.g. (100, 200) |
+| button_id | The mouse button to click |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 使用鼠标左键双击(100, 200)的位置
+# Double-click the position (100, 200) with the left mouse button
 driver.mouse_double_click((100, 200), MouseButton.MOUSE_BUTTON_LEFT)
-# 使用鼠标右键双击文本为"确认"
-driver.mouse_double_click(BY.text("确认"), MouseButton.MOUSE_BUTTON_RIGHT)
+# Double-click with the right mouse button on the text "Confirm"
+driver.mouse_double_click(BY.text("Confirm"), MouseButton.MOUSE_BUTTON_RIGHT)
 ```
 
 ### mouse_long_click
@@ -2533,36 +2533,36 @@ driver.mouse_double_click(BY.text("确认"), MouseButton.MOUSE_BUTTON_RIGHT)
 def mouse_long_click(pos: Union[tuple, IUiComponent, ISelector], button_id: MouseButton = MouseButton.MOUSE_BUTTON_LEFT, press_time: float = 1.5)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-鼠标长按(rk板测试未生效)
+Mouse long-press (not effective in rk board testing)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| pos | 长按的位置, 例如(100, 200) |
-| button_id | 需要点击的鼠标按键 |
-| press_time | 长按的时间 |
+| pos | Position to long-press, e.g. (100, 200) |
+| button_id | The mouse button to click |
+| press_time | Long-press time |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 使用鼠标左键长按(100, 200)的位置
+# Long-press the position (100, 200) with the left mouse button
 driver.mouse_long_click((100, 200), MouseButton.MOUSE_BUTTON_LEFT)
-# 使用鼠标右键长按文本为"确认"的控件
-driver.mouse_long_click(BY.text("确认"), MouseButton.MOUSE_BUTTON_RIGHT)
-# 使用鼠标右键长按比例坐标(0.8, 0.5)的位置
+# Right-click long-press the control with text "Confirm"
+driver.mouse_long_click(BY.text("Confirm"), MouseButton.MOUSE_BUTTON_RIGHT)
+# Right-click long-press the position at ratio coordinates (0.8, 0.5)
 driver.mouse_long_click((0.8, 0.5), MouseButton.MOUSE_BUTTON_RIGHT)
 ```
 
@@ -2572,37 +2572,37 @@ driver.mouse_long_click((0.8, 0.5), MouseButton.MOUSE_BUTTON_RIGHT)
 def mouse_click(pos: Union[tuple, IUiComponent, ISelector], button_id: MouseButton = MouseButton.MOUSE_BUTTON_LEFT, key1: Union[KeyCode, int] = None, key2: Union[KeyCode, int] = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-鼠标点击, 支持键鼠组合操作
+Mouse click; supports key+mouse combination operations
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| pos | 点击的位置, 支持位置, IUiComponent对象以及By, 例如(100, 200), BY.text("确认") |
-| button_id | 需要点击的鼠标按键 |
-| key1 | 需要组合按下的第一个键盘按键 |
-| key2 | 需要组合按下的第二个键盘按键 |
+| pos | Position to click; supports a position, an IUiComponent object, or a By, e.g. (100, 200), BY.text("Confirm") |
+| button_id | The mouse button to click |
+| key1 | The first keyboard key pressed in the combination |
+| key2 | The second keyboard key pressed in the combination |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 使用鼠标左键点击(100, 200)的位置
+# Click the position (100, 200) with the left mouse button
 driver.mouse_long_click((100, 200), MouseButton.MOUSE_BUTTON_LEFT)
-# 使用鼠标右键点击文本为"确认"的控件
-driver.mouse_long_click(BY.text("确认"), MouseButton.MOUSE_BUTTON_RIGHT)
-# 使用鼠标右键点击比例坐标(0.8, 0.5)的位置
+# Right-click the control with text "Confirm"
+driver.mouse_long_click(BY.text("Confirm"), MouseButton.MOUSE_BUTTON_RIGHT)
+# Right-click the position at ratio coordinates (0.8, 0.5)
 driver.mouse_long_click((0.8, 0.5), MouseButton.MOUSE_BUTTON_RIGHT)
 ```
 
@@ -2612,40 +2612,40 @@ driver.mouse_long_click((0.8, 0.5), MouseButton.MOUSE_BUTTON_RIGHT)
 def mouse_scroll(pos: Union[tuple, IUiComponent, ISelector], scroll_direction: str, scroll_steps: int, key1: int = None, key2: int = None, **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-鼠标滚动, 支持键鼠组合操作
+Mouse scroll; supports key+mouse combination operations
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| pos | 滚动的位置, 例如(100, 200) |
-| scroll_direction | 滚动方向<br>"up" 向上滚动<br>"down" 向下滚动 |
-| scroll_steps | 滚动的鼠标格数 |
-| key1 | 需要组合按下的第一个键盘按键 |
-| key2 | 需要组合按下的第二个键盘按键 |
+| pos | Position to scroll to, e.g. (100, 200) |
+| scroll_direction | Scroll direction<br>"up" scroll up<br>"down" scroll down |
+| scroll_steps | Number of mouse-wheel notches to scroll |
+| key1 | The first keyboard key pressed in the combination |
+| key2 | The second keyboard key pressed in the combination |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 鼠标滚轮在(100, 200)的位置向下滚动10格
+# Scroll the mouse wheel down 10 notches at position (100, 200)
 driver.mouse_scroll((100, 200), UiParam.DOWN, scroll_steps=10)
-# 鼠标滚轮在类型为Scroll的控件上向上滚动10格
+# Scroll the mouse wheel up 10 notches over the control of type Scroll
 driver.mouse_scroll(BY.type("Scroll"), UiParam.UP, scroll_steps=10)
-# 按住ctrl键, 鼠标滚轮在类型为Scroll的控件上向上滚动10格
+# Hold ctrl; scroll the mouse wheel up 10 notches over the control of type Scroll
 driver.mouse_scroll(BY.type("Scroll"), UiParam.UP, scroll_steps=10, key1=KeyCode.CTRL_LEFT)
-# 按住ctrl和shift键, 鼠标滚轮在类型为Scroll的控件上向上滚动10格
+# Hold ctrl and shift; scroll the mouse wheel up 10 notches over the control of type Scroll
 driver.mouse_scroll(BY.type("Scroll"), UiParam.UP, scroll_steps=10, key1=KeyCode.CTRL_LEFT,
 key2=KeyCode.SHIFT_LEFT)
 ```
@@ -2656,34 +2656,34 @@ key2=KeyCode.SHIFT_LEFT)
 def mouse_move_to(pos: Union[tuple, IUiComponent, ISelector])
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-鼠标指针移动到指定位置
+Move the mouse pointer to the specified position
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| pos | 鼠标指针的位置, 例如(100, 200) |
+| pos | Mouse pointer position, e.g. (100, 200) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 鼠标移动到(100, 200)的位置
+# Move the mouse to position (100, 200)
 driver.mouse_move_to((100, 200))
-# 鼠标移动到文本为"查看"的控件
-driver.mouse_move_to(BY.text("查看"))
-# 鼠标移动到比例坐标(0.8, 0.5)的位置
+# Move the mouse to the control with text "View"
+driver.mouse_move_to(BY.text("View"))
+# Move the mouse to ratio coordinates (0.8, 0.5)
 driver.mouse_long_click((0.8, 0.5))
 ```
 
@@ -2693,33 +2693,33 @@ driver.mouse_long_click((0.8, 0.5))
 def mouse_move(start: Union[tuple, IUiComponent, ISelector], end: Union[tuple, IUiComponent, ISelector], speed: int = 3000)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-鼠标指针从之前起始位置移动到结束位置，模拟移动轨迹和速度
+Move the mouse pointer from the previous start position to the end position, simulating the movement trajectory and speed
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start | 起始位置, 支持坐标和控件 |
-| end | 结束位置, 支持坐标和控件 |
-| speed | 鼠标移动速度，像素/秒 |
+| start | Start position; supports coordinates and controls |
+| end | End position; supports coordinates and controls |
+| speed | Mouse movement speed in pixels/second |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 鼠标从控件1移动到控件2
-driver.mouse_move(BY.text("控件1"), BY.text("控件2"))
+# Move the mouse from control 1 to control 2
+driver.mouse_move(BY.text("Control 1"), BY.text("Control 2"))
 ```
 
 ### mouse_drag
@@ -2728,33 +2728,33 @@ driver.mouse_move(BY.text("控件1"), BY.text("控件2"))
 def mouse_drag(start: Union[tuple, IUiComponent, ISelector], end: Union[tuple, IUiComponent, ISelector], speed: int = 3000)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-使用鼠标进行拖拽操作(按住鼠标左键移动鼠标)
+Perform a drag operation with the mouse (hold the Left button while moving)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start | 起始位置, 支持坐标和控件 |
-| end | 结束位置, 支持坐标和控件 |
-| speed | 鼠标移动速度，像素/秒 |
+| start | Start position; supports coordinates and controls |
+| end | End position; supports coordinates and controls |
+| speed | Mouse movement speed in pixels/second |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 鼠标从控件1拖拽到控件2
-driver.mouse_drag(BY.text("控件1"), BY.text("控件2"))
+# Drag the mouse from control 1 to control 2
+driver.mouse_drag(BY.text("Control 1"), BY.text("Control 2"))
 ```
 
 ### swipe_to_home
@@ -2763,32 +2763,32 @@ driver.mouse_drag(BY.text("控件1"), BY.text("控件2"))
 def swipe_to_home(times: int = 1)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-屏幕低端上滑回到桌面
+Swipe up from the bottom of the screen to return to the home screen
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| times | 上滑次数, 默认1次, 某些场景可能需要两次上滑才能返回桌面 |
+| times | Number of upward swipes; default 1 -- some scenarios require two swipes to return to the home screen |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 上滑返回桌面
+# Swipe up to return to the home screen
 driver.swipe_to_home()
-# 连续上滑2次返回桌面
+# Swipe up twice in a row to return to the home screen
 driver.swipe_to_home(times=2)
 ```
 
@@ -2798,36 +2798,36 @@ driver.swipe_to_home(times=2)
 def swipe_to_back(side=UiParam.RIGHT, times: int = 1, height: float = 0.5)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-滑动屏幕右侧返回
+Swipe from the right edge of the screen to go back
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| side | 滑动的位置, "RIGHT"表示在右边滑动返回，"LEFT"表示在左边滑动返回 |
-| times | 上滑次数, 默认1次, 某些场景可能需要两次上滑才能返回桌面 |
-| height | 滑动位置在屏幕中Y轴的比例高度(从屏幕顶部开始计算) |
+| side | Position to swipe; "RIGHT" means swiping back from the right edge, "LEFT" from the left edge |
+| times | Number of upward swipes; default 1 -- some scenarios require two swipes to return to the home screen |
+| height | Relative height on the Y axis of the screen for the swipe position (measured from the top of the screen) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 侧滑返回
+# Side-swipe to go back
 driver.swipe_to_back()
-# 侧滑2次返回
+# Side-swipe twice to go back
 driver.swipe_to_back(times=2)
-# 设置侧滑位置的高度比例为屏幕高度的80%，即在屏幕靠下的位置侧滑返回
+# Set the side-swipe position's height ratio to 80% of the screen height, i.e. side-swipe back from near the bottom of the screen
 driver.swipe_to_back(height=0.8)
 ```
 
@@ -2837,30 +2837,30 @@ driver.swipe_to_back(height=0.8)
 def swipe_to_recent_task()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-屏幕底端上滑停顿, 打开多任务界面
+Swipe up from the bottom of the screen and pause to open the recents screen
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 上滑停顿进度多任务界面
+# Swipe up, pause, and enter the recents screen
 driver.swipe_to_recent_task()
 ```
 
@@ -2870,33 +2870,33 @@ driver.swipe_to_recent_task()
 def check_current_window(title: str = None, bundle_name: str = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查当前活动的窗口的属性是否符合预期
+Check whether the current active window's properties match expectations
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| title | 预期的窗口标题, None表示不检查 |
-| bundle_name | 预期窗口所属的app包名, None表示不检查 |
+| title | Expected window title; None means no check |
+| bundle_name | Expected app bundle name of the window; None means no check |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查当前活动窗口的标题为"畅连"
-driver.check_current_window(title="畅连")
-# 检查当前活动窗口对应的应用包名为"com.huawei.hmos.settings"
+# Check that the title of the current active window is "MeeTime"
+driver.check_current_window(title="MeeTime")
+# Check that the app bundle name of the current active window is "com.huawei.hmos.settings"
 driver.check_current_window(bundle_name="com.huawei.hmos.settings")
 ```
 
@@ -2906,31 +2906,31 @@ driver.check_current_window(bundle_name="com.huawei.hmos.settings")
 def check_window(window: WindowFilter, title: str = None, bundle_name: str = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查指定的window的属性是否符合预期
+Check whether the specified window's properties match expectations
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| title | 预期的窗口标题, None表示不检查 |
-| bundle_name | 预期窗口所属的app包名, None表示不检查 |
+| title | Expected window title; None means no check |
+| bundle_name | Expected app bundle name of the window; None means no check |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查当前焦点窗口的包名为com.huawei.hmos.settings
+# Check that the bundle name of the currently focused window is com.huawei.hmos.settings
 driver.check_window(WindowFilter().focused(True), bundle_name="com.huawei.hmos.settings")
 ```
 
@@ -2940,40 +2940,40 @@ driver.check_window(WindowFilter().focused(True), bundle_name="com.huawei.hmos.s
 def check_component_exist(component: ISelector, expect_exist: bool = True, wait_time: int = 0, scroll_target: Union[ISelector, IUiComponent] = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查指定UI控件是否存在
+Check whether the specified UI control exists
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | 待检查的UI控件, 使用By对象指定 |
-| expect_exist | 是否期望控件存在, True表示期望控件存在，False表示期望控件不存在 |
-| wait_time | 检查过程中等待控件出现的时间 |
-| scroll_target | 上下滑动检查目标控件时滑动的控件, 默认为None表示不进行滑动查找 |
+| component | The UI control to check, specified with a By object |
+| expect_exist | Whether the control is expected to exist; True means expected to exist, False means expected not to exist |
+| wait_time | Time to wait for the control to appear during the check |
+| scroll_target | The control swiped when searching for the target control with vertical swipes; None by default, meaning no swipe search |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查类型为Button的控件存在
+# Check that a control of type Button exists
 driver.check_component_exist(BY.type("Button"))
-# 检查类型为Button的控件存在，如果不存在等待最多5秒
+# Check that a control of type Button exists; if not, wait up to 5 seconds
 driver.check_component_exist(BY.type("Button"), wait_time=5)
-# 在类型为Scroll的控件上滚动检查文本为"hello"的控件存在
+# Scroll on the control of type Scroll and check that the control with text "hello" exists
 driver.check_component_exist(BY.text("hello"), scroll_target=BY.type("Scroll"))
-# 检查文本为确认的控件不存在
-driver.check_component_exist(BY.text("确认"), expect_exist=False)
+# Check that no control with text "Confirm" exists
+driver.check_component_exist(BY.text("Confirm"), expect_exist=False)
 ```
 
 ### check_component
@@ -2982,38 +2982,38 @@ driver.check_component_exist(BY.text("确认"), expect_exist=False)
 def check_component(component: Union[ISelector, IUiComponent], expected_equal: bool = True, **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查控件属性是否符合预期
+Check whether the control's properties match expectations
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| component | 需要检查的控件, 支持By或者IUiComponent对象 |
-| expected_equal | 预期值和实际值是否相等，True表示预期相等，False表示预期不相等 |
-| kwargs | 指定预期的控件属性值, 目前支持:<br>"id", "text", "key", "type", "enabled", "focused", "clickable", "scrollable"<br>"checked", "checkable" |
+| component | The control to check; supports By or IUiComponent objects |
+| expected_equal | Whether the expected and actual values are equal; True means expected equal, False means expected not equal |
+| kwargs | Specify expected control property values; currently supported:<br>"id", "text", "key", "type", "enabled", "focused", "clickable", "scrollable"<br>"checked", "checkable" |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查id为xxx的控件的checked属性为True
+# Check that the checked property of the control with id xxx is True
 driver.check_component(BY.key("xxx"), checked=True)
-# 检查id为check_button的按钮enabled属性为True
+# Check that the enabled property of the button with id check_button is True
 driver.check_component(BY.key("checked_button"), enabled=True)
-# 检查id为container的控件文本内容为正在检查
-driver.check_component(BY.key("container"), text="正在检查")
-# 检查id为container的控件文本内容不为空
+# Check that the text content of the control with id container is "Checking"
+driver.check_component(BY.key("container"), text="Checking")
+# Check that the text content of the control with id container is not empty
 driver.check_component(BY.key("container"), text="", expect_equal=False)
 ```
 
@@ -3023,36 +3023,36 @@ driver.check_component(BY.key("container"), text="", expect_equal=False)
 def check_window_exist(window: WindowFilter, expect_exist: bool = True)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查指定的window是否存在
+Check whether the specified window exists
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| window | 待检查的窗口选择器 |
-| expect_exist | 是否期望窗口存在, True表示期望窗口存在，False表示期望窗口不存在 |
+| window | Window selector to check |
+| expect_exist | Whether the window is expected to exist; True means expected to exist, False means expected not to exist |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查包名为com.huawei.hmos.settings的窗口存在
+# Check that a window with bundle name com.huawei.hmos.settings exists
 driver.check_window_exist(WindowFilter().bundle_name("com.huawei.hmos.settings"))
-# 检查标题为畅连的窗口不存在
-driver.check_window_exist(WindowFilter().title("畅联"), expect_exist=False)
-# 检查包名为com.huawei.hmos.settings, 标题为设置的窗口存在
-driver.check_window_exist(WindowFilter().title("设置").bundle_name("com.huawei.hmos.settings"))
+# Check that no window titled "MeeTime" exists
+driver.check_window_exist(WindowFilter().title("MeeTime"), expect_exist=False)
+# Check that a window with bundle name com.huawei.hmos.settings and title Settings exists
+driver.check_window_exist(WindowFilter().title("Settings").bundle_name("com.huawei.hmos.settings"))
 ```
 
 ### check_image_exist
@@ -3061,44 +3061,44 @@ driver.check_window_exist(WindowFilter().title("设置").bundle_name("com.huawei
 def check_image_exist(image_path_pc: str, expect_exist: bool = True, similarity: float = 0.95, timeout: int = 3, mode="template", **kwargs)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-使用图片模板匹配算法检测当前屏幕截图中是否有指定图片，需要保证模板图片的分辨率和屏幕截图中目标图像的
-分辨率一致，否则会无法成功检测到目标图片
+Uses an image template-matching algorithm to detect whether the specified image appears in the current screenshot; the template image's resolution must match that of the target image in the screenshot
+resolution matches, otherwise the target image cannot be detected reliably
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path_pc | 待检查的图片路径（图片保存在PC端） |
-| expect_exist | 是否期望图片在设备屏幕上存在, True表示期望控件存在，False表示期望控件不存在 |
-| similarity | 图像匹配算法比较图片时使用的相似度, 范围0~1, |
-| timeout | 检查的总时间，每秒会进行获取一次屏幕截图检查指定图片是否存在，通过timeout可指定检查的次数 |
-| mode | 图片匹配模式, 支持template和sift, 图片分辨率/旋转变化对sift模式影响相对较小，但sift模式难以处理缺少较复杂图案<br>的纯色，无线条图片 |
-| kwargs | 其他配置参数<br>min_match_point: 最少匹配特征点数, 值越大匹配越严格, 默认为16, 仅sift模式有效 |
+| image_path_pc | Path of the image to check (stored on the PC) |
+| expect_exist | Whether the image is expected to exist on the device screen; True means expected to exist, False means expected not to exist |
+| similarity | Similarity used by the image matching algorithm when comparing images; range 0-1 |
+| timeout | Total check time; a screenshot is taken every second to check whether the specified image exists -- timeout determines the number of checks |
+| mode | Image match mode; supports template and sift. Image resolution/rotation changes affect sift mode relatively little, but sift mode struggles with solid-color images and images without lines that lack complex patterns |
+| kwargs | Other configuration parameters<br>min_match_point: minimum number of matched feature points -- higher means stricter matching; default 16; only effective in sift mode |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查图片存在
+# Check that the image exists
 driver.check_image_exist("test.jpeg")
-# 检查图片不存在
+# Check that the image does not exist
 driver.check_image_exist("test.jpeg", expect_exist=False)
-# 检查图片存在, 图片相似度要求95%, 重复检查时间5秒
+# Check that the image exists; required image similarity 95%; repeat the check for 5 seconds
 driver.check_image_exist("test.jpeg", timeout=5, similarity=0.95)
-# 检查图片不存在, 重复检查时间5秒
+# Check that the image does not exist; repeat the check for 5 seconds
 driver.check_image_exist("test.jpeg", timeout=5, expect_exist=False)
-# 使用sift算法检查图片存在, 设置最少匹配特征点数量为16
+# Check that the image exists using the SIFT algorithm; set the minimum number of matched feature points to 16
 driver.check_image_exist("test.jpeg", mode="sift", min_match_point=16)
 ```
 
@@ -3108,38 +3108,38 @@ driver.check_image_exist("test.jpeg", mode="sift", min_match_point=16)
 def start_listen_toast()
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-开启新的toast监听, 需要配合get_latest_toast使用
-(该操作会清理上次记录的toast消息, 保证get_latest_toast获取本次listen_toast之后产生的toast消息)
+Start a new toast listener; use together with get_latest_toast
+(This operation clears the previously recorded toast messages, ensuring get_latest_toast returns toast messages produced after this listen_toast call)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 开启Toast监听
+# Start toast listening
 driver.start_listen_toast()
-# 执行操作
-driver.touch(BY.text("发送"))
-# 返回上次开启监听后最新的一条toast消息，如果没有消息则等待最多5秒直到新toast出现, 返回该toast的文本
+# Perform the operation
+driver.touch(BY.text("Send"))
+# Return the latest toast message since listening started; if there is none, wait up to 5 seconds for a new toast and return its text
 text_in_toast = driver.get_latest_toast(time_out=5)
-# 断言text_in_toast等于"发送成功"
-host.check_equal(text_in_toast, "发送成功")
+# Assert that text_in_toast equals "Send succeeded"
+host.check_equal(text_in_toast, "Send succeeded")
 ```
 
 ### get_latest_toast
@@ -3148,38 +3148,38 @@ host.check_equal(text_in_toast, "发送成功")
 def get_latest_toast(timeout: float = 3) -> str
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-读取最近一段时间内最新的一条toast消息内容
+Read the content of the latest toast message within the recent period
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| timeout | 没有满足的toast出现时，等待toast出现的最长时间，单位为秒 |
+| timeout | Maximum time to wait for a matching toast to appear, in seconds |
 
-**返回值**
+**Return value**
 
-toast消息的文本内容, 如果没有满足的toast消息则返回空字符串""
+The text content of the toast message; returns an empty string "" if there is no matching toast message
 
-**示例**
+**Example**
 
 ```python
 
-# 开启Toast监听
+# Start toast listening
 driver.start_listen_toast()
-# 执行操作
-driver.touch(BY.text("发送"))
-# 返回上次开启监听后最新的一条toast消息，如果没有消息则等待最多5秒直到新toast出现, 返回该toast的文本
+# Perform the operation
+driver.touch(BY.text("Send"))
+# Return the latest toast message since listening started; if there is none, wait up to 5 seconds for a new toast and return its text
 text_in_toast = driver.get_latest_toast(timeout=5)
-# 检查text_in_toast等于发送成功
-host.check_equal(text_in_toast, "发送成功")
+# Check that text_in_toast equals "Send succeeded"
+host.check_equal(text_in_toast, "Send succeeded")
 ```
 
 ### check_toast
@@ -3188,38 +3188,38 @@ host.check_equal(text_in_toast, "发送成功")
 def check_toast(expect_text: str, fuzzy: str = 'equal', timeout: int = 3)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查最新的一条toast消息内容
+Check the content of the latest toast message
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| expect_text | 期望的toas文本内容 |
-| fuzzy | 模糊匹配方式<br>"equal: 全等匹配<br>"starts_with" 匹配开头<br>"ends_with" 匹配结尾<br>"contains" 匹配包含(实际toast消息包含期望文本) |
-| timeout | 没有满足的toast出现时，等待toast出现的最长时间，单位为秒 |
+| expect_text | Expected toast text content |
+| fuzzy | Fuzzy match mode<br>"equal": exact match<br>"starts_with" matches the beginning<br>"ends_with" matches the end<br>"contains" matches containment (the actual toast message contains the expected text) |
+| timeout | Maximum time to wait for a matching toast to appear, in seconds |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 
-# 开启Toast监听
+# Start toast listening
 driver.start_listen_toast()
-# 执行操作
-driver.touch(BY.text("发送"))
-# 检查toast
-driver.check_toast("发送成功")
+# Perform the operation
+driver.touch(BY.text("Send"))
+# Check the toast
+driver.check_toast("Send succeeded")
 ```
 
 ### start_listen_ui_event
@@ -3228,33 +3228,33 @@ driver.check_toast("发送成功")
 def start_listen_ui_event(event_type: str)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-开始ui事件监听
-(该操作会清理上次记录的toast消息, 保证get_latest_ui_event获取开始监听后产生的最新ui事件)
+Start listening for UI events
+(This operation clears the previously recorded toast messages, ensuring get_latest_ui_event returns the latest UI events produced after listening started)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| event_type | ui事件类型, 目前支持<br>toastShow toast消息出现<br>dialogShow 对话框出现 |
+| event_type | UI event type; currently supported:<br>toastShow toast message appeared<br>dialogShow dialog appeared |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 开启toast消息事件监听
+# Start toast message event listening
 driver.start_listen_ui_event("toastShow")
-# 开启对话框出现事件监听
+# Start listening for dialog-show events
 driver.start_listen_ui_event("dialogShow")
 ```
 
@@ -3264,37 +3264,37 @@ driver.start_listen_ui_event("dialogShow")
 def get_latest_ui_event(timeout: float = 3) -> dict
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-读取开始监听ui事件后最新出现的UI事件
+Read the latest UI event that appeared after listening for UI events started
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-ui事件信息, 例如:
-dialogShow 事件 {"bundleName":"com.uitestScene.acts","text":"dialogShow","type":"AlertDialog"}
-toastShow 事件 {"bundleName":"com.uitestScene.acts","text":"toastShow","type":"Toast"}
-没有事件返回None
+UI event info, e.g.:
+dialogShow event {"bundleName":"com.uitestScene.acts","text":"dialogShow","type":"AlertDialog"}
+toastShow event {"bundleName":"com.uitestScene.acts","text":"toastShow","type":"Toast"}
+Returns None if there are no events
 
-**示例**
+**Example**
 
 ```python
-# 开启对话框出现(dialogShow)事件监听
+# Start listening for dialog-show (dialogShow) events
 driver.start_listen_ui_event("dialogShow")
-# 点击发送
-driver.touch(BY.text("发送"))
-# 读取ui事件，如果没有ui事件则等待最多5秒直到有ui事件出现, 返回ui事件信息
+# Tap "Send"
+driver.touch(BY.text("Send"))
+# Read UI events; if there are none, wait up to 5 seconds for one to appear; return the UI event info
 ui_event = driver.get_latest_ui_event(timeout=5)
 ```
 
@@ -3304,37 +3304,37 @@ ui_event = driver.get_latest_ui_event(timeout=5)
 def inject_multi_finger_gesture(gestures: List[Gesture], speed: int = 2000)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-注入多指手势操作
+Inject a multi-finger gesture operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| gestures | 表示单指手势操作的Gesture对象列表，每个Gesture对象描述一个手指的操作轨迹。<br>注意如果各个手势持续时间不同，时间短的手势操作会保持在结束位置，等待所有手势完成后抬起对应手指。 |
-| speed | Gesture对象的步骤没有设置执行时间时, 使用该速度计算时间, 单位像素/秒 |
+| gestures | List of Gesture objects representing single-finger gestures; each Gesture object describes one finger's movement trajectory.<br>Note: if the gestures have different durations, the shorter one stays at its end position and its finger is lifted only after all gestures complete. |
+| speed | Used to compute the duration when a Gesture object's step has no execution time; in pixels/second |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 导入Gesture对象
+# Import the Gesture object
 from hypium import Gesture
-# 创建手指1的手势, 从(0.4, 0.4)的位置移动到(0.2, 0.2)的位置
+# Create the gesture for finger 1, moving from (0.4, 0.4) to (0.2, 0.2)
 gesture1 = Gesture().start((0.4, 0.4)).move_to((0.2, 0.2), interval=1)
-# 创建手指2的手势, 从(0.6, 0.6)的位置移动到(0.8, 0.8)的位置
+# Create the gesture for finger 2, moving from (0.6, 0.6) to (0.8, 0.8)
 gesture2 = Gesture().start((0.6, 0.6)).move_to((0.8, 0.8), interval=1)
-# 注入多指操作
+# Inject a multi-finger operation
 driver.inject_multi_finger_gesture((gesture1, gesture2))
 ```
 
@@ -3344,41 +3344,41 @@ driver.inject_multi_finger_gesture((gesture1, gesture2))
 def two_finger_swipe(start1: tuple, end1: tuple, start2: tuple, end2: tuple, duration: float = 0.5, area: Rect = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-执行双指滑动操作
+Perform a two-finger swipe operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start1 | 手指1起始坐标 |
-| end1 | 手指1起始坐标 |
-| start2 | 手指2起始坐标 |
-| end2 | 手指2结束坐标 |
-| duration | 滑动操作持续时间 |
-| area | 滑动操作的区域, 当起始结束坐标为(0.1, 0.2)等相对比例坐标时生效，默认为操作区域为全屏 |
+| start1 | Start coordinate of finger 1 |
+| end1 | Start coordinate of finger 1 |
+| start2 | Start coordinate of finger 2 |
+| end2 | End coordinate of finger 2 |
+| duration | Swipe operation duration |
+| area | Swipe operation area; effective when the start/end coordinates are ratios like (0.1, 0.2); defaults to the full screen |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 执行双指滑动操作, 手指1从(0.4, 0.4)滑动到(0.2, 0.2), 手指2从(0.6, 0.6)滑动到(0.8, 0.8)
+# Perform a two-finger swipe: finger 1 from (0.4, 0.4) to (0.2, 0.2), finger 2 from (0.6, 0.6) to (0.8, 0.8)
 driver.two_finger_swipe((0.4, 0.4), (0.2, 0.2), (0.6, 0.6), (0.8, 0.8))
-# 执行双指滑动操作, 手指1从(0.4, 0.4)滑动到(0.2, 0.2), 手指2从(0.6, 0.6)滑动到(0.8, 0.8), 持续时间3秒
+# Perform a two-finger swipe: finger 1 from (0.4, 0.4) to (0.2, 0.2), finger 2 from (0.6, 0.6) to (0.8, 0.8); duration 3 seconds
 driver.two_finger_swipe((0.4, 0.4), (0.2, 0.2), (0.6, 0.6), (0.8, 0.8), duration=3)
-# 查找Image类型控件
+# Find controls of type Image
 comp = driver.find_component(BY.type("Image"))
-# 在指定的控件区域内执行双指滑动(滑动起始/停止坐标为控件区域内的比例坐标)
+# Perform a two-finger swipe inside the specified control area (start/end coordinates are ratios within the control area)
 driver.two_finger_swipe((0.4, 0.4), (0.1, 0.1), (0.6, 0.6), (0.9, 0.9), area=comp.getBounds())
 ```
 
@@ -3388,38 +3388,38 @@ driver.two_finger_swipe((0.4, 0.4), (0.1, 0.1), (0.6, 0.6), (0.9, 0.9), area=com
 def multi_finger_touch(points: List[tuple], duration: float = 0.1, area: Rect = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-执行多指点击操作
+Perform a multi-finger tap operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| points | 需要点击的坐标位置列表，每个坐标对应一个手指, 例如[(0.1, 0.2), (0.3, 0.4)], 最多支持4指点击 |
-| duration | 按下/抬起的时间，可实现多指长按操作, 单位秒 |
-| area | 点击操作的区域, 当起始结束坐标为(0.1, 0.2)等相对比例坐标时生效，默认为操作区域为全屏 |
+| points | List of coordinate positions to click; each coordinate corresponds to one finger, e.g. [(0.1, 0.2), (0.3, 0.4)]; up to 4-finger clicks supported |
+| duration | Press/release time, enabling multi-finger long-press; in seconds |
+| area | Click operation area; effective when the start/end coordinates are ratios like (0.1, 0.2); defaults to the full screen |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 执行多指点击操作, 同时点击屏幕(0.1， 0.2), (0.3, 0.4)的位置
+# Perform a multi-finger tap, pressing the screen positions (0.1, 0.2) and (0.3, 0.4) at the same time
 driver.multi_finger_touch([(0.1， 0.2), (0.3, 0.4)])
-# 执行多指点击操作, 设置点击按下时间为1秒
+# Perform a multi-finger tap; set the press duration to 1 second
 driver.multi_finger_touch([(0.1， 0.2), (0.3, 0.4)], duration=2)
-# 查找Image类型控件
+# Find controls of type Image
 comp = driver.find_component(BY.type("Image"))
-# 在指定的控件区域内执行多指点击(点击坐标为控件区域内的比例坐标)
+# Perform a multi-finger tap inside the specified control area (tap coordinates are ratios within the control area)
 driver.multi_finger_touch([(0.5, 0.5), (0.6, 0.6)], area=comp.getBounds())
 ```
 
@@ -3429,38 +3429,38 @@ driver.multi_finger_touch([(0.5, 0.5), (0.6, 0.6)], area=comp.getBounds())
 def pen_click(target: Union[ISelector, IUiComponent, tuple], offset: tuple = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟触控笔点击
+Simulate a stylus click
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 点击操作目标 |
-| offset | 点击坐标在操作目标中的偏移坐标 |
+| target | Click target |
+| offset | Offset of the click coordinates within the operation target |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 触控笔点击蓝牙控件
-driver.pen_click(BY.text("蓝牙"))
-# 触控笔点击蓝牙控件左上角(偏移0, 0)
-driver.pen_click(BY.text("蓝牙"), offset=(0, 0))
-# 触控笔点击蓝牙控件中偏移为0.8, 0.8的位置
-driver.pen_click(BY.text("蓝牙"), offset=(0.8, 0.8))
-# 触控笔点击蓝牙控件正上方, 同蓝牙控件距离为蓝牙控件高度的80%的位置(0.5, -0.8)
-driver.pen_click(BY.text("蓝牙"), offset=(0.5, -0.8))
+# Stylus click the Bluetooth control
+driver.pen_click(BY.text("Bluetooth"))
+# Stylus click the top-left corner of the Bluetooth control (offset 0, 0)
+driver.pen_click(BY.text("Bluetooth"), offset=(0, 0))
+# Stylus click the Bluetooth control at offset (0.8, 0.8)
+driver.pen_click(BY.text("Bluetooth"), offset=(0.8, 0.8))
+# Stylus click directly above the Bluetooth control, at a distance of 80% of the control's height (0.5, -0.8)
+driver.pen_click(BY.text("Bluetooth"), offset=(0.5, -0.8))
 ```
 
 ### pen_double_click
@@ -3469,36 +3469,36 @@ driver.pen_click(BY.text("蓝牙"), offset=(0.5, -0.8))
 def pen_double_click(target: Union[ISelector, IUiComponent, tuple], offset: tuple = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟触控笔双击
+Simulate a stylus double-click
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 点击操作目标 |
-| offset | 点击坐标在操作目标中的偏移坐标 |
+| target | Click target |
+| offset | Offset of the click coordinates within the operation target |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 触控笔双击蓝牙控件
-driver.pen_double_click(BY.text("蓝牙"))
-# 触控笔双击蓝牙控件左上角(偏移0, 0)
-driver.pen_double_click(BY.text("蓝牙"), offset=(0, 0))
-# 触控笔双击蓝牙控件中偏移为0.8, 0.8的位置
-driver.pen_double_click(BY.text("蓝牙"), offset=(0.8, 0.8))
+# Stylus double-click the Bluetooth control
+driver.pen_double_click(BY.text("Bluetooth"))
+# Stylus double-click the top-left corner of the Bluetooth control (offset 0, 0)
+driver.pen_double_click(BY.text("Bluetooth"), offset=(0, 0))
+# Stylus double-click the Bluetooth control at offset (0.8, 0.8)
+driver.pen_double_click(BY.text("Bluetooth"), offset=(0.8, 0.8))
 ```
 
 ### pen_long_click
@@ -3507,37 +3507,37 @@ driver.pen_double_click(BY.text("蓝牙"), offset=(0.8, 0.8))
 def pen_long_click(target: Union[ISelector, IUiComponent, tuple], offset: tuple = None, pressure: float = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟触控笔长按
+Simulate a stylus long-press
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 点击操作目标 |
-| offset | 点击坐标在操作目标中的偏移坐标 |
-| pressure | 触控笔压力值, 范围[0, 1] |
+| target | Click target |
+| offset | Offset of the click coordinates within the operation target |
+| pressure | Stylus pressure, range [0, 1] |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 触控笔长按蓝牙控件
-driver.pen_long_click(BY.text("蓝牙"))
-# 触控笔长按蓝牙控件左上角(偏移0, 0)
-driver.pen_long_click(BY.text("蓝牙"), offset=(0, 0))
-# 触控笔长按蓝牙控件中偏移为0.8, 0.8的位置
-driver.pen_long_click(BY.text("蓝牙"), offset=(0.8, 0.8))
+# Stylus long-press the Bluetooth control
+driver.pen_long_click(BY.text("Bluetooth"))
+# Stylus long-press the top-left corner of the Bluetooth control (offset 0, 0)
+driver.pen_long_click(BY.text("Bluetooth"), offset=(0, 0))
+# Stylus long-press the Bluetooth control at offset (0.8, 0.8)
+driver.pen_long_click(BY.text("Bluetooth"), offset=(0.8, 0.8))
 ```
 
 ### pen_swipe
@@ -3546,44 +3546,44 @@ driver.pen_long_click(BY.text("蓝牙"), offset=(0.8, 0.8))
 def pen_swipe(direction: str, distance: int = 60, start_point: tuple = None, area: Union[ISelector, IUiComponent, Rect] = None, pressure: float = None, duration: float = DEFAULT_SLIDE_TIME, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在屏幕上或者指定区域area中执行朝向指定方向direction的触控笔滑动操作。该接口用于执行不太精准的滑动操作。
+Perform a stylus swipe in the specified direction on the screen or within the specified area. This interface is for less precise stylus swipe operations.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| direction | 滑动方向，目前支持:<br>"LEFT" 左滑<br>"RIGHT" 右滑<br>"UP" 上滑<br>"DOWN" 下滑 |
-| distance | 相对滑动区域总长度的滑动距离，范围为1-100, 表示滑动长度为滑动区域总长度的1%到100%， 默认为60 |
-| area | 通过控件指定的滑动区域 |
-| start_point | 滑动起始点, 默认为None, 表示在区域中间位置执行滑动操作, 可以传入滑动起始点坐标，支持使用(0.5, 0.5)<br>这样的比例坐标。 |
-| pressure | 触控笔压力值, 范围[0, 1] |
-| duration | 滑动时长, 单位秒, 默认0.3秒, 同时指定滑动时长和速度时, 仅速度生效 |
-| speed | 滑动速度, 单位px/s, 同时指定滑动时长和速度时, 仅速度生效 |
+| direction | Swipe direction; currently supports:<br>"LEFT" swipe left<br>"RIGHT" swipe right<br>"UP" swipe up<br>"DOWN" swipe down |
+| distance | Swipe distance relative to the total swipe area length; range 1-100, meaning 1% to 100% of the area's total length; default 60 |
+| area | Swipe area specified via a control |
+| start_point | Swipe start point; None by default, meaning the swipe starts in the middle of the area. A start point can be passed,<br>supporting ratio coordinates such as (0.5, 0.5). |
+| pressure | Stylus pressure, range [0, 1] |
+| duration | Swipe duration in seconds, default 0.3s; when both duration and speed are specified, only speed takes effect |
+| speed | Swipe speed in px/s; when both duration and speed are specified, only speed takes effect |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在屏幕上向上滑动, 距离40
+# Swipe up on the screen, distance 40
 driver.pen_swipe(UiParam.UP, distance=40)
-# 在屏幕上向右滑动, 滑动时间为0.1秒
+# Swipe right on the screen; swipe duration 0.1 seconds
 driver.pen_swipe(UiParam.RIGHT, duration=0.1)
-# 在屏幕起始点为比例坐标为(0.8, 0.8)的位置向上滑动，距离30
+# Swipe up starting from ratio coordinates (0.8, 0.8), distance 30
 driver.pen_swipe(UiParam.UP, 30, start_point=(0.8, 0.8))
-# 在类型为Scroll的控件中向向滑动
+# Swipe inside the control of type Scroll
 driver.pen_swipe(UiParam.UP, area=BY.type("Scroll"))
-# 在指定区域上滑, 指定速度为3000px/s
+# Swipe up in the specified area at speed 3000 px/s
 driver.pen_swipe(UiParam.UP, area=BY.type("Scroll"), speed=3000)
 ```
 
@@ -3593,41 +3593,41 @@ driver.pen_swipe(UiParam.UP, area=BY.type("Scroll"), speed=3000)
 def pen_slide(start: Union[ISelector, IUiComponent, tuple], end: Union[ISelector, IUiComponent, tuple], area: Union[ISelector, IUiComponent, Rect] = None, pressure: float = None, duration: float = DEFAULT_SLIDE_TIME, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据指定的起始和结束位置执行触控笔滑动操作，起始和结束的位置可以为控件或者屏幕坐标。该接口用于执行较为精准的滑动操作。
+Perform a stylus swipe operation between the specified start and end positions; the start and end can be controls or screen coordinates. This interface is for relatively precise stylus swipe operations.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start | 滑动起始位置，可以为控件BY.text("滑块")或者坐标(100, 200), 或者使用find_component找到的控件对象 |
-| end | 滑动结束位置，可以为控件BY.text("最大值")或者坐标(100, 200), 或者使用find_component找到的控件对象 |
-| area | 滑动操作区域，可以为控件BY.text("画布")。目前仅在start或者end为坐标<br>时生效，指定区域后，当start和end为坐标时，其坐标将被视为相对于指定的区域<br>的相对位置坐标。 |
-| pressure | 触控笔压力值, 范围[0, 1] |
-| duration | 滑动时长, 单位秒, 默认0.3秒, 同时指定滑动时长和速度时, 仅速度生效 |
-| speed | 滑动速度, 同时指定滑动时长和速度时, 仅速度生效 |
+| start | Swipe start position; can be the control BY.text("Slider"), a coordinate such as (100, 200), or a control object found with find_component |
+| end | Swipe end position; can be the control BY.text("Max"), a coordinate such as (100, 200), or a control object found with find_component |
+| area | Swipe operation area; can be the control BY.text("Canvas"). Currently only effective when start or end is a<br>coordinate; after specifying the area, coordinates for start and end are treated as positions relative to the specified area. |
+| pressure | Stylus pressure, range [0, 1] |
+| duration | Swipe duration in seconds, default 0.3s; when both duration and speed are specified, only speed takes effect |
+| speed | Swipe speed; when both duration and speed are specified, only speed takes effect |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 从类型为Slider的控件滑动到文本为最大的控件
-driver.pen_slide(BY.type("Slider"), BY.text("最大"))
-# 从坐标100, 200滑动到300，400
+# Swipe from the control of type Slider to the control with text "Max"
+driver.pen_slide(BY.type("Slider"), BY.text("Max"))
+# Swipe from coordinates (100, 200) to (300, 400)
 driver.pen_slide((100, 200), (300, 400))
-# 从坐标100, 200滑动到300，400, 滑动时间为1秒
+# Swipe from coordinates (100, 200) to (300, 400); swipe duration 1 second
 driver.pen_slide((100, 200), (300, 400), duration=1)
-# 在类型为Slider的控件上从(0, 0)滑动到(100, 0)
+# Swipe from (0, 0) to (100, 0) on the control of type Slider
 driver.pen_slide((0, 0), (100, 0), area = BY.type("Slider))
 ```
 
@@ -3637,42 +3637,42 @@ driver.pen_slide((0, 0), (100, 0), area = BY.type("Slider))
 def pen_drag(start: Union[ISelector, IUiComponent, tuple], end: Union[ISelector, IUiComponent, tuple], area: Union[ISelector, IUiComponent, Rect] = None, pressure: float = None, press_time: float = 1.5, duration: float = 1, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据指定的起始和结束位置执行触控笔拖拽操作，起始和结束的位置可以为控件或者屏幕坐标
+Perform a stylus drag operation between the specified start and end positions; the start and end can be controls or screen coordinates
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| start | 拖拽起始位置，可以为控件BY.text("滑块")或者坐标(100, 200), 或者使用find_component找到的控件对象 |
-| end | 拖拽结束位置，可以为控件BY.text("最大值")或者坐标(100, 200), 或者使用find_component找到的控件对象 |
-| area | 拖拽操作区域，可以为控件BY.text("画布"), 或者使用find_component找到的控件对象。<br>目前仅在start或者end为坐标时生效，指定区域后，当start和end为坐标时，其坐标将被视为相对于指定的区域<br>的相对位置坐标。 |
-| pressure | 触控笔压力值, 范围[0, 1] |
-| press_time | 拖拽操作开始时，长按的时间, 默认为1.5秒 |
-| duration | 拖拽操作中滑动时长, 单位秒, 默认1秒, 同时指定滑动时长和速度时, 仅速度生效 |
-| speed | 拖拽过程中滑动速度, 同时指定滑动时长和速度时, 仅速度生效 |
+| start | Drag start position; can be the control BY.text("Slider"), a coordinate such as (100, 200), or a control object found with find_component |
+| end | Drag end position; can be the control BY.text("Max"), a coordinate such as (100, 200), or a control object found with find_component |
+| area | Drag operation area; can be the control BY.text("Canvas") or a control object found with find_component.<br>Currently only effective when start or end is a coordinate; after specifying the area, coordinates for start and end are treated as positions relative to the specified area. |
+| pressure | Stylus pressure, range [0, 1] |
+| press_time | Hold time at the start of the drag operation; default 1.5 seconds |
+| duration | Swipe duration within the drag operation, in seconds, default 1s; when both duration and speed are specified, only speed takes effect |
+| speed | Swipe speed during the drag; when both duration and speed are specified, only speed takes effect |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 拖拽文本为"文件.txt"的控件到文本为"上传文件"的控件
-driver.pen_drag(BY.text("文件.txt"), BY.text("上传文件"))
-# 拖拽id为"start_bar"的控件到坐标(100, 200)的位置, 拖拽时间为2秒
+# Drag the control with text "File.txt" onto the control with text "Upload file"
+driver.pen_drag(BY.text("File.txt"), BY.text("Upload file"))
+# Drag the control with id "start_bar" to position (100, 200); drag duration 2 seconds
 driver.pen_drag(BY.key("start_bar"), (100, 200), duration=2)
-# 在id为"Canvas"的控件上从相对位置(10, 20)拖拽到(100, 200)
+# On the control with id "Canvas", drag from relative position (10, 20) to (100, 200)
 driver.pen_drag((10, 20), (100, 200), area=BY.id("Canvas"))
-# 在滑动条上从相对位置(10, 10)拖拽到(10, 200)
+# On the slider, drag from relative position (10, 10) to (10, 200)
 driver.pen_drag((10, 10), (10, 200), area=BY.type("Slider"))
 ```
 
@@ -3682,40 +3682,40 @@ driver.pen_drag((10, 10), (10, 200), area=BY.type("Slider"))
 def pen_inject_gesture(gesture: Gesture, pressure: float = None, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟触控笔自定义手势
+Simulate a custom stylus gesture
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| gesture | 触控笔自定义手势 |
-| pressure | 触控笔压力值, 范围[0, 1] |
-| speed | 移动速度, 单位px/s, 当gesture中未指定操作时长是生效, 默认600px/s |
+| gesture | Custom stylus gesture |
+| pressure | Stylus pressure, range [0, 1] |
+| speed | Movement speed in px/s; effective when the gesture does not specify a duration; default 600 px/s |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 模拟注入触控笔滑动操作
+# Simulate an injected stylus swipe operation
 gesture = Gesture()
-# 在(0.5, 0.5)位置按下
+# Press at position (0.5, 0.5)
 gesture.start((0.5, 0.5))
-# 移动到(0.8, 0.8)的位置
+# Move to the position (0.8, 0.8)
 gesture.move_to((0.8, 0.8))
-# 停顿1秒
+# Pause for 1 second
 gesture.pause()
-# 注入操作
+# Inject the operation
 driver.pen_inject_gesture(gesture)
 ```
 
@@ -3725,32 +3725,32 @@ driver.pen_inject_gesture(gesture)
 def touchpad_swipe(direction: str, fingers=3, speed=None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟PC触控板滑动后手势
+Simulate a PC touchpad swipe gesture
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| direction | 滑动方向, 支持<br>UiParam.LEFT<br>UiParam.RIGHT<br>UiParam.UP<br>UiParam.DOWN |
-| fingers | 滑动手指数量, 仅支持3指和4指 |
-| speed | 滑动速度 |
+| direction | Swipe direction; supports<br>UiParam.LEFT<br>UiParam.RIGHT<br>UiParam.UP<br>UiParam.DOWN |
+| fingers | Number of swiping fingers; only 3 and 4 fingers supported |
+| speed | Swipe speed |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 触控板三指上滑后停顿
+# Touchpad: three-finger swipe up, then pause
 driver.touchpad_swipe_and_hold(UiParam.UP, fingers=3)
 ```
 
@@ -3760,32 +3760,32 @@ driver.touchpad_swipe_and_hold(UiParam.UP, fingers=3)
 def touchpad_swipe_and_hold(direction: str, fingers=3, speed=None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟PC触控板滑动后停顿手势
+Simulate a PC touchpad swipe-then-pause gesture
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| direction | 滑动方向, 支持<br>UiParam.LEFT<br>UiParam.RIGHT<br>UiParam.UP<br>UiParam.DOWN |
-| fingers | 滑动手指数量, 仅支持3指和4指 |
-| speed | 滑动速度 |
+| direction | Swipe direction; supports<br>UiParam.LEFT<br>UiParam.RIGHT<br>UiParam.UP<br>UiParam.DOWN |
+| fingers | Number of swiping fingers; only 3 and 4 fingers supported |
+| speed | Swipe speed |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 触控板三指上滑后停顿
+# Touchpad: three-finger swipe up, then pause
 driver.touchpad_swipe_and_hold(UiParam.UP, fingers=3)
 ```
 
@@ -3795,38 +3795,38 @@ driver.touchpad_swipe_and_hold(UiParam.UP, fingers=3)
 def click(target: Union[ISelector, IUiComponent, tuple], offset=None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟点击操作
+Simulate a click operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 点击操作目标 |
-| offset | 点击坐标在目标控件区域的偏移值, 不设置时默认为(0.5, 0.5), 表示控件中心。支持设置范围是0到1<br>如(0.1, 0.1)表示点击目标左上角为坐标原点x方向10%, y方向10%的位置 |
+| target | Click target |
+| offset | Offset of the click coordinates within the target control's area; defaults to (0.5, 0.5) meaning the control center. Supported range is 0 to 1<br>e.g. (0.1, 0.1) means clicking at 10% in x and 10% in y from the target's top-left corner as the origin |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 点击蓝牙控件
-driver.click(BY.text("蓝牙"))
-# 点击蓝牙控件左上角(偏移0, 0)
-driver.click(BY.text("蓝牙"), offset=(0, 0))
-# 点击蓝牙控件中偏移为0.8, 0.8的位置
-driver.click(BY.text("蓝牙"), offset=(0.8, 0.8))
-# 点击蓝牙控件正上方, 同蓝牙控件距离为蓝牙控件高度的80%的位置(0.5, -0.8)
-driver.click(BY.text("蓝牙"), offset=(0.5, -0.8))
+# Click the Bluetooth control
+driver.click(BY.text("Bluetooth"))
+# Click the top-left corner of the Bluetooth control (offset 0, 0)
+driver.click(BY.text("Bluetooth"), offset=(0, 0))
+# Click the Bluetooth control at offset (0.8, 0.8)
+driver.click(BY.text("Bluetooth"), offset=(0.8, 0.8))
+# Click directly above the Bluetooth control, at a distance of 80% of the control's height (0.5, -0.8)
+driver.click(BY.text("Bluetooth"), offset=(0.5, -0.8))
 ```
 
 ### double_click
@@ -3835,34 +3835,34 @@ driver.click(BY.text("蓝牙"), offset=(0.5, -0.8))
 def double_click(target: Union[ISelector, IUiComponent, tuple], offset=None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟点击操作
+Simulate a click operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 点击操作目标 |
-| offset | 点击坐标在目标控件区域的偏移值, 不设置时默认为(0.5, 0.5), 表示控件中心。支持设置范围是0到1<br>如(0.1, 0.1)表示点击目标左上角为坐标原点x方向10%, y方向10%的位置 |
+| target | Click target |
+| offset | Offset of the click coordinates within the target control's area; defaults to (0.5, 0.5) meaning the control center. Supported range is 0 to 1<br>e.g. (0.1, 0.1) means clicking at 10% in x and 10% in y from the target's top-left corner as the origin |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 点击蓝牙控件
-driver.double_click(BY.text("测试按钮"))
-# 点击蓝牙控件左上角(偏移0, 0)
-driver.double_click(BY.text("测试按钮"), offset=(0, 0))
+# Click the Bluetooth control
+driver.double_click(BY.text("Test button"))
+# Click the top-left corner of the Bluetooth control (offset 0, 0)
+driver.double_click(BY.text("Test button"), offset=(0, 0))
 ```
 
 ### long_click
@@ -3871,37 +3871,37 @@ driver.double_click(BY.text("测试按钮"), offset=(0, 0))
 def long_click(target: Union[ISelector, IUiComponent, tuple], press_time: float = 2, offset=None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-执行长按操作, 可以指定长按时间
+Perform a long-press operation; the press duration can be specified
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 需要点击的目标，可以为控件查找条件, 控件对象或者屏幕坐标(通过tuple类型指定，<br>例如(100, 200)， 其中100为x轴坐标，200为y轴坐标), 或者使用find_component找到的控件对象 |
-| press_time | 长按持续时间 |
-| offset | 点击坐标在目标控件区域的偏移值, 不设置时默认为(0.5, 0.5), 表示控件中心。支持设置范围是0到1<br>如(0.1, 0.1)表示点击目标左上角为坐标原点x方向10%, y方向10%的位置 |
+| target | The target to click; can be a control find condition, a control object, or screen coordinates (specified via tuple,<br>e.g. (100, 200), where 100 is the x coordinate and 200 is the y coordinate), or a control object found with find_component |
+| press_time | Long-press duration |
+| offset | Offset of the click coordinates within the target control's area; defaults to (0.5, 0.5) meaning the control center. Supported range is 0 to 1<br>e.g. (0.1, 0.1) means clicking at 10% in x and 10% in y from the target's top-left corner as the origin |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 长按文本为"按钮"的控件5秒
-driver.long_click(BY.text("按钮"), press_time=5)
-# 长按(100, 200)的位置5秒
+# Long-press the control with text "Button" for 5 seconds
+driver.long_click(BY.text("Button"), press_time=5)
+# Long-press the position (100, 200) for 5 seconds
 driver.long_click((100, 200), press_time=5)
-# 长按文本为"设置"的控件左上角(偏移0, 0)
-driver.long_click(BY.text("设置"), offset=(0, 0))
+# Long-press the top-left corner of the control with text "Settings" (offset 0, 0)
+driver.long_click(BY.text("Settings"), offset=(0, 0))
 ```
 
 ### input_text_on_current_cursor
@@ -3910,31 +3910,31 @@ driver.long_click(BY.text("设置"), offset=(0, 0))
 def input_text_on_current_cursor(text: str)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在光标处输入文本, 该参数需要设备API level >= 20支持
+Input text at the cursor position; this parameter requires device API level >= 20
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| text | 输入的文本 |
+| text | The text to input |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在光标位置输入你好
-driver.input_text_on_current_cursor("你好")
+# Type "Hello" at the cursor position
+driver.input_text_on_current_cursor("Hello")
 ```
 
 ### rotate_crown
@@ -3943,46 +3943,46 @@ driver.input_text_on_current_cursor("你好")
 def rotate_crown(steps: int, speed: int = None)
 ```
 
-**归属模块**: `hypium.action.device.uidriver`
+**Owning module**: `hypium.action.device.uidriver`
 
-**归属类**: `UiDriver`
+**Owning class**: `UiDriver`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-模拟表冠旋转
+Simulate crown rotation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| steps | 旋转的步数, 正数表示顺时针旋转, 负数表示逆时针旋转 |
-| speed | 旋转速度, 范围[1, 500], 默认为20<br>driver.rotate_crown(50)<br>表冠顺时针旋转50步<br>driver.rotate_crown(-50)<br>表冠顺时针旋转50步, 速度设置为60<br>driver.rotate_crown(50, speed=60) |
+| steps | Number of rotation steps; positive rotates clockwise, negative counterclockwise |
+| speed | Rotation speed; range [1, 500]; default 20<br>driver.rotate_crown(50)<br>Rotate the crown 50 steps clockwise<br>driver.rotate_crown(-50)<br>Rotate the crown 50 steps clockwise at speed 60<br>driver.rotate_crown(50, speed=60) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 # hypium.action.host.cv
 
-**类型**: `module`
+**Type**: `module`
 
 ## CV
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-图像处理相关操作, 例如图片查找,裁剪,压缩,相似度对比, 清晰度计算等
+Image-processing operations such as image search, cropping, compression, similarity comparison, and sharpness computation
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.action.host.cv import CV
@@ -3994,27 +3994,27 @@ from hypium.action.host.cv import CV
 def imread(file_path: str)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-读取一个图片, 返回OpenCV格式的图片对象, 支持中文路径
+Read an image and return an OpenCV-format image object; supports Chinese paths
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-图片对象(numpy数组)
+Image object (numpy array)
 
-**示例**
+**Example**
 
 ```python
 img = CV.imread("/path/to/image.jpeg")
@@ -4026,29 +4026,29 @@ img = CV.imread("/path/to/image.jpeg")
 def imwrite(img, filepath: str, quality: int = 80)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-以jpeg格式保存一张图片, 支持中文路径
+Save an image in jpeg format; supports Chinese paths
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| img | 图片对象(numpy数组) |
-| filepath | 保存图片的路径 |
-| quality | jpeg图像质量, 范围0~100, 数值越小图像质量越低，图片占用空间越小 |
+| img | Image object (numpy array) |
+| filepath | Path where the image is saved |
+| quality | jpeg image quality; range 0-100 -- lower values mean lower image quality and smaller file size |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 img = CV.imwrite("/path/to/image.jpeg")
@@ -4060,35 +4060,35 @@ img = CV.imwrite("/path/to/image.jpeg")
 def compress_image(img_path: str, ratio: float = 0.5, quality=80, out_img_path: str = None)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-压缩图像, 保存为jpeg格式
+Compress the image and save it as jpeg
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| img_path | 需要压缩的图片地址 |
-| ratio | 分辨率压缩比例范围0~1, 数值越小输出分辨率越低, 图片占用空间越小 |
-| quality | jpeg图像质量, 范围0~100, 数值越小图像质量越低，图片占用空间越小 |
-| out_img_path | 输出图片路径, 当设置为None时使用img_path作为输出图片路径，即在原图片上修改 |
+| img_path | Path of the image to compress |
+| ratio | Resolution compression ratio, range 0-1 -- lower values mean lower output resolution and smaller file size |
+| quality | jpeg image quality; range 0-100 -- lower values mean lower image quality and smaller file size |
+| out_img_path | Output image path; when set to None, img_path is used as the output path, i.e. the original image is modified |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 压缩图片, 修改原图片
+# Compress the image, modifying the original image
 CV.compress_image("/path/to/image.jpeg")
-# 压缩图片, 修改原图片
+# Compress the image, modifying the original image
 CV.compress_image("/path/to/image.jpeg", out_img_path="/path/to/save_image.jpeg")
 ```
 
@@ -4098,34 +4098,34 @@ CV.compress_image("/path/to/image.jpeg", out_img_path="/path/to/save_image.jpeg"
 def crop_image(img_path: str, area: Rect, out_img_path: str = None)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-裁剪图片
+Crop the image
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| img_path | 需要裁剪的图片路径 |
-| area | 裁剪后保留的区域, 使用Rect类型指定 |
-| out_img_path | 输出图片路径, 如果为None表示在原图上修改 |
+| img_path | Path of the image to crop |
+| area | The region kept after cropping, specified with a Rect |
+| out_img_path | Output image path; None means modifying the original image |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 裁剪图片，保留指定区域，原图修改
+# Crop the image, keep the specified region, and modify the original image
 CV.crop_image("/path/to/image.jpeg", Rect(left=10, right=100, top=10, bottom=100))
-# 裁剪图片，保留指定区域，保存到新图片
+# Crop the image, keep the specified region, and save it to a new image
 CV.crop_image("/path/to/image.jpeg", Rect(left=10, right=100, top=10, bottom=100),
 out_img_path=/path/to/new.jpeg")
 ```
@@ -4136,33 +4136,33 @@ out_img_path=/path/to/new.jpeg")
 def find_image(target_image_path: str, background_image_path: str, mode: str = "sift", **kwargs) -> Rect
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在backgound_image_path对应的图片中查找target_image_path对应的图片位置
+Search for the position of the image at target_image_path within the image at backgound_image_path
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target_image_path | 需要查找图片路径(查找的目标) |
-| background_image_path | 背景图片路径(查找的范围) |
-| mode | 图片匹配模式, 支持template和sift, 图片分辨率/旋转变化对sift模式影响相对较小，但sift模式难以处理缺少较复杂图案<br>的纯色，无线条图片 |
-| kwargs | 其他配置参数<br>min_match_point: sift模式支持, 最少匹配特征点数, 值越大匹配越严格, 默认为16<br>similarity: template模式支持，图片最小相似度 |
+| target_image_path | Path of the image to find (the search target) |
+| background_image_path | Background image path (the search range) |
+| mode | Image match mode; supports template and sift. Image resolution/rotation changes affect sift mode relatively little, but sift mode struggles with solid-color images and images without lines that lack complex patterns |
+| kwargs | Other configuration parameters<br>min_match_point: supported in sift mode; minimum number of matched feature points -- higher means stricter matching; default 16<br>similarity: supported in template mode; minimum image similarity |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 在"background.jpeg"中查找"target.jpeg"
+# Find "target.jpeg" inside "background.jpeg"
 image_bounds = CV.find_image("target.jpeg", "background.jpeg")
 ```
 
@@ -4172,32 +4172,32 @@ image_bounds = CV.find_image("target.jpeg", "background.jpeg")
 def compare_image(image_path_a: str, image_path_b: str, mode: str = "template", with_color: bool = False) -> float
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-比较两张图片的相似度
+Compare the similarity of two images
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path_a | 第一张图片 |
-| image_path_b | 第二张图片 |
-| mode | 比较算法, "template" 表示相关系数算法比较, "sift"表示特征点算法比较 |
+| image_path_a | The first image |
+| image_path_b | The second image |
+| mode | Comparison algorithm; "template" uses correlation-coefficient comparison, "sift" uses feature-point comparison |
 
-**返回值**
+**Return value**
 
-图片相似度0~1,, 数字越大相似度越高
+Image similarity 0-1; the higher the number, the higher the similarity
 
-**示例**
+**Example**
 
 ```python
-# 比较image1.jpeg和image2.jpeg的相似度
+# Compare the similarity of image1.jpeg and image2.jpeg
 similarity = CV.compare_image("/path/to/image1.jpeg", "/path/to/image2.jpeg")
 ```
 
@@ -4207,31 +4207,31 @@ similarity = CV.compare_image("/path/to/image1.jpeg", "/path/to/image2.jpeg")
 def calculate_clarity(image_path: str) -> float
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-计算图像的清晰度(通过检测图像中物体轮廓清晰度实现, 无法用于纯色的图片)
+Compute the image's sharpness (implemented by detecting the sharpness of object outlines in the image; cannot be used for solid-color images)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path | 需处理的图片路径 |
+| image_path | Path of the image to process |
 
-**返回值**
+**Return value**
 
-代表图像清晰度的数值, 值越大表示图像越清晰, 内容不同的图片使用该方法计算出的清晰度
-不具备绝对的可比性, 内容相同的图片计算出的清晰度具有可比性。
+A value representing image sharpness; the higher the value, the sharper the image. Sharpness computed this way is not directly comparable across different content
+does not provide absolute comparability; sharpness values of images with identical content are comparable.
 
-**示例**
+**Example**
 
 ```python
-# 计算图片清晰度
+# Compute the image sharpness
 clarity = CV.calculate_clarity("/path/to/image.jpeg")
 ```
 
@@ -4241,30 +4241,30 @@ clarity = CV.calculate_clarity("/path/to/image.jpeg")
 def calculate_brightness(image_path: str)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-计算图像的平均亮度
+Compute the image's average brightness
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path | 需处理的图片路径 |
+| image_path | Path of the image to process |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 计算图片亮度
+# Compute the image brightness
 brightness = CV.calculate_brightness("/path/to/image.jpeg")
 ```
 
@@ -4274,31 +4274,31 @@ brightness = CV.calculate_brightness("/path/to/image.jpeg")
 def encode_qr_code(content: str, save_path: str)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-生成二维码
+Generate a QR code
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| content | 需要保存的二维码中的字符串 |
-| save_path | 生成的二维码图片保存路径 |
+| content | The string to encode in the QR code |
+| save_path | Path where the generated QR code image is saved |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 生成二维码
+# Generate a QR code
 CV.encode_qr_code("test_msg", "/path/to/save_qr_image.jpeg")
 ```
 
@@ -4308,30 +4308,30 @@ CV.encode_qr_code("test_msg", "/path/to/save_qr_image.jpeg")
 def decode_qr_code(image_path: str) -> str
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-解析二维码
+Decode the QR code
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| image_path | 二维码图片路径 |
+| image_path | Path of the QR code image |
 
-**返回值**
+**Return value**
 
-二维码图片中的文本信息, 如果解析二维码失败则返回空字符串
+The text information in the QR code image; returns an empty string if decoding fails
 
-**示例**
+**Example**
 
 ```python
-# 解析二维码
+# Decode the QR code
 msg = CV.decode_qr_code("/path/to/qr_image.jpeg")
 ```
 
@@ -4341,48 +4341,48 @@ msg = CV.decode_qr_code("/path/to/qr_image.jpeg")
 def get_video_resolution(file_path: str) -> (int, int)
 ```
 
-**归属模块**: `hypium.action.host.cv`
+**Owning module**: `hypium.action.host.cv`
 
-**归属类**: `CV`
+**Owning class**: `CV`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-读取视频分辨率
+Read the video resolution
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-视频分辨率, (宽度, 高度)
+Video resolution, (width, height)
 
-**示例**
+**Example**
 
 ```python
-# 获取视频分辨率
+# Get the video resolution
 resolution = CV.get_video_resolution("test.mp4")
 ```
 
 # hypium.checker.assertion
 
-**类型**: `module`
+**Type**: `module`
 
 ## Assert
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-基础断言操作, 支持断言失败后自动截屏
+Basic assertion operations, with automatic screenshots on assertion failure
 from hypium.checker import Assert
 
 ```python
-# UiDriver对象内置模块, 通过driver调用
+# Built-in module of the UiDriver object, called through driver
 driver.Assert
 ```
 
@@ -4392,32 +4392,32 @@ driver.Assert
 def is_true(actual: bool, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查实际值和期望值相等
+Check that the actual value equals the expected value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值和期望值相等
+# Check that the actual value equals the expected value
 driver.Assert.is_true(actual, True)
 ```
 
@@ -4427,32 +4427,32 @@ driver.Assert.is_true(actual, True)
 def equal(actual: Any, expect: Any = True, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查实际值和期望值相等
+Check that the actual value equals the expected value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值和期望值相等
+# Check that the actual value equals the expected value
 driver.Assert.equal(actual, "a")
 ```
 
@@ -4462,32 +4462,32 @@ driver.Assert.equal(actual, "a")
 def not_equal(actual: Any, expect: Any = True, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查实际值于预期值不等
+Check that the actual value does not equal the expected value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值和期望值不相等
+# Check that the actual value does not equal the expected value
 driver.Assert.not_equal(actual, "a")
 ```
 
@@ -4497,33 +4497,33 @@ driver.Assert.not_equal(actual, "a")
 def starts_with(actual: str, expect: str, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查实际值以期望值开头
+Check that the actual value starts with the expected value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值以期望值开头
-driver.Assert.starts_with(actual, "发送到")
+# Check that the actual value starts with the expected value
+driver.Assert.starts_with(actual, "Sent to")
 ```
 
 ### ends_with
@@ -4532,33 +4532,33 @@ driver.Assert.starts_with(actual, "发送到")
 def ends_with(actual: str, expect: str, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查实际值以期望值结尾
+Check that the actual value ends with the expected value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值以期望值结尾
-driver.Assert.ends_with(actual, "广告")
+# Check that the actual value ends with the expected value
+driver.Assert.ends_with(actual, "Ad")
 ```
 
 ### contains
@@ -4567,33 +4567,33 @@ driver.Assert.ends_with(actual, "广告")
 def contains(actual: str, expect: str, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查实际值包含期望值
+Check that the actual value contains the expected value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值包含期望值
-driver.Assert.contains(actual, "发送")
+# Check that the actual value contains the expected value
+driver.Assert.contains(actual, "Send")
 ```
 
 ### greater
@@ -4602,32 +4602,32 @@ driver.Assert.contains(actual, "发送")
 def greater(actual: Any, expect: Any, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查actual是否大于expect, 不满足时抛出TestAssertionError异常
+Check whether actual is greater than expect; throws TestAssertionError if not satisfied
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值大于期望值
+# Check that the actual value is greater than the expected value
 driver.Assert.greater(actual, 100)
 ```
 
@@ -4637,32 +4637,32 @@ driver.Assert.greater(actual, 100)
 def greater_equal(actual: Any, expect: Any, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查actual是否大于等于expect, 不满足时抛出TestAssertionError异常
+Check whether actual is greater than or equal to expect; throws TestAssertionError if not satisfied
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值大于期望值
+# Check that the actual value is greater than the expected value
 driver.Assert.greater_equal(actual, 100)
 ```
 
@@ -4672,33 +4672,33 @@ driver.Assert.greater_equal(actual, 100)
 def match_regexp(actual: Any, expect: Any, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查actual是否匹配正则表达式expect, 不满足时抛出TestAssertionError异常
+Check whether actual matches the regular expression expect; throws TestAssertionError if not satisfied
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值匹配期望的正则表达式
-driver.Assert.match_regexp(actual, r"星期.+")
+# Check that the actual value matches the expected regular expression
+driver.Assert.match_regexp(actual, r"Week.+")
 ```
 
 ### less
@@ -4707,32 +4707,32 @@ driver.Assert.match_regexp(actual, r"星期.+")
 def less(actual: Any, expect: Any, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查actual是否小于expect, 不满足时抛出TestAssertionError异常
+Check whether actual is less than expect; throws TestAssertionError if not satisfied
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值小于期望值
+# Check that the actual value is less than the expected value
 driver.Assert.less(actual, 100)
 ```
 
@@ -4742,48 +4742,48 @@ driver.Assert.less(actual, 100)
 def less_equal(actual: Any, expect: Any, fail_msg: str = None)
 ```
 
-**归属模块**: `hypium.checker.assertion`
+**Owning module**: `hypium.checker.assertion`
 
-**归属类**: `Assert`
+**Owning class**: `Assert`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-检查actual是否小于等于expect, 不满足时抛出TestAssertionError异常
+Check whether actual is less than or equal to expect; throws TestAssertionError if not satisfied
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| actual | 实际值 |
-| expect | 期望值 |
-| fail_msg | 检查失败时打印的内容 |
+| actual | Actual value |
+| expect | Expected value |
+| fail_msg | Message printed when the check fails |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 检查实际值小于等于期望值
+# Check that the actual value is less than or equal to the expected value
 driver.Assert.less_equal(actual, 100)
 ```
 
 # hypium.exception
 
-**类型**: `module`
+**Type**: `module`
 
 ## HypiumNotSupportError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-操作在当前系统版本/设置上不支持时抛出该异常
+Thrown when the operation is not supported on the current system version/settings
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumNotSupportError
@@ -4791,13 +4791,13 @@ from hypium.exception import HypiumNotSupportError
 
 ## HypiumNotImplementError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-已经规划实现，当前代码还未完成时抛出该异常
+Thrown when a feature is planned but not yet implemented in the current code
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumNotImplementError
@@ -4805,13 +4805,13 @@ from hypium.exception import HypiumNotImplementError
 
 ## HypiumOperationFailError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-接口操作失败时抛出该异常
+Thrown when an interface operation fails
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumOperationFailError
@@ -4819,13 +4819,13 @@ from hypium.exception import HypiumOperationFailError
 
 ## HypiumParamError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-传入参数错误时抛出该异常
+Thrown when an input parameter is invalid
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumParamError
@@ -4833,13 +4833,13 @@ from hypium.exception import HypiumParamError
 
 ## HypiumBackendObjectDropped
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-意外情况导致后端对象被销毁时抛出该异常
+Thrown when the backend object is destroyed unexpectedly
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumBackendObjectDropped
@@ -4847,13 +4847,13 @@ from hypium.exception import HypiumBackendObjectDropped
 
 ## HypiumParamDirectionError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-操作方向参数异常
+Operation direction argument error
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumParamDirectionError
@@ -4861,13 +4861,13 @@ from hypium.exception import HypiumParamDirectionError
 
 ## HypiumParamSideError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-位置参数异常
+Position argument error
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumParamSideError
@@ -4875,13 +4875,13 @@ from hypium.exception import HypiumParamSideError
 
 ## HypiumParamUiTargetError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-Ui操作目标参数异常
+Ui operation target argument error
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumParamUiTargetError
@@ -4889,13 +4889,13 @@ from hypium.exception import HypiumParamUiTargetError
 
 ## HypiumParamAreaError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-屏幕区域类型参数异常
+Screen area type argument error
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumParamAreaError
@@ -4903,13 +4903,13 @@ from hypium.exception import HypiumParamAreaError
 
 ## HypiumParamTouchModeError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-触摸操作方式参数异常
+Touch operation mode argument error
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumParamTouchModeError
@@ -4917,13 +4917,13 @@ from hypium.exception import HypiumParamTouchModeError
 
 ## HypiumComponentNotFoundError
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-控件查找失败异常
+Control search failure exception
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.exception import HypiumComponentNotFoundError
@@ -4931,17 +4931,17 @@ from hypium.exception import HypiumComponentNotFoundError
 
 # hypium.model.basic_data_type
 
-**类型**: `module`
+**Type**: `module`
 
 ## Rect
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-表示矩形的区域的位置
+Represents the position of a rectangular area
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import Rect
@@ -4953,30 +4953,30 @@ from hypium.model.basic_data_type import Rect
 def get_size() -> (int, int)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `Rect`
+**Owning class**: `Rect`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取矩形区域的宽度和长度
+Get the width and length of the rectangular area
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-tuple类型,  (width, height)
+tuple; (width, height)
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### get_center
@@ -4985,30 +4985,30 @@ tuple类型,  (width, height)
 def get_center() -> (int, int)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `Rect`
+**Owning class**: `Rect`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取矩形区域的中心点坐标
+Get the center coordinates of the rectangular area
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
 (center_x, center_y)
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### get_pos
@@ -5017,42 +5017,42 @@ def get_center() -> (int, int)
 def get_pos(x_offset: float, y_offset: float) -> (int, int)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `Rect`
+**Owning class**: `Rect`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取矩形区域内部指定位置的绝对坐标
+Get the absolute coordinates of the specified position inside the rectangular area
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| x_offset | 矩形区域内部x方向偏移, 支持相对距离[0, 1], 大于1表示绝对长度 |
-| y_offset | 矩形区域内部y方向偏移, 支持相对距离[0, 1], 大于1表示绝对长度 |
+| x_offset | Offset in the x direction inside the rectangular area; supports relative distances [0, 1] -- values greater than 1 mean absolute length |
+| y_offset | Offset in the y direction inside the rectangular area; supports relative distances [0, 1] -- values greater than 1 mean absolute length |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ## Point
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-表示一个坐标点
+Represents a coordinate point
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import Point
@@ -5064,44 +5064,44 @@ from hypium.model.basic_data_type import Point
 def to_tuple()
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `Point`
+**Owning class**: `Point`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将Point对象转换为tuple类型, (x, y)
+Convert the Point object to a tuple, (x, y)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ## MatchPattern
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-指定BY选择器的匹配模式, 例如BY.text("app_", MatchPattern.STARTS_WITH)
+Specify the match pattern of the BY selector, e.g. BY.text("app_", MatchPattern.STARTS_WITH)
 ```
 from hypium.model import MatchPattern
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import MatchPattern
@@ -5109,16 +5109,16 @@ from hypium.model.basic_data_type import MatchPattern
 
 ## WindowMode
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-表示窗口状态, UiWindow.getWindowMode返回值类型
+Represents the window state; the return type of UiWindow.getWindowMode
 ```
 from hypium.model import WindowMode
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import WindowMode
@@ -5126,16 +5126,16 @@ from hypium.model.basic_data_type import WindowMode
 
 ## ResizeDirection
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-窗口大小调整方向, 调用UiWindow.resize时使用
+Window resize direction; used when calling UiWindow.resize
 ```
 from hypium.model import ResizeDirection
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import ResizeDirection
@@ -5143,16 +5143,16 @@ from hypium.model.basic_data_type import ResizeDirection
 
 ## WindowFilter
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-根据指定条件获取匹配的window
+Get the matching window by the specified condition
 ```
 from hypium.model import WindowFilter
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import WindowFilter
@@ -5164,30 +5164,30 @@ from hypium.model.basic_data_type import WindowFilter
 def title(title: str)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `WindowFilter`
+**Owning class**: `WindowFilter`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定窗口标题
+Specify the window title
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-filter = WindowFilter().title("音乐")
+filter = WindowFilter().title("Music")
 ```
 
 ### bundle_name
@@ -5196,27 +5196,27 @@ filter = WindowFilter().title("音乐")
 def bundle_name(bundle_name: str)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `WindowFilter`
+**Owning class**: `WindowFilter`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定窗口所属的应用包名
+Specify the app bundle name that owns the window
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 filter = WindowFilter().bundle_name("com.example.hap")
@@ -5228,27 +5228,27 @@ filter = WindowFilter().bundle_name("com.example.hap")
 def focused(focused: bool = True)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `WindowFilter`
+**Owning class**: `WindowFilter`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定窗口是否获得焦点
+Specify whether the window has focus
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 filter = WindowFilter().focused(True)
@@ -5260,27 +5260,27 @@ filter = WindowFilter().focused(True)
 def actived(actived: bool = True)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `WindowFilter`
+**Owning class**: `WindowFilter`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定窗口是否活动
+Specify whether the window is active
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 filter = WindowFilter().actived(True)
@@ -5288,16 +5288,16 @@ filter = WindowFilter().actived(True)
 
 ## DisplayRotation
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-屏幕旋转角度，在UiDriver.setDisplayRotation中使用
+Screen rotation angle; used in UiDriver.setDisplayRotation
 ```
 from hypium.model import DisplayRotation
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import DisplayRotation
@@ -5305,16 +5305,16 @@ from hypium.model.basic_data_type import DisplayRotation
 
 ## MouseButton
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-鼠标按键
+Mouse button
 ```
 from hypium.model import MouseButton
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import MouseButton
@@ -5322,16 +5322,16 @@ from hypium.model.basic_data_type import MouseButton
 
 ## KeyCode
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-Openharmony键盘码
+OpenHarmony keyboard codes
 ```
 from hypium.model import KeyCode
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import KeyCode
@@ -5339,16 +5339,16 @@ from hypium.model.basic_data_type import KeyCode
 
 ## UiParam
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-Ui操作控制相关的常量
+Constants for Ui operation control
 ```
 from hypium.model import UiParam
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import UiParam
@@ -5356,16 +5356,16 @@ from hypium.model.basic_data_type import UiParam
 
 ## DeviceType
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-设备类型
+Device type
 ```
 from hypium.model import DeviceType
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import DeviceType
@@ -5373,13 +5373,13 @@ from hypium.model.basic_data_type import DeviceType
 
 ## AppState
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-应用程序状态常量
+Application state constants
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import AppState
@@ -5387,13 +5387,13 @@ from hypium.model.basic_data_type import AppState
 
 ## TouchPadSwipeOptions
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-触摸板滑动选择器
+Touchpad swipe selector
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import TouchPadSwipeOptions
@@ -5405,27 +5405,27 @@ from hypium.model.basic_data_type import TouchPadSwipeOptions
 def stay(stay: bool = True)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `TouchPadSwipeOptions`
+**Owning class**: `TouchPadSwipeOptions`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定在操作结束位置是否停留
+Specify whether to pause at the operation's end position
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| stay | 滑动结束以后是否停留一秒，默认值为FALSE |
+| stay | Whether to pause for one second after the swipe ends; default FALSE |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 option = TouchPadSwipeOptions().stay(True)
@@ -5437,27 +5437,27 @@ option = TouchPadSwipeOptions().stay(True)
 def speed(speed: int)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `TouchPadSwipeOptions`
+**Owning class**: `TouchPadSwipeOptions`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定速度
+Specify the speed
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| speed | 触摸板多指滑动速度，默认值2000 速度范围200 - 40000，超过范围则取值为默认值（2000） |
+| speed | Touchpad multi-finger swipe speed; default 2000; range 200-40000 -- values outside the range fall back to the default (2000) |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 option = TouchPadSwipeOptions().speed(2000)
@@ -5465,13 +5465,13 @@ option = TouchPadSwipeOptions().speed(2000)
 
 ## InputTextMode
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-输入模式选择器
+Input mode selector
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.basic_data_type import InputTextMode
@@ -5483,32 +5483,32 @@ from hypium.model.basic_data_type import InputTextMode
 def paste(paste: bool = False)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `InputTextMode`
+**Owning class**: `InputTextMode`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-输入文本时是否指定以复制粘贴方式输入。
-1.当输入文本中包含中文、特殊字符或文本长度超过200字符时，无论该参数取值为何，均以复制粘贴方式输入。
-2.在智能穿戴设备中，该接口不支持以复制粘贴方式输入。
+Whether to specify copy-paste input for text.
+1. When the input text contains Chinese characters or special characters, or is longer than 200 characters, input is always done via copy-paste regardless of this parameter's value.
+2. On smart wearable devices, this interface does not support copy-paste input.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 通过剪切板粘贴的方式输入文本
+# Input text by pasting from the clipboard
 driver.input_text(BY.type("TextInput"), "123456789", mode=InputTextMode().paste(True))
 ```
 
@@ -5518,46 +5518,46 @@ driver.input_text(BY.type("TextInput"), "123456789", mode=InputTextMode().paste(
 def addition(addition: bool = False)
 ```
 
-**归属模块**: `hypium.model.basic_data_type`
+**Owning module**: `hypium.model.basic_data_type`
 
-**归属类**: `InputTextMode`
+**Owning class**: `InputTextMode`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-输入文本时是否以追加的方式进行输入
+Whether input text is appended
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 追加输入文本
-driver.input_text(BY.type("TextInput"), "测试", mode=InputTextMode().addition(True))
+# Append input text
+driver.input_text(BY.type("TextInput"), "Test", mode=InputTextMode().addition(True))
 ```
 
 # hypium.model.driver_config
 
-**类型**: `module`
+**Type**: `module`
 
 ## DriverConfig
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-配置driver执行参数, 暂未配置项
+Configure driver execution parameters; no configuration items yet
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.model.driver_config import DriverConfig
@@ -5565,18 +5565,18 @@ from hypium.model.driver_config import DriverConfig
 
 # hypium.uidriver.by
 
-**类型**: `module`
+**Type**: `module`
 
 ## By
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-控件选择器, 在点击/查找控件接口中指定控件, 例如BY.text("中文").key("xxxx")
-注意该类的方法只能顺序传参, 不支持通过key=value的方式指定参数
+Control selector; specifies controls in click/search interfaces, e.g. BY.text("Chinese").key("xxxx")
+Note: methods of this class accept positional arguments only; key=value specification is not supported
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.uidriver.by import By
@@ -5588,31 +5588,31 @@ from hypium.uidriver.by import By
 def set_config(config_name, config_value)
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-设置控件查找相关策略配置
+Set the control-search strategy configuration
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| config_name | 配置项名称 |
-| config_value | 配置项值 |
+| config_name | Configuration item name |
+| config_value | Configuration item value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### text
@@ -5621,31 +5621,31 @@ def set_config(config_name, config_value)
 def text(txt: str, mp: MatchPattern = MatchPattern.EQUALS) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过文本选择控件
+Select a control by text
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| txt | 控件的text属性值 |
-| mp | 匹配模式, MatchPattern枚举变量 |
+| txt | The control's text property value |
+| mp | Match pattern; MatchPattern enum variable |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### key
@@ -5654,30 +5654,30 @@ def text(txt: str, mp: MatchPattern = MatchPattern.EQUALS) -> 'By'
 def key(key: str, mp: MatchPattern = None) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过key选择控件
+Select a control by key
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| key | 控件的key属性值 |
+| key | The control's key property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### id
@@ -5686,30 +5686,30 @@ def key(key: str, mp: MatchPattern = None) -> 'By'
 def id(compId: str, mp: MatchPattern = None) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过id选择控件
+Select a control by id
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### type
@@ -5718,31 +5718,31 @@ def id(compId: str, mp: MatchPattern = None) -> 'By'
 def type(tp: str, mp: MatchPattern = None) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过控件类型选择控件
+Select a control by control type
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| tp | 控件的类型属性值 |
-| mp | 匹配模式, 默认全等匹配, 支持MatchPattern枚举中的类型 |
+| tp | The control's type property value |
+| mp | Match pattern; default Exact match; supports types in the MatchPattern enum |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### hint
@@ -5751,31 +5751,31 @@ def type(tp: str, mp: MatchPattern = None) -> 'By'
 def hint(hint: str, mp: MatchPattern = None)
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过hint属性选择控件
+Select a control by its hint property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| hint | 控件的类型属性值 |
-| mp | 匹配模式, 默认全等匹配, 支持MatchPattern枚举中的类型 |
+| hint | The control's type property value |
+| mp | Match pattern; default Exact match; supports types in the MatchPattern enum |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### checkable
@@ -5784,30 +5784,30 @@ def hint(hint: str, mp: MatchPattern = None)
 def checkable(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过checkable属性选择控件
+Select a control by its checkable property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的checkable属性值 |
+| b | The target control's checkable property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### longClickable
@@ -5816,30 +5816,30 @@ def checkable(b: bool = True) -> 'By'
 def longClickable(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过longClickable属性选择控件
+Select a control by its longClickable property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的longClickable属性值 |
+| b | The target control's longClickable property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### clickable
@@ -5848,30 +5848,30 @@ def longClickable(b: bool = True) -> 'By'
 def clickable(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定clickable属性选择控件
+Select a control by its clickable property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的clickable属性值 |
+| b | The target control's clickable property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### scrollable
@@ -5880,30 +5880,30 @@ def clickable(b: bool = True) -> 'By'
 def scrollable(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定scrollable属性选择控件
+Select a control by its scrollable property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的scrollable属性值 |
+| b | The target control's scrollable property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### enabled
@@ -5912,30 +5912,30 @@ def scrollable(b: bool = True) -> 'By'
 def enabled(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定enabled属性选择控件
+Select a control by its enabled property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的enabled属性值 |
+| b | The target control's enabled property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### focused
@@ -5944,30 +5944,30 @@ def enabled(b: bool = True) -> 'By'
 def focused(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定focused属性选择控件
+Select a control by its focused property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的focused属性值 |
+| b | The target control's focused property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### selected
@@ -5976,30 +5976,30 @@ def focused(b: bool = True) -> 'By'
 def selected(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定selected属性选择控件
+Select a control by its selected property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的selected属性值 |
+| b | The target control's selected property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### checked
@@ -6008,30 +6008,30 @@ def selected(b: bool = True) -> 'By'
 def checked(b: bool = True) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定checked属性选择控件
+Select a control by its checked property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| b | 目标控件的checked属性值 |
+| b | The target control's checked property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isBefore
@@ -6040,30 +6040,30 @@ def checked(b: bool = True) -> 'By'
 def isBefore(by: 'By') -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定控件位于另一个控件之前
+Specify that the control is located before another control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| by | 通过By指定的另外一个控件 |
+| by | Another control specified via By |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isAfter
@@ -6072,30 +6072,30 @@ def isBefore(by: 'By') -> 'By'
 def isAfter(by: 'By') -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定控件位于另一个控件之后
+Specify that the control is located after another control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| by | 通过By指定的另外一个控件 |
+| by | Another control specified via By |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### description
@@ -6104,31 +6104,31 @@ def isAfter(by: 'By') -> 'By'
 def description(description: str, mp: MatchPattern = MatchPattern.EQUALS) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定description属性选择控件
+Select a control by its description property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| description | 描述内容 |
-| mp | 匹配模式, MatchPattern枚举变量 |
+| description | Description content |
+| mp | Match pattern; MatchPattern enum variable |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### inWindow
@@ -6137,30 +6137,30 @@ def description(description: str, mp: MatchPattern = MatchPattern.EQUALS) -> 'By
 def inWindow(package_name: str) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定控件位于指定应用的窗口
+Specify that the control is located in the window of the specified app
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| package_name | 应用包名 |
+| package_name | App bundle name |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### within
@@ -6169,30 +6169,30 @@ def inWindow(package_name: str) -> 'By'
 def within(by: 'By')
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定目前控件位于另外一个控件中
+Specify that the control is currently located inside another control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| by | 通过By指定的另外一个控件 |
+| by | Another control specified via By |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### xpath
@@ -6201,31 +6201,31 @@ def within(by: 'By')
 def xpath(xpath: str)
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过xpath查找控件, (注意xpath不能和其他查找方式同时使用, 通过xpath查找的控件对象
-只支持读取控件属性以及click/longClick/doubleClick/inputText/clearText操作)
+Find a control via xpath (note that xpath cannot be used together with other search methods; the control object found via xpath
+only supports reading control properties and the click/longClick/doubleClick/inputText/clearText operations)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| xpath | 控件的xpath路径 |
+| xpath | The control's xpath path |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### abspath
@@ -6234,31 +6234,31 @@ def xpath(xpath: str)
 def abspath(abspath: str)
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-通过uiviewer插件中生成的非标准绝对路径(控件index从0开始)查找控件(注意abspath不能和其他查找方式同时使用,
-通过xpath查找的控件对象只支持读取控件属性以及click/longClick/doubleClick/inputText/clearText操作)
+Find a control via the non-standard absolute path generated in the uiviewer plugin (the control index starts at 0) (note that abspath cannot be used together with other search methods,
+control objects found via xpath only support reading control properties and the click/longClick/doubleClick/inputText/clearText operations)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| abspath | uiviewer插件中生成的非标准绝对路径 |
+| abspath | Non-standard absolute path generated in the uiviewer plugin |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### originalText
@@ -6267,49 +6267,49 @@ def abspath(abspath: str)
 def originalText(value: str, mp: MatchPattern = MatchPattern.EQUALS) -> 'By'
 ```
 
-**归属模块**: `hypium.uidriver.by`
+**Owning module**: `hypium.uidriver.by`
 
-**归属类**: `By`
+**Owning class**: `By`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-指定控件的originalText属性
+Specify the control's originalText property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| value | 属性值 |
+| value | Property value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 # hypium.uidriver.uicomponent
 
-**类型**: `module`
+**Type**: `module`
 
 ## UiComponent
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-Ui控件对象, 提供操作控件和获取控件属性接口。
-注意该类的方法只能顺序传参, 不支持通过key=value的方式指定参数
+Ui control object; provides interfaces for operating the control and reading its properties.
+Note: methods of this class accept positional arguments only; key=value specification is not supported
 ```
 from hypium.uidriver.uicomponent import UiComponent
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.uidriver.uicomponent import UiComponent
@@ -6321,30 +6321,30 @@ from hypium.uidriver.uicomponent import UiComponent
 def click() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-点击控件
+Click the control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### doubleClick
@@ -6353,30 +6353,30 @@ def click() -> None
 def doubleClick() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-双击控件
+Double-click the control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### longClick
@@ -6385,30 +6385,30 @@ def doubleClick() -> None
 def longClick() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-长按控件
+Long-press the control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getId
@@ -6417,30 +6417,30 @@ def longClick() -> None
 def getId() -> int
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件id
+Get the control's id
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-在api8之前返回系统为控件分配的数字id，在api9以及之后返回用户为控件设置的id
+Before API 9, returns the numeric id the system assigned to the control; from API 9 onward, returns the id set by the user for the control
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getKey
@@ -6449,30 +6449,30 @@ def getId() -> int
 def getKey() -> str
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取用户设置的控件id值，该接口在api9之上被删除，使用getId()替换
+Get the user-set control id value; this interface was removed above API 9 -- use getId() instead
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-用户设置的控件id值
+The control id value set by the user
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getText
@@ -6481,30 +6481,30 @@ def getKey() -> str
 def getText() -> str
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件text属性内容
+Get the control's text property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getType
@@ -6513,30 +6513,30 @@ def getText() -> str
 def getType() -> str
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件type属性内容
+Get the control's type property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isClickable
@@ -6545,30 +6545,30 @@ def getType() -> str
 def isClickable() -> bool
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件clickable属性内容
+Get the control's clickable property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isScrollable
@@ -6577,30 +6577,30 @@ def isClickable() -> bool
 def isScrollable() -> bool
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件scrollable属性内容
+Get the control's scrollable property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isEnabled
@@ -6609,30 +6609,30 @@ def isScrollable() -> bool
 def isEnabled() -> bool
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件enabled属性内容
+Get the control's enabled property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isFocused
@@ -6641,30 +6641,30 @@ def isEnabled() -> bool
 def isFocused() -> bool
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件focused属性内容
+Get the control's focused property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isLongClickable
@@ -6673,30 +6673,30 @@ def isFocused() -> bool
 def isLongClickable()
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件longClickable属性内容
+Get the control's longClickable property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isChecked
@@ -6705,30 +6705,30 @@ def isLongClickable()
 def isChecked()
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件checked属性内容
+Get the control's checked property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isCheckable
@@ -6737,30 +6737,30 @@ def isChecked()
 def isCheckable()
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件checkable属性内容
+Get the control's checkable property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isSelected
@@ -6769,30 +6769,30 @@ def isCheckable()
 def isSelected()
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件selected属性内容
+Get the control's selected property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### inputText
@@ -6801,30 +6801,30 @@ def isSelected()
 def inputText(text: str, mode: InputTextMode = None) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-向控件中输入文本
+Input text into the control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### clearText
@@ -6833,30 +6833,30 @@ def inputText(text: str, mode: InputTextMode = None) -> None
 def clearText() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-清除控件中的文本
+Clear the text in the control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### scrollSearch
@@ -6865,41 +6865,41 @@ def clearText() -> None
 def scrollSearch(by: By, vertical: bool = None, offset: int = None) -> 'UiComponent'
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-在当前控件中上下滚动搜索目标控件
+Scroll up and down within the current control to search for the target control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| by | 目标控件选择器By |
-| offset | 滚动起始点和结束点离控件边界的距离, 单位像素(设备api level >= 18支持) |
-| vertical | 是否垂直滚动, 默认为垂直滚动(设备api level >= 18支持), 注意由于底层接口限制, 如果指定offset参数,<br>必须同时指定vertical参数，否则会执行异常 |
+| by | Target control selector By |
+| offset | Distance between the scroll start/end points and the control border, in pixels (device API level >= 18) |
+| vertical | Whether to scroll vertically; defaults to vertical (device API level >= 18). Note: due to underlying API limits,<br>if the offset parameter is specified, vertical must also be specified, otherwise an exception is thrown |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 滑动查找控件, 默认垂直方向滚动查找
+# Swipe to search for a control; defaults to vertical scrolling
 scroll_area_component = driver.find_component(BY.type("List"))
 if scroll_area_component:
-# 垂直方向滚动查找
-target_component = scroll_area_component.scrollSearch(BY.text("系统"))
-# 水平方向滚动查找(api >= 18支持)
-target_component = scroll_area_component.scrollSearch(BY.text("系统"), vertical=False)
-# 设置滑动启动点距离滑动区域边缘的距离(deadzone), 注意不要超过可滑动区域控件高度(上下滑动)/宽度(左右滑动)的50%
-# 注意由于底层接口限制, 如果指定offset参数, 必须同时指定vertical参数
-target_component = scroll_area_component.scrollSearch(BY.text("系统"), vertical=True, offset=30)
+# Scroll vertically to search
+target_component = scroll_area_component.scrollSearch(BY.text("System"))
+# Scroll horizontally to search (supported on API >= 18)
+target_component = scroll_area_component.scrollSearch(BY.text("System"), vertical=False)
+# Set the distance (deadzone) between the swipe start point and the edge of the swipe area; do not exceed 50% of the scrollable control's height (vertical swipe) / width (horizontal swipe)
+# Note: due to underlying API limits, if the offset parameter is specified, the vertical parameter must also be specified
+target_component = scroll_area_component.scrollSearch(BY.text("System"), vertical=True, offset=30)
 ```
 
 ### scrollToTop
@@ -6908,30 +6908,30 @@ target_component = scroll_area_component.scrollSearch(BY.text("系统"), vertica
 def scrollToTop(speed: int = 600) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-滚动到当前控件顶部, 注意某些控件可滚动区域和控件实际大小不同可能导致滚动失效
+Scroll to the top of the current control; note that for some controls the scrollable area differs from the control's actual size, which may make scrolling ineffective
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### scrollToBottom
@@ -6940,30 +6940,30 @@ def scrollToTop(speed: int = 600) -> None
 def scrollToBottom(speed: int = 600) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-滚动到当前控件底部, 注意某些控件可滚动区域和控件实际大小不同可能导致滚动失效
+Scroll to the bottom of the current control; note that for some controls the scrollable area differs from the control's actual size, which may make scrolling ineffective
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getDescription
@@ -6972,30 +6972,30 @@ def scrollToBottom(speed: int = 600) -> None
 def getDescription() -> str
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件description属性内容
+Get the control's description property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getBounds
@@ -7004,30 +7004,30 @@ def getDescription() -> str
 def getBounds() -> Rect
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件边框位置
+Get the control's bounds
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-表示控件边框位置的Rect对象, 可访问该对象的left/right/top/bottom属性获取边框位置
+A Rect object representing the control's bounds; access its left/right/top/bottom properties for the bounds
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getBoundsCenter
@@ -7036,30 +7036,30 @@ def getBounds() -> Rect
 def getBoundsCenter() -> Point
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取控件中心店位置
+Get the control's center position
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-表示控件中心点的Point对象, 可访问该对象的x/y属性获取坐标值, 可以调用to_tuple()方法转换为python的(x, y)形式
+A Point object representing the control's center; access its x/y properties for the coordinates, or call to_tuple() to convert it to a Python (x, y) tuple
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### dragTo
@@ -7068,30 +7068,30 @@ def getBoundsCenter() -> Point
 def dragTo(target: 'UiComponent') -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将当前控件拖拽到另一个控件上
+Drag the current control onto another control
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| target | 另外一个控件对象 |
+| target | The other control object |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### pinchOut
@@ -7100,30 +7100,30 @@ def dragTo(target: 'UiComponent') -> None
 def pinchOut(scale: float) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将控件按指定的比例进行捏合放大
+Pinch-zoom the control in by the specified ratio
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| scale | 指定放大的比例, 例如1.5 |
+| scale | Zoom-in ratio, e.g. 1.5 |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### pinchIn
@@ -7132,30 +7132,30 @@ def pinchOut(scale: float) -> None
 def pinchIn(scale: float) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将控件按指定的比例进行捏合缩小
+Pinch-zoom the control out by the specified ratio
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| scale | 指定缩小的比例, 例如0.5 |
+| scale | Zoom-out ratio, e.g. 0.5 |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getHint
@@ -7164,30 +7164,30 @@ def pinchIn(scale: float) -> None
 def getHint()
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-读取控件hint属性
+Read the control's hint property
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getAllProperties
@@ -7196,49 +7196,49 @@ def getHint()
 def getAllProperties() -> JsonBase
 ```
 
-**归属模块**: `hypium.uidriver.uicomponent`
+**Owning module**: `hypium.uidriver.uicomponent`
 
-**归属类**: `UiComponent`
+**Owning class**: `UiComponent`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取所有属性
+Get all properties
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 # hypium.uidriver.uiwindow
 
-**类型**: `module`
+**Type**: `module`
 
 ## UiWindow
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-窗口对象, 提供窗口相关属性获取和窗口操作接口，
-注意该类的方法只能顺序传参, 不支持通过key=value的方式指定参数
+Window object; provides interfaces for reading window-related properties and operating the window,
+Note: methods of this class accept positional arguments only; key=value specification is not supported
 ```
 from hypium.uidriver.uiwindow import UiWindow
 ```
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.uidriver.uiwindow import UiWindow
@@ -7250,30 +7250,30 @@ from hypium.uidriver.uiwindow import UiWindow
 def getBundleName() -> str
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取窗口对应的应用包名
+Get the app bundle name of the window
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getBounds
@@ -7282,30 +7282,30 @@ def getBundleName() -> str
 def getBounds() -> Rect
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取窗口边框位置
+Get the window bounds
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getTitle
@@ -7314,30 +7314,30 @@ def getBounds() -> Rect
 def getTitle() -> str
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取窗口title属性内容
+Get the window's title property value
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### getWindowMode
@@ -7346,30 +7346,30 @@ def getTitle() -> str
 def getWindowMode() -> WindowMode
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取窗口模式
+Get the window mode
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-返回WindowMode枚举类型，表示窗口所处的不同模式
+Returns the WindowMode enum type, representing the window's different modes
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isFocused
@@ -7378,30 +7378,30 @@ def getWindowMode() -> WindowMode
 def isFocused() -> bool
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取窗口focused属性内容(是否获得焦点)
+Get the window's focused property value (whether it has focus)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### isActived
@@ -7410,30 +7410,30 @@ def isFocused() -> bool
 def isActived() -> bool
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-获取窗口active属性内容(是否处于活动状态)
+Get the window's active property value (whether it is active)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### focus
@@ -7442,30 +7442,30 @@ def isActived() -> bool
 def focus() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-使当前窗口获得焦点
+Give the current window focus
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### moveTo
@@ -7474,31 +7474,31 @@ def focus() -> None
 def moveTo(x: int, y: int) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将当前窗口移动到指定坐标
+Move the current window to the specified coordinates
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| x | 坐标x值 |
-| y | 坐标y值 |
+| x | x coordinate value |
+| y | y coordinate value |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### resize
@@ -7507,32 +7507,32 @@ def moveTo(x: int, y: int) -> None
 def resize(width: int, height: int, direction: ResizeDirection) -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-根据传入的宽、高和调整方向来调整窗口的大小。适用于支持调整大小的窗口。
+Resize the window according to the passed width, height, and resize direction. Works for windows that support resizing.
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| width | 调整后窗口的宽度 |
-| height | 调整后窗口的高度 |
-| direction | 窗口调整的方向 |
+| width | Width of the window after adjustment |
+| height | Height of the window after adjustment |
+| direction | Direction of the window adjustment |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### split
@@ -7541,30 +7541,30 @@ def resize(width: int, height: int, direction: ResizeDirection) -> None
 def split() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将窗口模式切换成分屏模式。适用于支持切换分屏模式的窗口
+Switch the window mode to split-screen mode. Works for windows that support split-screen switching
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### maximize
@@ -7573,30 +7573,30 @@ def split() -> None
 def maximize() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将窗口最大化。适用于支持窗口最大化操作的窗口
+Maximize the window. Works for windows that support the maximize operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### minimize
@@ -7605,30 +7605,30 @@ def maximize() -> None
 def minimize() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将窗口最小化。适用于支持窗口最小化操作的窗口
+Minimize the window. Works for windows that support the minimize operation
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### resume
@@ -7637,30 +7637,30 @@ def minimize() -> None
 def resume() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-将窗口恢复到之前的窗口模式
+Restore the window to its previous window mode
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### close
@@ -7669,45 +7669,45 @@ def resume() -> None
 def close() -> None
 ```
 
-**归属模块**: `hypium.uidriver.uiwindow`
+**Owning module**: `hypium.uidriver.uiwindow`
 
-**归属类**: `UiWindow`
+**Owning class**: `UiWindow`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-关闭窗口
+Close the window
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 # hypium.webdriver.webdriver_setup_tool
 
-**类型**: `module`
+**Type**: `module`
 
 ## WebDriverSetupTool
 
-**类型**: `class`
+**Type**: `class`
 
-**描述**
+**Description**
 
-webdriver初始化工具, 需要用户自行部署chromedriver二进制文件到hypium安装目录的res/web_debug_tools/chromedriver_{version}目录下
+webdriver initialization tool; the user must deploy the chromedriver binary into the res/web_debug_tools/chromedriver_{version} directory under the hypium install directory
 
-**导入方式**
+**Import**
 
 ```python
 from hypium.webdriver.webdriver_setup_tool import WebDriverSetupTool
@@ -7719,13 +7719,13 @@ from hypium.webdriver.webdriver_setup_tool import WebDriverSetupTool
 def driver() -> webdriver.Remote
 ```
 
-**归属模块**: `hypium.webdriver.webdriver_setup_tool`
+**Owning module**: `hypium.webdriver.webdriver_setup_tool`
 
-**归属类**: `WebDriverSetupTool`
+**Owning class**: `WebDriverSetupTool`
 
-**类型**: 属性
+**Type**: property
 
-**描述**
+**Description**
 
 selenium webdriver
 
@@ -7735,30 +7735,30 @@ selenium webdriver
 def set_chromedriver_exe_path(chromedriver_exe_path)
 ```
 
-**归属模块**: `hypium.webdriver.webdriver_setup_tool`
+**Owning module**: `hypium.webdriver.webdriver_setup_tool`
 
-**归属类**: `WebDriverSetupTool`
+**Owning class**: `WebDriverSetupTool`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-设置使用的chromedriver可执行文件路径
+Set the path of the chromedriver executable to use
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
 | - | - |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### set_chromedriver_exe_search_path
@@ -7767,30 +7767,30 @@ def set_chromedriver_exe_path(chromedriver_exe_path)
 def set_chromedriver_exe_search_path(chromedriver_exe_search_path)
 ```
 
-**归属模块**: `hypium.webdriver.webdriver_setup_tool`
+**Owning module**: `hypium.webdriver.webdriver_setup_tool`
 
-**归属类**: `WebDriverSetupTool`
+**Owning class**: `WebDriverSetupTool`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-设置chromedriver存放路径, 可以存放多个版本和架构的chromedriver, 根据平台和设备webview版本自动匹配合适的chromedriver版本
+Set the chromedriver storage path; multiple versions and architectures of chromedriver can be stored, and the appropriate version is matched automatically based on the platform and the device's webview version
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| chromedriver_exe_search_path | chromedriver保存路径, 目录结构如下:<br>chromedriver_exe_search_path<br>|--chromedriver_114<br>|-- chromedriver.exe  windows版本<br>|-- chromedriver      linux版本<br>|-- chromedriver.mac  mac版本<br>|--chromedriver_132<br>|-- chromedriver.exe windows版本<br>|-- chromedriver     linux版本<br>|-- chromedriver.mac  mac版本 |
+| chromedriver_exe_search_path | chromedriver save path; directory structure:<br>chromedriver_exe_search_path<br>|--chromedriver_114<br>|-- chromedriver.exe  windows version<br>|-- chromedriver      linux version<br>|-- chromedriver.mac  mac version<br>|--chromedriver_132<br>|-- chromedriver.exe windows version<br>|-- chromedriver     linux version<br>|-- chromedriver.mac  mac version |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
-# 无示例
+# No example
 ```
 
 ### connect
@@ -7799,42 +7799,42 @@ def set_chromedriver_exe_search_path(chromedriver_exe_search_path)
 def connect(bundle_name, remote_devtools_port=None, connection_timeout=60, options=None) -> webdriver.Remote
 ```
 
-**归属模块**: `hypium.webdriver.webdriver_setup_tool`
+**Owning module**: `hypium.webdriver.webdriver_setup_tool`
 
-**归属类**: `WebDriverSetupTool`
+**Owning class**: `WebDriverSetupTool`
 
-**类型**: 函数
+**Type**: function
 
-**描述**
+**Description**
 
-连接到指定应用的webview界面
+Connect to the specified app's webview
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数说明 |
+| Parameter name | Description |
 | --- | --- |
-| bundle_name | 目标应用包名 |
-| remote_devtools_port | 目标应用webview调试端口, 使用系统内置webview内核的应用无需设置,<br>如果是自定义webview内核的需要设置。 |
-| connection_timeout | 连接超时时间 |
-| options | 其他传递给selenium webdriver的options |
+| bundle_name | Target app bundle name |
+| remote_devtools_port | Debugging port of the target app's webview; not needed for apps using the built-in system webview engine,<br>required for custom webview engines. |
+| connection_timeout | Connection timeout |
+| options | Other options passed to the selenium webdriver |
 
-**返回值**
+**Return value**
 
-无返回值描述
+No return value description
 
-**示例**
+**Example**
 
 ```python
 
-# 首先需要到chromedriver网站下载对应的chromedriver, 放到hypium安装目录的res/web_debug_tools/chromedriver_{version}目录下
-# 例如114版本的chromedriver放到res/web_debug_tools/chromedriver_114目录
-# 创建web初始化工具
+# First download the matching chromedriver from the chromedriver website and put it into the res/web_debug_tools/chromedriver_{version} directory under the hypium install directory
+# For example, put chromedriver version 114 into the res/web_debug_tools/chromedriver_114 directory
+# Create the web initialization tool
 web_tools =  WebDriverSetupTool(driver)
-# 连接应用的的webview
+# Connect to the app's webview
 web_tools.connect("com.huawei.hmos.browser")
-# 调用webdriver中方法(selenium的webdriver)
+# Call a method on webdriver (Selenium's webdriver)
 web_tools.driver.get("https://baidu.com")
-# 关闭/释放driver
+# Close/release the driver
 web_tools.close()
 ```
 

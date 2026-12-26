@@ -211,7 +211,7 @@ public final class MultiAppQuickSettingsDialog {
                     boolean on = airplaneObj.optBoolean("enabled", false);
                     airOn.set(on);
                     tileAirplane.setBackgroundResource(on ? R.drawable.bg_win11_qs_tile_on : R.drawable.bg_win11_qs_tile);
-                    airSub.setText(on ? "已开启" : "已关闭");
+                    airSub.setText(on ? "On" : "Off");
                 }
                 if (volumeObj != null) {
                     int level = volumeObj.optInt("level", 0);
@@ -236,7 +236,7 @@ public final class MultiAppQuickSettingsDialog {
         } catch (Exception err) {
             activity.runOnUiThread(() -> {
                 error.setVisibility(View.VISIBLE);
-                error.setText(err.getMessage() == null ? "无法读取设备快速设置" : err.getMessage());
+                error.setText(err.getMessage() == null ? "Could not read device quick settings" : err.getMessage());
                 error.setTextColor(0xFFC42B1C);
             });
         }
@@ -244,27 +244,27 @@ public final class MultiAppQuickSettingsDialog {
 
     private static String subtitleWifi(JSONObject wifi) {
         if (!wifi.optBoolean("supported", true)) {
-            return "不支持";
+            return "Not supported";
         }
         if (!wifi.optBoolean("enabled", false)) {
-            return "已关闭";
+            return "Off";
         }
         if (wifi.optBoolean("connected", false) && !wifi.optString("name", "").isEmpty()) {
             return wifi.optString("name");
         }
-        return "未连接";
+        return "Not connected";
     }
 
     private static String subtitleBluetooth(JSONObject bt) {
         if (!bt.optBoolean("supported", true)) {
-            return "不支持";
+            return "Not supported";
         }
         if (!bt.optBoolean("enabled", false)) {
-            return "已关闭";
+            return "Off";
         }
         if (bt.optBoolean("connected", false) && !bt.optString("name", "").isEmpty()) {
             return bt.optString("name");
         }
-        return "未连接设备";
+        return "No device connected";
     }
 }

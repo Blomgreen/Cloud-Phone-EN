@@ -1,12 +1,12 @@
 /**
- * 会话编排：开始 / 停止 / 旋转 / 录音联动（T-433 从 useDeviceScrcpyCast 抽出）。
+ * Session orchestration: start / stop / rotation / recording linkage (extracted from useDeviceScrcpyCast in T-433).
  *
- * 为什么这一层必须有：beginCast 是「顺序」本身——先写日志与状态、再建 socket、
- * 再挂交互与键盘、最后才置 streaming。任何一步调换顺序都会让 UI 出现过扫状态
- * （比如 streaming 但触摸还没绑上）。所以即使它调用了多个模块，也保持单函数顺序执行。
+ * Why this layer must exist: beginCast is "sequence" itself — write logs and state first, then open the socket,
+ * then attach interaction and keyboard, and only then set streaming. Swapping any step makes the UI flash a transient state
+ * (e.g. streaming while touch is not yet bound). So even though it calls several modules, it stays one sequentially-executed function.
  *
- * 依赖方向刻意做成单向：session → socket / transport / frameState / startup / control，
- * 反向只有 transport 通过传入的 frameState 回调通知首帧，不引用 session，避免循环依赖。
+ * The dependency direction is deliberately one-way: session → socket / transport / frameState / startup / control,
+ * the only reverse edge is transport notifying the first frame via the injected frameState callback, never referencing session, to avoid circular dependencies.
  */
 import { nextTick, onBeforeUnmount, unref, watch } from "vue";
 
@@ -50,11 +50,11 @@ export function createCastSession({
     const serial = serialRef.value;
 
     if (!serial) {
-      throw new Error("设备序列号无效，无法开始投屏。");
+      throw new Error("Invalid device serial; cannot start casting.");
     }
 
     if (!payload?.success) {
-      throw new Error("投屏会话无效。");
+      throw new Error("Invalid cast session.");
     }
 
     ctx.errorMessage.value = "";
@@ -62,24 +62,24 @@ export function createCastSession({
     ctx.screenSize.value = { width: 0, height: 0 };
     ctx.showStartupLogs.value = true;
     startup.reset();
-    startup.append("用户点击开始投屏");
-    startup.append("正在请求后端启动投屏…");
+    startup.append("User clicked start cast");
+    startup.append("Requesting the backend to start the cast…");
     startup.ingest(payload?.startupLogs);
-    startup.append("前端：scrcpy 启动成功");
+    startup.append("Frontend: scrcpy started successfully");
 
     const audioOnly = isAudioOnlyCast(unref(castOptionsRef));
 
-    // 先判浏览器能力再建连：否则 socket 已经打开、后端已经推流，前端却解不了码，
-    // 用户只能看到一个永远不动的启动日志。
+    // Check browser capability before connecting: otherwise the socket is open and the backend is streaming, but the frontend cannot decode,
+    // leaving the user with a startup log that never moves.
     if (audioOnly) {
       if (!WsScrcpyAudioCanvas.isSupported()) {
         ctx.status.value = "error";
-        ctx.errorMessage.value = "当前浏览器不支持 Web Audio，无法使用仅音频模式。";
+        ctx.errorMessage.value = "This browser does not support Web Audio; audio-only mode is unavailable.";
         throw new Error(ctx.errorMessage.value);
       }
     } else if (!WsScrcpyAnnexBPlayer.isSupported()) {
       ctx.status.value = "error";
-      ctx.errorMessage.value = "当前浏览器不支持 WebCodecs H.264 解码（请使用 Chrome / Edge）。";
+      ctx.errorMessage.value = "This browser does not support WebCodecs H.264 decoding (use Chrome / Edge).";
       throw new Error(ctx.errorMessage.value);
     }
 
@@ -89,7 +89,7 @@ export function createCastSession({
     startup.startPolling(serial);
 
     await nextTick();
-    startup.append("正在连接 WebSocket 视频流…");
+    startup.append("Connecting to the WebSocket video stream…");
     await transport.openWebSocket(serial);
     const castOptions = unref(castOptionsRef) ?? {};
     ctx.unbindCanvas?.();
@@ -127,7 +127,7 @@ export function createCastSession({
     const serial = serialRef.value;
 
     if (!serial) {
-      throw new Error("设备序列号无效，无法开始投屏。");
+      throw new Error("Invalid device serial; cannot start casting.");
     }
 
     try {
@@ -136,15 +136,15 @@ export function createCastSession({
 
       if (payload?.error === "scrcpy_server_missing") {
         ctx.status.value = "error";
-        ctx.errorMessage.value = payload.message ?? "设备端 scrcpy-server 未安装";
-        openScrcpyServerSetup({ reason: "投屏启动时未找到设备端 scrcpy-server", detail: payload.install ?? null });
+        ctx.errorMessage.value = payload.message ?? "scrcpy-server is not installed on the device";
+        openScrcpyServerSetup({ reason: "Device-side scrcpy-server not found when starting the cast", detail: payload.install ?? null });
         throw new Error(ctx.errorMessage.value);
       }
 
       await beginCast(payload);
     } catch (error) {
       ctx.status.value = "error";
-      ctx.errorMessage.value = error instanceof Error ? error.message : "投屏启动失败";
+      ctx.errorMessage.value = error instanceof Error ? error.message : "Failed to start the cast";
       await stopCast({ backend: ctx.backendSessionActive });
       throw error;
     }
@@ -168,8 +168,8 @@ export function createCastSession({
       viewportRef?.value ?? null,
     );
 
-    // 画布尺寸变了要重算触摸映射，交互层监听 window resize；这里主动触发一次，
-    // 因为它挂在 window 上而旋转并不改变窗口尺寸。
+    // When the canvas size changes the touch mapping must be recomputed; the interaction layer listens for window resize, so trigger it once here,
+    // because it is attached to window and rotation does not change the window size.
     if (typeof window !== "undefined") {
       requestAnimationFrame(() => {
         window.dispatchEvent(new Event("resize"));
@@ -192,8 +192,8 @@ export function createCastSession({
     ctx.sessionMeta.value = null;
     ctx.backendSessionActive = false;
 
-    // 组件已切走（例如从投屏页返回列表）时不能再发 stop：isCastActive 为假说明
-    // 当前 tab 已经由别的会话接管，此时 POST 会误停别人的流。
+    // When the component has switched away (e.g. back from the cast page to the list), do not send stop: isCastActive being false means
+    // the current tab has been taken over by another session, and a POST now would wrongly stop someone else's stream.
     if (!serial || !shouldStopBackend || !isCastActive()) {
       return;
     }
@@ -223,7 +223,7 @@ export function createCastSession({
   );
 
   watch(ctx.status, (next, prev) => {
-    // 录屏依赖流已建立：一旦离开 streaming 就落盘，否则文件长度会拖到下次开始。
+    // Recording depends on the stream being established: flush to disk as soon as it leaves streaming, otherwise the file length drags on until the next start.
     if (prev === "streaming" && next !== "streaming" && recording.isRecording.value) {
       void recording.stopCastRecording(true);
     }

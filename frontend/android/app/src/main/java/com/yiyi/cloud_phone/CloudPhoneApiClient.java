@@ -23,7 +23,7 @@ public final class CloudPhoneApiClient {
     public static List<DeviceItem> fetchDevices(Context context, String host, int port) throws Exception {
         JSONObject body = requestProtectedJson(context, host, port, "/api/devices", "GET");
         if (!body.optBoolean("success", false)) {
-            throw new IOException(body.optString("message", "设备列表加载失败"));
+            throw new IOException(body.optString("message", "Failed to load the device list"));
         }
         JSONArray devices = body.optJSONArray("devices");
         List<DeviceItem> items = new ArrayList<>();
@@ -91,7 +91,7 @@ public final class CloudPhoneApiClient {
         String path = "/api/devices/" + Uri.encode(serial, StandardCharsets.UTF_8.name()) + "/screenshot?t=" + tick;
         JSONObject body = requestProtectedJson(context, host, port, path, "GET");
         if (!body.optBoolean("success", false)) {
-            throw new IOException(body.optString("message", "截图加载失败"));
+            throw new IOException(body.optString("message", "Screenshot failed to load"));
         }
         String data = body.optString("data", "");
         if (data.isEmpty()) {

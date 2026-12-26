@@ -60,27 +60,27 @@ export function useScrcpyCastRecording(deps) {
 
   function assertCanRecord() {
     if (status.value !== "streaming") {
-      throw new Error("请先开始投屏后再录屏。");
+      throw new Error("Start casting before recording.");
     }
 
     if (isAudioOnlyRecording()) {
       if (!castAudioRecordingSupported) {
-        throw new Error("当前浏览器不支持音频录制。");
+        throw new Error("This browser does not support audio recording.");
       }
 
       if (!resolveCastAudioCapture()) {
-        throw new Error("设备音频通道未就绪。");
+        throw new Error("Device audio channel is not ready.");
       }
 
       return;
     }
 
     if (!castVideoRecordingSupported) {
-      throw new Error("当前浏览器不支持 MP4 录屏，请使用 Chrome 或 Edge。");
+      throw new Error("This browser does not support MP4 screen recording; use Chrome or Edge.");
     }
 
     if (!canvasRef.value) {
-      throw new Error("投屏画布未就绪。");
+      throw new Error("Cast canvas not ready.");
     }
   }
 
@@ -110,7 +110,7 @@ export function useScrcpyCastRecording(deps) {
 
     if (!started) {
       recordingMode = null;
-      throw new Error("录屏已在进行中。");
+      throw new Error("Recording is already in progress.");
     }
 
     isRecording.value = true;
@@ -143,7 +143,7 @@ export function useScrcpyCastRecording(deps) {
         extension,
       );
     } else if (save && activeMode === "audio" && !blob?.size) {
-      throw new Error("MP3 保存失败，未生成有效音频文件。");
+      throw new Error("MP3 save failed; no valid audio file was produced.");
     }
 
     return blob;

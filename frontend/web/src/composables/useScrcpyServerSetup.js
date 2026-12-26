@@ -26,7 +26,7 @@ export function useScrcpyServerSetup() {
       const payload = await getScrcpyServerStatus();
       server.value = payload?.server ?? null;
     } catch (error) {
-      errorText.value = error instanceof Error ? error.message : "读取服务端状态失败";
+      errorText.value = error instanceof Error ? error.message : "Failed to read the server status";
     } finally {
       loading.value = false;
     }
@@ -37,17 +37,17 @@ export function useScrcpyServerSetup() {
       return false;
     }
 
-    busy.value = `上传 ${file.name}`;
+    busy.value = `Uploading ${file.name}`;
     feedback.value = "";
     errorText.value = "";
 
     try {
       const payload = await uploadScrcpyServerJar(file);
       server.value = payload?.server ?? server.value;
-      feedback.value = `已安装 ${payload?.installed?.size ?? 0} 字节，来源 upload`;
+      feedback.value = `Installed ${payload?.installed?.size ?? 0} bytes, source: upload`;
       return true;
     } catch (error) {
-      errorText.value = error instanceof Error ? error.message : "上传失败";
+      errorText.value = error instanceof Error ? error.message : "Upload failed";
       return false;
     } finally {
       busy.value = "";
@@ -55,17 +55,17 @@ export function useScrcpyServerSetup() {
   }
 
   async function download(source) {
-    busy.value = `下载 ${source}`;
+    busy.value = `Downloading ${source}`;
     feedback.value = "";
     errorText.value = "";
 
     try {
       const payload = await downloadScrcpyServer(source);
       server.value = payload?.server ?? server.value;
-      feedback.value = `已安装 ${payload?.installed?.size ?? 0} 字节，来源 ${payload?.installed?.source ?? source}`;
+      feedback.value = `Installed ${payload?.installed?.size ?? 0} bytes, source: ${payload?.installed?.source ?? source}`;
       return true;
     } catch (error) {
-      errorText.value = error instanceof Error ? error.message : "下载失败";
+      errorText.value = error instanceof Error ? error.message : "Download failed";
       return false;
     } finally {
       busy.value = "";

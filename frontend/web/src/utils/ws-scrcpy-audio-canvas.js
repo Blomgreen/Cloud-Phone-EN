@@ -33,7 +33,7 @@ export class WsScrcpyAudioCanvas {
     this.levels = new Float32Array(BAR_COUNT);
     this.frameId = 0;
     this.receiving = false;
-    this.statusText = "仅音频模式 · 等待设备音频…";
+    this.statusText = "Audio-only mode · waiting for device audio…";
     /** @type {(() => void) | null} */
     this.onFirstFrameRendered = null;
     this.hasRenderedFrame = false;
@@ -121,7 +121,7 @@ export class WsScrcpyAudioCanvas {
     }
 
     this.receiving = true;
-    this.statusText = "仅音频模式 · 播放中";
+    this.statusText = "Audio-only mode · playing";
     if (!this.hasRenderedFrame) {
       this.hasRenderedFrame = true;
       this.onFirstFrameRendered?.();

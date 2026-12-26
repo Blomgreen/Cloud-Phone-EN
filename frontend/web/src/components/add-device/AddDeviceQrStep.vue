@@ -1,7 +1,7 @@
 <script setup>
 /**
- * 添加设备弹窗的「二维码配对」页（T-430 从 AddDeviceModal 抽出）。
- * 二维码图片与配对码都来自父组件的会话状态，这里只负责展示与三个动作按钮。
+ * The "QR code pairing" page of the Add Device dialog (extracted from AddDeviceModal in T-430).
+ * The QR image and pairing code both come from the parent's session state; this component only handles display and the three action buttons.
  */
 import { useI18n } from "vue-i18n";
 

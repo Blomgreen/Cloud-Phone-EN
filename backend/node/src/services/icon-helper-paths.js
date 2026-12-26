@@ -26,13 +26,13 @@ export function resolveIconHelperBundle() {
   }
 
   if (!fs.existsSync(apkPath)) {
-    const err = new Error("未找到 Icon Helper APK（backend/bin/android/cloud-phone-icon-helper.apk）。");
+    const err = new Error("Icon Helper APK not found (backend/bin/android/cloud-phone-icon-helper.apk).");
     err.code = "icon_helper_apk_missing";
     throw err;
   }
 
   if (!bundledVersionCode) {
-    const err = new Error("未找到 Icon Helper 版本号文件。");
+    const err = new Error("Icon Helper version file not found.");
     err.code = "icon_helper_version_missing";
     throw err;
   }

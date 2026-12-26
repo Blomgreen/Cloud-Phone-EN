@@ -34,10 +34,10 @@ assistant/
 
 frontend/android/.idea/
 
-# 自签 TLS 私钥与固定证书（首次生成后长期复用，绝不入库）
+# Self-signed TLS private key and pinned certificate (generated once, reused long-term, never committed)
 frontend/web/.tls/
 backend/node/data/.tls/
-# 临时脚本与验证产物（AGENTS §9：临时文件一律放 tools/.tmp/，不入库）
+# Temporary scripts and verification artifacts (AGENTS §9: temp files always go in tools/.tmp/, never committed)
 tools/.tmp/
 tools/test-scrcpy-cast/
 tools/test-scrcpy-cast.mjs

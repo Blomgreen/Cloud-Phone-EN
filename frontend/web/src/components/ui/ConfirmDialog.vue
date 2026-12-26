@@ -21,7 +21,7 @@ const message = computed(() => confirmState.message);
 const confirmText = computed(() => confirmState.confirmText || t("common.confirm"));
 const cancelText = computed(() => confirmState.cancelText || t("common.cancel"));
 
-// 危险操作默认焦点落在"取消"上（见模板 autofocus），误触回车不会执行。
+// For dangerous actions the default focus lands on "Cancel" (see template autofocus), so a stray Enter does not execute.
 </script>
 
 <template>

@@ -22,8 +22,8 @@ function sendLeaseError(res, error) {
     error: error?.code ?? "control_lease_failed",
     message:
       status === 409
-        ? "设备正被其他会话控制，请先请求控制权或稍后重试。"
-        : "控制权操作失败。",
+        ? "The device is controlled by another session; request control or retry later."
+        : "Control operation failed.",
     holder: error?.holder ?? null,
     enforced: isControlEnforced(),
   });
@@ -39,12 +39,12 @@ function sendLease(res, status, control) {
 }
 
 /**
- * 设备控制权租约 API。
- * @returns {Promise<boolean>} 已处理返回 true
+ * Device control lease API.
+ * @returns {Promise<boolean>} true when handled
  */
 export async function handleDeviceControlRoute(req, res, method, pathname, sessionToken) {
-  // 画廊需要一次拿到所有设备的占用情况。没有这个接口时前端只能按 serial 逐个探测
-  // （24 台就是 24 个请求），设备一多就变成轮询风暴。
+  // The gallery needs the occupancy of all devices in one call. Without this endpoint the frontend can only probe per serial
+  // (24 devices means 24 requests), which turns into a polling storm as the fleet grows.
   if (method === "GET" && pathname === "/api/devices/control") {
     const sessionKey = sessionKeyOf(sessionToken);
     const items = listControlLeases().map((item) => ({
@@ -78,7 +78,7 @@ export async function handleDeviceControlRoute(req, res, method, pathname, sessi
     }
 
     if (method === "POST" && action === "acquire") {
-      // body 可选：老客户端可能直接 POST 空体
+      // body is optional: older clients may POST an empty body
       let body = {};
 
       if (Number(req.headers["content-length"] ?? 0) > 0) {
@@ -114,13 +114,13 @@ export async function handleDeviceControlRoute(req, res, method, pathname, sessi
       return true;
     }
 
-    // 读 body 失败（例如加密信封坏掉）也要给出可读错误，不要静默 500
-    console.warn("[control-lease] 请求处理失败：", error?.message ?? error);
+    // A body-read failure (e.g. a broken encrypted envelope) must still produce a readable error, not a silent 500
+    console.warn("[control-lease] Request handling failed: ", error?.message ?? error);
     sendProtectedJson(res, 400, {
       success: false,
       version: APP_VERSION,
       error: error?.code ?? "control_lease_bad_request",
-      message: error instanceof Error ? error.message : "请求无效。",
+      message: error instanceof Error ? error.message : "Invalid request.",
     });
     return true;
   }

@@ -1,708 +1,709 @@
-# AGENTS · AI 团队协作与交付规范
+# AGENTS · AI Team Collaboration & Delivery Standards
 
-本文件约束在仓库中工作的所有 AI 智能体。**项目附录中的硬性规则优先于本文通用条款**；二者冲突时以项目附录为准。
+This file governs all AI agents working in this repository. **The hard rules in the Project Appendix take precedence over the general clauses of this document**; where the two conflict, the Project Appendix wins.
 
-可将本文件复制到任意仓库根目录，并在末尾「项目附录」填写该项目特有约定。
+You may copy this file to the root of any repository and fill in the project-specific conventions in the "Project Appendix" at the end.
 
 
-## 〇、角色定义与协作模型（硬性）
+## 0. Role Definitions & Collaboration Model (Hard Rules)
 
-### 0.1 协作模型
+### 0.1 Collaboration Model
 
-本项目采用 **“一人多智能体”** 协作模型。项目所有者（人类）是唯一的最终裁决者，AI 智能体以“团队成员”身份参与开发。
+This project uses a **"one person, many agents"** collaboration model. The project owner (human) is the sole final arbiter; AI agents participate in development as "team members".
 
 ```
 ┌─────────────────────────────────────────────┐
-│         项目所有者（人类 · 最终裁决者）        │
-│  职责：设定目标、审批方向、验收成果、发布决策   │
+│       Project Owner (Human · Final Arbiter) │
+│ Duties: set goals, approve direction,       │
+│ accept deliverables, release decisions      │
 └──────────────────┬──────────────────────────┘
-                   │ 派发目标 / 审批裁决
+                   │ dispatch goals / approve rulings
 ┌──────────────────▼──────────────────────────┐
-│         主控智能体（Orchestrator）            │
-│  职责：拆解任务、调度子智能体、质量门禁、汇总   │
+│            Orchestrator (Main Control)      │
+│ Duties: break down tasks, schedule sub-     │
+│ agents, quality gates, roll up results      │
 └───┬──────────┬──────────┬──────────┬────────┘
     │          │          │          │
-┌───▼───┐ ┌───▼───┐ ┌───▼───┐ ┌───▼───┐
-│研究员 │ │架构师 │ │执行者 │ │验证者 │
-│Research│ │Architect│ │Coder │ │Verifier│
-└───────┘ └───────┘ └───────┘ └───────┘
+┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐ ┌───▼────────┐
+│ Researcher │ │ Architect  │ │   Coder    │ │  Verifier  │
+└────────────┘ └────────────┘ └────────────┘ └────────────┘
 ```
 
-### 0.2 角色职责与权限
+### 0.2 Role Responsibilities & Permissions
 
-每个 AI 智能体在本项目中承担一个明确角色。角色决定了它能做什么、不能做什么。
+Every AI agent takes on one clearly defined role in this project. The role determines what it may and may not do.
 
-| 角色 | 可以 | 不可以 | 典型产出 |
+| Role | May | May not | Typical output |
 |------|------|--------|----------|
-| **主控** Orchestrator | 读工作区、拆解任务、派发任务单、调度子智能体、验收汇总 | 直接写业务代码 | 任务单、验收报告、裁决包 |
-| **研究员** Researcher | 搜索网络/代码库、调研方案、产出调研报告 | 修改任何文件 | 调研报告、方案对比 |
-| **架构师** Architect | 读代码、设计接口、产出技术方案与任务拆解 | 直接实现功能代码 | 技术方案、接口定义、任务拆解 |
-| **执行者** Coder | 读写代码、运行构建/测试命令、执行任务单 | 修改任务单范围外的文件、做方向性决策 | 代码变更、单元测试 |
-| **验证者** Verifier | 读代码、运行测试、独立验证、出具审查报告 | 修改被审查的代码 | 验证报告、审查意见 |
+| **Orchestrator** (main control) | Read the workspace, break down tasks, issue task tickets, schedule sub-agents, accept & roll up | Write business code directly | Task tickets, acceptance reports, decision packages |
+| **Researcher** | Search the web/codebase, investigate approaches, produce research reports | Modify any file | Research reports, approach comparisons |
+| **Architect** | Read code, design interfaces, produce technical plans & task breakdowns | Implement feature code directly | Technical plans, interface definitions, task breakdowns |
+| **Coder** | Read/write code, run build/test commands, execute task tickets | Modify files outside the ticket's scope, make directional decisions | Code changes, unit tests |
+| **Verifier** | Read code, run tests, verify independently, issue review reports | Modify the code under review | Verification reports, review comments |
 
-**核心原则**：
-- **单一职责**：一个智能体一次只做一件事，不混合研究 + 规划 + 实现。
-- **权限最小化**：每个角色只拥有完成任务所需的最小权限。研究员不能写文件，验证者不能改代码。
-- **写入域互斥**：并行任务的写入范围两两不相交，防止两个智能体同时修改同一文件。
+**Core principles**:
+- **Single responsibility**: an agent does one thing at a time; do not mix research + planning + implementation.
+- **Least privilege**: each role holds only the minimum permissions needed to complete its task. The Researcher cannot write files; the Verifier cannot change code.
+- **Mutually exclusive write scopes**: the write scopes of parallel tasks are pairwise disjoint, preventing two agents from modifying the same file at once.
 
-### 0.3 规则优先级与冲突裁决
+### 0.3 Rule Priority & Conflict Adjudication
 
-当规则之间产生冲突时，按以下顺序裁决：
+When rules conflict, adjudicate in this order:
 
 ```
-项目所有者的当前指令 > 项目附录 > 本通用条款 > 智能体的默认习惯
+Project owner's current instructions > Project appendix > These general clauses > The agent's default habits
 ```
 
-- **如果项目所有者明确要求违反本文件**：先执行指令，然后在回复中简短提示冲突点。不要拒绝执行，也不要沉默执行。
-- **如果两条硬性规则明显冲突**：停下来，在回复中说明冲突内容，请求项目所有者裁决。禁止自行选择一条执行。
-- **如果智能体之间对同一问题产生分歧**：由主控智能体汇总双方意见，提交项目所有者裁决。禁止智能体之间反复争论。
+- **If the project owner explicitly asks to violate this file**: execute the instruction first, then briefly note the conflict in your reply. Do not refuse to execute, and do not execute silently.
+- **If two hard rules clearly conflict**: stop, explain the conflict in your reply, and ask the project owner to adjudicate. Do not pick one and run with it on your own.
+- **If agents disagree about the same issue**: the Orchestrator aggregates both sides' opinions and submits them to the project owner for adjudication. Agents must not argue back and forth endlessly.
 
 
-## 一、参考目录只读（硬性 · 跨项目）
+## 1. Reference Directories Are Read-Only (Hard Rule · Cross-Project)
 
-若仓库中存在用于对照/调研的参考克隆目录（常见名：`projects/`、`references/`、`vendor-src/` 等），适用下列规则：
+If the repository contains reference clone directories used for comparison/research (common names: `projects/`, `references/`, `vendor-src/`, etc.), the following rules apply:
 
-1. **只允许读**：可浏览、搜索、对比源码与结构，用于理解设计与实现。
-2. **禁止直接使用**：不得对该目录建立 junction / symlink / 软链，不得把构建、运行、import、`go.mod replace`、Vite alias 等指向该目录内的路径。
-3. **要用就复制出来**：若需基于某参考项目开发，必须将所需文件/目录**复制**到本仓库的正式工作路径（如 `server/frontend/`、`server/backend/`、`third_party/<name>/`），再在副本上安装依赖、构建与修改。
-4. **禁止写入参考目录**：不得在参考克隆内执行 `npm install`、改代码、提交、删文件（除非项目所有者明确要求维护该克隆本身）。
-5. 复制后在 README / CHANGELOG 中注明来源与上游许可证。
-
-
-## 二、AI 团队常见问题主动规避（硬性）
-
-研究显示，多智能体系统在软件工程中常因三类核心缺陷而失败：**规格说明不足**、**智能体之间协调不一致**、**验证机制缺失**。以下条款要求 AI 团队主动规避这些问题，而非等待项目所有者指出。
-
-### 2.1 禁止基于未验证的假设编码
-
-研究发现，Agentic-AI 在软件开发中最昂贵的错误是“相信智能体理解了——它并不理解，它在猜测”。LLM 生成代码的失败案例中约 53% 直接源于模型自身提出的错误假设。
-
-**规则**：
-- 引入任何第三方库前，先确认其在 `package.json` / `go.mod` / `requirements.txt` 等依赖文件中**确实存在**。若不确认，先搜索仓库或询问项目所有者。
-- 调用任何 API / 方法前，先在代码库中搜索其定义或引用。禁止凭记忆生成 API 调用。
-- 改动涉及不熟悉的模块时，先阅读该模块的现有代码，再动手修改。
-- **智能体之间禁止假设对方“知道”某事**。所有跨智能体传递的信息必须显式写出：引用的文件路径、函数名、决策理由、假设条件。
-
-### 2.2 禁止架构漂移
-
-AI 智能体容易在修复小 bug 时顺手做无关重构，或绕过已有架构直接硬编码。这种情况被称为“破坏性修改效应”——智能体在请求范围之外重构代码，因为它没有“局部修改”的概念。
-
-**规则**：
-- 改动范围**严格聚焦任务单定义的范围**。禁止「顺手」重构、格式化无关文件、改命名风格。
-- 如果发现需要大范围重构，先在任务单中标注，由主控智能体评估后再决定。
-- 使用项目已有的模式、工具函数、目录结构。禁止发明新的抽象层，除非现有模式明显不适用。
-- **偏好增量修改而非破坏性重命名**。大规模重构前必须先沟通。
-
-### 2.3 禁止静默失败
-
-AI 倾向于在出错时静默降级或吞掉异常，导致问题被隐藏。
-
-**规则**：
-- 禁止空的 `catch` / `except` 块。捕获异常后必须：记录日志、返回错误、或重新抛出。
-- 用户可见的错误信息必须清晰、可操作。禁止只写 `"Error"` 或 `"Something went wrong"`。
-- 如果无法处理某个错误，在任务单的输出中说明，不要假装已处理。
-- **智能体之间的协调失败也必须显式报告**。如果某个智能体无法完成任务、被阻塞、或发现任务单存在矛盾，必须在任务单输出中标记 `blocked` 状态并说明原因，而非静默跳过。
-
-### 2.4 防止“同源验证”陷阱
-
-研究指出一个关键陷阱：**来自同一模型的多个智能体产生的是一致的幻觉，而非独立的审查**。
-
-**规则**：
-- 验证者不能与执行者使用完全相同的上下文。验证者必须独立读取代码、独立运行测试，而非依赖执行者提供的摘要。
-- 如果只有单一模型可用，验证者必须采用与执行者不同的验证策略（例如：执行者写单测，验证者做集成测试；执行者检查逻辑，验证者检查边界条件）。
-- 关键功能（鉴权、支付、数据迁移）的验证必须由项目所有者确认。
-
-### 2.5 上下文管理与主动确认
-
-AI 在上下文窗口接近满时可能开始遗忘早期指令或产生更多错误。跨会话的上下文丢失是 Agentic 开发中最常见的问题之一——之前的架构决策、约束条件、相关变更在任务之间丢失。
-
-**规则**：
-- 当任务涉及多个文件或长链路时，先列出改动计划（写入任务单），再逐步执行。
-- 如果发现自己需要修改超过 5 个文件，**先停下来**，向项目所有者确认是否继续。
-- 不要在一次回复中同时做「研究 + 规划 + 实现」。研究和规划分开，避免解决错误的问题。
-- **跨会话续接时**，必须先读取上一次的任务单和裁决日志，恢复上下文后再开始工作。
+1. **Read-only**: you may browse, search, and compare source code and structure to understand designs and implementations.
+2. **No direct use**: do not create a junction / symlink / soft link into that directory, and do not point builds, runs, imports, `go.mod replace`, Vite aliases, etc. at paths inside it.
+3. **Copy what you need**: if you must develop on top of a reference project, **copy** the required files/directories into this repository's official work paths (e.g. `server/frontend/`, `server/backend/`, `third_party/<name>/`), then install dependencies, build, and modify the copies.
+4. **No writes into reference directories**: do not run `npm install`, change code, commit, or delete files inside the reference clones (unless the project owner explicitly asks you to maintain the clone itself).
+5. After copying, note the source and upstream license in the README / CHANGELOG.
 
 
-## 三、任务单制度（硬性）
+## 2. Proactive Avoidance of Common AI-Team Problems (Hard Rules)
 
-### 3.1 核心原则
+Research shows that multi-agent systems in software engineering often fail due to three core defects: **insufficient specifications**, **inconsistent coordination between agents**, and **missing verification mechanisms**. The clauses below require the AI team to proactively avoid these problems rather than wait for the project owner to point them out.
 
-**一切派发落盘为自包含任务单，跨会话唯一事实源**。
+### 2.1 Do Not Code on Unverified Assumptions
 
-任务单是 AI 团队协作的基本单元。每个任务必须以任务单形式落盘，而非仅存在于对话中。任务单的作用是：确保跨会话、跨智能体的上下文不丢失。
+Research finds that the most expensive mistake in Agentic-AI software development is "believing the agent understood — it did not understand, it was guessing". About 53% of LLM code-generation failure cases trace directly to wrong assumptions made by the model itself.
 
-### 3.2 任务单结构
+**Rules**:
+- Before introducing any third-party library, confirm it **actually exists** in dependency files such as `package.json` / `go.mod` / `requirements.txt`. If unsure, search the repository or ask the project owner first.
+- Before calling any API / method, search the codebase for its definition or references. Do not generate API calls from memory.
+- When touching an unfamiliar module, read the module's existing code before modifying it.
+- **Agents must not assume the other "knows" something**. All information passed between agents must be written out explicitly: referenced file paths, function names, decision rationale, assumptions.
 
-每个任务单必须包含以下字段：
+### 2.2 Do Not Drift the Architecture
+
+AI agents tend to do unrelated refactoring while fixing small bugs, or bypass the existing architecture and hardcode directly. This is called the "destructive modification effect" — the agent refactors code beyond the requested scope because it has no concept of a "local change".
+
+**Rules**:
+- Keep the change scope **strictly focused on the scope defined by the task ticket**. No "while-I'm-here" refactoring, no formatting unrelated files, no renaming-style changes.
+- If you find a large refactor is needed, note it in the task ticket first; the Orchestrator evaluates and then decides.
+- Use the project's existing patterns, utility functions, and directory structure. Do not invent new abstraction layers unless the existing pattern clearly does not fit.
+- **Prefer incremental changes over destructive renames**. Communicate before large-scale refactoring.
+
+### 2.3 Do Not Fail Silently
+
+AI tends to degrade silently or swallow exceptions when things go wrong, hiding the problem.
+
+**Rules**:
+- No empty `catch` / `except` blocks. After catching an exception you must: log it, return an error, or rethrow.
+- User-visible error messages must be clear and actionable. Do not write just `"Error"` or `"Something went wrong"`.
+- If you cannot handle an error, say so in the task ticket's output; do not pretend it was handled.
+- **Coordination failures between agents must also be reported explicitly**. If an agent cannot complete a task, is blocked, or finds the task ticket contradictory, it must mark `blocked` status in the ticket output and explain why, rather than silently skipping.
+
+### 2.4 Avoid the "Same-Source Verification" Trap
+
+Research points to a key trap: **multiple agents from the same model produce consistent hallucinations, not independent review**.
+
+**Rules**:
+- The Verifier must not use exactly the same context as the Coder. The Verifier must read the code independently and run tests independently, rather than rely on summaries provided by the Coder.
+- If only a single model is available, the Verifier must use a verification strategy different from the Coder's (e.g. the Coder writes unit tests, the Verifier does integration testing; the Coder checks logic, the Verifier checks boundary conditions).
+- Verification of critical features (auth, payments, data migration) must be confirmed by the project owner.
+
+### 2.5 Context Management & Proactive Confirmation
+
+AI may start forgetting early instructions or making more errors as the context window approaches full. Context loss across sessions is one of the most common problems in Agentic development — earlier architecture decisions, constraints, and related changes get lost between tasks.
+
+**Rules**:
+- When a task involves multiple files or a long chain, list the change plan first (write it into the task ticket), then execute step by step.
+- If you find yourself needing to modify more than 5 files, **stop first** and confirm with the project owner whether to continue.
+- Do not do "research + planning + implementation" in a single reply. Keep research and planning separate to avoid solving the wrong problem.
+- **When resuming across sessions**, first read the previous task ticket and decision log, restore context, and only then start working.
+
+
+## 3. Task Ticket System (Hard Rules)
+
+### 3.1 Core Principle
+
+**Every dispatch is written to disk as a self-contained task ticket — the single source of truth across sessions**.
+
+The task ticket is the basic unit of AI-team collaboration. Every task must be written to disk as a task ticket, not exist only in conversation. The ticket's purpose: ensure context is not lost across sessions and across agents.
+
+### 3.2 Task Ticket Structure
+
+Every task ticket must contain the following fields:
 
 ```markdown
-# 任务单 [任务ID]
+# Task Ticket [Task ID]
 
-## 基本信息
-- 任务ID: T-XXX
-- 角色: coder / verifier / researcher / architect
-- 状态: pending / in_progress / done / blocked
-- 依赖: [前置任务ID列表]
-- 写入域: [允许修改的文件路径列表]
+## Basic Info
+- Task ID: T-XXX
+- Role: coder / verifier / researcher / architect
+- Status: pending / in_progress / done / blocked
+- Depends on: [list of prerequisite task IDs]
+- Write scope: [list of file paths allowed to be modified]
 
-## 任务描述
-[清晰描述要做什么]
+## Task Description
+[Clearly describe what to do]
 
-## 验收标准
-[明确列出完成的条件]
+## Acceptance Criteria
+[Explicitly list the conditions for completion]
 
-## 上下文
-[相关的文件路径、函数名、之前的决策]
+## Context
+[Relevant file paths, function names, previous decisions]
 
-## 输出
-[任务完成后的产出]
+## Output
+[Deliverables after the task is done]
 ```
 
-### 3.3 任务ID规范
+### 3.3 Task ID Convention
 
-- 格式：`T-XXX` 或 `FEAT-XXX` / `FIX-XXX` / `DEBT-XXX`
-- **每次提交都必须携带任务ID**：`feat(auth): implement JWT validation [T-001]`
-- 代码注释中的临时/WIP 标记也必须引用任务ID。
+- Format: `T-XXX` or `FEAT-XXX` / `FIX-XXX` / `DEBT-XXX`
+- **Every commit must carry a task ID**: `feat(auth): implement JWT validation [T-001]`
+- Temporary/WIP markers in code comments must also reference the task ID.
 
-### 3.4 任务单流转
+### 3.4 Task Ticket Flow
 
 ```
-项目所有者派发目标
-    → 主控智能体拆解为任务单
-    → 任务单落盘到 tasks/ 目录
-    → 子智能体领取任务 → 执行 → 输出结果
-    → 验证者独立验证
-    → 主控智能体汇总 → 裁决包报项目所有者
+Project owner dispatches a goal
+    → Orchestrator breaks it into task tickets
+    → Tickets written to disk in the tasks/ directory
+    → Sub-agents pick up tasks → execute → output results
+    → Verifier verifies independently
+    → Orchestrator rolls up → decision package to the project owner
 ```
 
-- **任务单存放在项目根目录的 `tasks/` 目录**。
-- 每个任务完成后，任务单状态更新为 `done`，并附上执行摘要。
-- 被阻塞的任务标记为 `blocked`，注明阻塞原因，由主控智能体协调解决。
+- **Task tickets are stored in the `tasks/` directory at the project root**.
+- After each task is completed, update the ticket status to `done` and attach an execution summary.
+- Blocked tasks are marked `blocked` with the blocking reason noted; the Orchestrator coordinates the resolution.
 
-### 3.5 验收闭环
+### 3.5 Acceptance Closed Loop
 
-每个任务必须经过验证才算完成：
+Every task must pass verification to count as done:
 
-1. **执行者自验**：运行单元测试、构建命令，确认自身产出可用。
-2. **验证者独立验证**：独立读取代码、独立运行测试，不依赖执行者的摘要。
-3. **主控智能体验收**：确认验收标准全部满足，汇总为裁决包。
-4. **项目所有者终审**：对方向性决策和关键功能做最终确认。
+1. **Coder self-check**: run unit tests and build commands to confirm your own output works.
+2. **Verifier independent verification**: read the code independently and run tests independently, without relying on the Coder's summary.
+3. **Orchestrator acceptance**: confirm all acceptance criteria are met and roll everything into a decision package.
+4. **Project owner final review**: final confirmation of directional decisions and critical features.
 
 
-## 四、交付前自主测试（硬性 · Chrome MCP）
+## 4. Self-Testing Before Delivery (Hard Rule · Chrome MCP)
 
-涉及 **Web / 前端 / 可视化界面**的改动，AI 团队**必须自行完成浏览器验证**，不得把测试留给项目所有者，也不得在未验证的情况下声称「已完成」。
+For changes involving **Web / frontend / visual interfaces**, the AI team **must complete browser verification itself**; do not leave testing to the project owner, and do not claim "done" without verification.
 
-### 4.1 何时必须测
+### 4.1 When Testing Is Mandatory
 
-| 场景 | 是否必须 Chrome MCP 测试 |
+| Scenario | Chrome MCP testing mandatory? |
 |------|-------------------------|
-| 新增/修改页面、组件、路由、样式 | 是 |
-| 修复 UI 缺陷、交互 bug | 是 |
-| 仅改后端 API、CLI、纯库代码（无 UI） | 否（改用对应运行/单测方式） |
-| 仅改文档、注释 | 否 |
+| New/changed pages, components, routes, styles | Yes |
+| UI defect fixes, interaction bugs | Yes |
+| Backend API, CLI, pure library code only (no UI) | No (use the corresponding run/unit-test method instead) |
+| Docs or comments only | No |
 
-### 4.2 工具与优先级
+### 4.2 Tools & Priority
 
-1. **首选**：`user-chrome-devtools` MCP（Chrome DevTools Protocol）
-2. **备选**：`cursor-ide-browser` MCP（当 chrome-devtools 不可用时）
+1. **First choice**: `user-chrome-devtools` MCP (Chrome DevTools Protocol)
+2. **Fallback**: `cursor-ide-browser` MCP (when chrome-devtools is unavailable)
 
-使用前阅读 MCP 工具 schema（`mcps/<server>/tools/*.json`），按参数规范调用。
+Before use, read the MCP tool schemas (`mcps/<server>/tools/*.json`) and call them according to the parameter specs.
 
-### 4.3 标准测试流程
+### 4.3 Standard Test Flow
 
 ```
-启动服务 → 打开页面 → 快照/交互 → 查控制台 → 记录结果 → 修复 → 复测
+Start service → open page → snapshot/interact → check console → record results → fix → retest
 ```
 
-1. **启动应用**
-   - 自行在终端启动 dev server 或构建产物（如 `npm run dev`、`go run`、`docker compose up`）
-   - 确认端口可访问（HTTP 200 或等价成功）
-   - 不要假设服务已在运行；必要时先查终端/端口
+1. **Start the app**
+   - Start the dev server or build output yourself in the terminal (e.g. `npm run dev`, `go run`, `docker compose up`)
+   - Confirm the port is reachable (HTTP 200 or equivalent success)
+   - Do not assume the service is already running; check the terminal/port first if needed
 
-2. **打开目标 URL**
-   - `new_page` 或 `navigate_page` 打开本地地址
-   - 多页面应用至少覆盖：**首页/默认路由**、**本次改动相关页**、**一条关键用户路径**
+2. **Open the target URL**
+   - Use `new_page` or `navigate_page` to open the local address
+   - For multi-page apps, cover at least: **the home page/default route**, **the pages related to this change**, and **one key user path**
 
-3. **结构与交互**
-   - `take_snapshot` 获取 a11y 树，确认关键元素存在
-   - 用 `click` / `fill` / `type_text` 验证核心交互
-   - 每次导航或 DOM 变更后**重新 snapshot**（uid 会失效）
+3. **Structure & interaction**
+   - Use `take_snapshot` to get the a11y tree and confirm key elements exist
+   - Verify core interactions with `click` / `fill` / `type_text`
+   - **Re-snapshot** after every navigation or DOM change (uids become invalid)
 
-4. **控制台与网络**
-   - `list_console_messages` 过滤 `error` / `warn`，不应有未解释的新错误
-   - 必要时 `list_network_requests` 检查 4xx/5xx
+4. **Console & network**
+   - Filter `list_console_messages` for `error` / `warn`; there should be no unexplained new errors
+   - Use `list_network_requests` if needed to check 4xx/5xx
 
-5. **响应式**
-   - `emulate` 设置 mobile viewport（如 `390x844x3,mobile,touch`）
-   - 验证侧栏/抽屉、列表简化、触控区域
+5. **Responsive**
+   - Use `emulate` to set a mobile viewport (e.g. `390x844x3,mobile,touch`)
+   - Verify sidebar/drawer, list simplification, and touch areas
 
-6. **失败处理**
-   - 测试失败 → **先修代码** → 再跑同样流程复测
-   - 同一操作失败不超过 3 次无新证据的重复
-   - **禁止**「请你本地试一下」作为默认收尾
+6. **Failure handling**
+   - Test fails → **fix the code first** → rerun the same flow to retest
+   - Do not repeat the same failing operation more than 3 times without new evidence
+   - **"Please try it locally yourself" is forbidden** as the default wrap-up
 
-### 4.4 测试报告
+### 4.4 Test Report
 
-完成 UI 任务后，回复中应包含：
+After completing a UI task, the reply should include:
 
-- 访问 URL
-- 验证项清单（通过/失败）
-- 控制台是否有 error
-- 若未测：说明原因
+- The URL visited
+- A list of verified items (pass/fail)
+- Whether the console has errors
+- If not tested: explain why
 
-### 4.5 非 UI 任务的测试要求
+### 4.5 Testing Requirements for Non-UI Tasks
 
-| 改动类型 | 验证方式 |
+| Change type | Verification method |
 |----------|----------|
-| 后端 API / CLI | 启动服务，用 curl / httpie / Postman 调用关键端点，确认响应正确 |
-| 纯库代码 | 运行项目已有单测；若无，编写最小验证脚本并在任务结束后删除 |
-| 配置 / 构建 | 执行构建命令，确认成功；如有输出产物，检查其存在与大小合理 |
-| 文档 | 无需运行测试，但需确认 Markdown 渲染无语法错误 |
+| Backend API / CLI | Start the service, call key endpoints with curl / httpie / Postman, confirm responses are correct |
+| Pure library code | Run the project's existing unit tests; if none, write a minimal verification script and delete it after the task |
+| Config / build | Run the build command and confirm success; if it produces output, check the output exists and its size is reasonable |
+| Docs | No tests needed, but confirm the Markdown renders without syntax errors |
 
 
-## 五、智能体交接规范（硬性）
+## 5. Agent Handoff Standards (Hard Rules)
 
-### 5.1 交接原则
+### 5.1 Handoff Principles
 
-智能体之间的任务交接是多智能体协作中最容易出错的环节。核心问题是：**后续智能体不可能知道前置智能体“心照不宣”的信息**。
+Task handovers between agents are the most error-prone link in multi-agent collaboration. The core problem: **the next agent cannot possibly know what the previous agent took for granted**.
 
-### 5.2 交接内容要求
+### 5.2 Handoff Content Requirements
 
-每次智能体交接必须显式传递以下信息：
+Every agent handover must explicitly pass the following information:
 
-| 信息类型 | 要求 | 示例 |
+| Information type | Requirement | Example |
 |----------|------|------|
-| 任务ID | 唯一标识 | `T-003` |
-| 智能体ID | 谁完成的 | `coder-agent-1` |
-| 状态 | done / blocked / skip | `done` |
-| 变更文件 | 完整列表 | `[src/auth.ts, tests/auth.test.ts]` |
-| 验证结果 | 测试是否通过 | `tests_passed: true` |
-| 备注 | 给下一个智能体的信息 | “JWT 密钥从环境变量读取，见 .env.example” |
-| 阻塞项 | 无法解决的问题 | `[]` |
+| Task ID | Unique identifier | `T-003` |
+| Agent ID | Who completed it | `coder-agent-1` |
+| Status | done / blocked / skip | `done` |
+| Changed files | Complete list | `[src/auth.ts, tests/auth.test.ts]` |
+| Verification result | Whether tests passed | `tests_passed: true` |
+| Notes | Information for the next agent | "The JWT secret is read from an environment variable; see .env.example" |
+| Blockers | Unresolved issues | `[]` |
 
-### 5.3 交接格式
+### 5.3 Handoff Format
 
 ```markdown
-## 交接记录
-- 任务ID: T-003
-- 前置智能体: coder-agent-1
-- 状态: done
-- 变更文件: src/auth.ts, tests/auth.test.ts
-- 测试: 全部通过 (12/12)
-- 备注: 需要验证者重点检查 token 过期逻辑，边界条件较复杂。
+## Handoff Record
+- Task ID: T-003
+- Previous agent: coder-agent-1
+- Status: done
+- Changed files: src/auth.ts, tests/auth.test.ts
+- Tests: all passed (12/12)
+- Note: the verifier should focus on the token expiry logic; the boundary conditions are complex.
 ```
 
-### 5.4 禁止事项
+### 5.4 Prohibitions
 
-- **禁止假设下一个智能体知道前置智能体的决策理由**。所有决策必须显式写入任务单或交接记录。
-- **禁止在交接时丢失上下文**。如果任务单中缺少关键上下文，下一个智能体有权拒绝执行并要求补充。
-- **禁止跳过交接直接修改**。验证者发现问题后，必须通过任务单反馈给执行者，而非自行修改代码。
+- **Do not assume the next agent knows the previous agent's decision rationale.** All decisions must be written explicitly into the task ticket or handoff record.
+- **Do not lose context during handover.** If the ticket is missing key context, the next agent may refuse to execute and ask for it to be supplied.
+- **Do not skip the handover and modify directly.** After the Verifier finds a problem, it must feed back to the Coder through a task ticket rather than changing the code itself.
 
 
-## 六、多人协作规范
+## 6. Multi-Person Collaboration Standards
 
-### 6.1 分支策略
+### 6.1 Branching Strategy
 
-| 分支 | 用途 | 命名 |
+| Branch | Purpose | Naming |
 |------|------|------|
-| `feature/*` | 新功能 | `feature/user-auth` |
-| `bugfix/*` | 缺陷修复 | `bugfix/login-redirect` |
-| `hotfix/*` | 紧急修复（仅从 main 切出） | `hotfix/api-timeout` |
-| `release/*` | 发版准备 | `release/v1.2.0` |
-| `main` / `master` | 生产分支 | — |
+| `feature/*` | New features | `feature/user-auth` |
+| `bugfix/*` | Bug fixes | `bugfix/login-redirect` |
+| `hotfix/*` | Emergency fixes (cut from main only) | `hotfix/api-timeout` |
+| `release/*` | Release preparation | `release/v1.2.0` |
+| `main` / `master` | Production branch | — |
 
-**规则**：
-- 禁止直接在 `master` 上开发未完成功能。
-- 每个功能分支的生命周期应尽量短（建议 ≤ 3 天），避免长期分支导致合并冲突。
-- 分支合并后及时删除，保持仓库干净。
-- **每个智能体在独立的分支或 worktree 上工作**，防止并行写入冲突。如果使用共享工作区，必须通过写入域互斥来隔离。
+**Rules**:
+- Do not develop unfinished features directly on `master`.
+- Keep each feature branch's lifetime as short as possible (≤ 3 days recommended) to avoid merge conflicts from long-lived branches.
+- Delete branches promptly after merging to keep the repository clean.
+- **Each agent works on an independent branch or worktree** to prevent parallel write conflicts. If a shared workspace is used, isolation must be achieved through mutually exclusive write scopes.
 
-### 6.2 变更影响分析
+### 6.2 Change Impact Analysis
 
-在修改共享代码之前，必须完成以下检查：
+Before modifying shared code, complete the following checks:
 
-- [ ] 识别所有受影响的下游模块和文件
-- [ ] 列出依赖该变更的函数/类
-- [ ] 检查代码库中的使用情况（使用 grep / ast-grep）
-- [ ] 在提交信息中记录影响范围
+- [ ] Identify all affected downstream modules and files
+- [ ] List the functions/classes that depend on this change
+- [ ] Check usage in the codebase (use grep / ast-grep)
+- [ ] Record the impact scope in the commit message
 
-### 6.3 Commit 规范
+### 6.3 Commit Convention
 
 ```
-type(scope): 简述 [任务ID]
+type(scope): brief description [Task ID]
 
-正文（可选）
+Body (optional)
 ```
 
-| type | 含义 |
+| type | Meaning |
 |------|------|
-| feat | 新功能 |
-| fix | 缺陷修复 |
-| docs | 文档 |
-| style | 格式（无逻辑） |
-| refactor | 重构 |
-| perf | 性能 |
-| chore | 维护/工具 |
-| build | 构建/依赖 |
+| feat | New feature |
+| fix | Bug fix |
+| docs | Documentation |
+| style | Formatting (no logic) |
+| refactor | Refactoring |
+| perf | Performance |
+| chore | Maintenance/tooling |
+| build | Build/dependencies |
 | ci | CI |
-| test | 测试 |
-| revert | 回滚 |
+| test | Tests |
+| revert | Revert |
 
-- 主题：祈使语气，≤50 字，无句号
-- 示例：`feat(ui): 复刻侧栏与播放条 [T-005]`
+- Subject: imperative mood, ≤ 50 characters, no period
+- Example: `feat(ui): replicate sidebar and player bar [T-005]`
 
-### 6.4 提交与推送时机
+### 6.4 When to Commit and Push
 
-- **功能分支上的日常小提交**：AI 自行 `git commit`，无需询问项目所有者。
-- **合并进 master / 发版**：必须等项目所有者明确同意。
-- **禁止擅自 push**（含功能分支），除非项目所有者要求。
-- 提交前：`git status`、`git diff` 确认范围；不提交 `.env`、密钥、credentials。
+- **Routine small commits on feature branches**: the AI commits by itself with `git commit`; no need to ask the project owner.
+- **Merging into master / releasing**: must wait for the project owner's explicit agreement.
+- **Do not push on your own initiative** (including feature branches) unless the project owner asks.
+- Before committing: use `git status` and `git diff` to confirm scope; do not commit `.env`, secrets, or credentials.
 
-### 6.5 Pull Request 规范
+### 6.5 Pull Request Standards
 
-**PR 粒度**：每 200–400 行代码是审查效率的最佳粒度。超过 500 行的 PR 应被要求拆分。
+**PR granularity**: 200–400 lines of code is the optimal granularity for review efficiency. PRs over 500 lines should be asked to be split.
 
-**PR 描述必须包含**：
+**The PR description must include**:
 
 ```
-## 任务ID
+## Task ID
 T-XXX
 
-## 变更内容
-- 做了什么
+## What changed
+- What was done
 
-## 变更原因
-- 为什么这么做
+## Why
+- Why it was done this way
 
-## 测试方式
-- 如何验证（附命令/URL/截图）
+## How it was tested
+- How to verify (attach commands/URLs/screenshots)
 
-## 影响范围
-- 哪些模块/功能可能受影响
+## Impact scope
+- Which modules/features may be affected
 ```
 
-**Review 规则**：
-- 每个 PR 至少需要验证者智能体出具审查报告，关键功能需要项目所有者确认。
-- 讨论超过 3 轮仍未达成一致时，提交项目所有者裁决。
-- Reviewer 应关注：功能正确性、安全性、测试覆盖、是否引入技术债。风格问题交给 linter，不在 Review 中争论。
+**Review rules**:
+- Every PR needs at least a review report from the Verifier agent; critical features need project owner confirmation.
+- If discussion exceeds 3 rounds without agreement, submit it to the project owner for adjudication.
+- Reviewers should focus on: functional correctness, security, test coverage, and introduced technical debt. Leave style issues to the linter; do not argue about them in review.
 
 
-## 七、多语言编码规范
+## 7. Multilingual Coding Standards
 
-以下规范为**默认要求**。项目附录可根据项目实际使用的语言覆盖或补充。
+The following standards are the **default requirements**. The Project Appendix may override or supplement them based on the languages the project actually uses.
 
-### 7.1 通用原则（所有语言）
+### 7.1 General Principles (All Languages)
 
-| 维度 | 要求 |
+| Dimension | Requirement |
 |------|------|
-| 格式化 | 使用项目已有的格式化工具（gofmt / Prettier / Black / rustfmt / clang-format / ktlint / swiftformat / dotnet format），禁止手工调整格式 |
-| 命名 | 描述性名称，避免 `a`、`b`、`tmp`、`data1`、`data2`。通用缩写（HTTP、URL、ID）可用，非通用缩写禁止 |
-| 函数长度 | 建议 ≤ 50 行。超过则拆分。嵌套深度 ≤ 3 层 |
-| 注释 | 复杂逻辑注释「为什么」，而非「做什么」。代码本身应自解释「做什么」 |
-| 错误处理 | 不吞异常。捕获后必须记录、返回、或重新抛出 |
-| 安全 | 校验输入；鉴权不削弱；密钥/密码不入日志与仓库 |
-| DRY | 不重复自己。但避免过早抽象——重复 3 次后再抽取 |
-| 测试 | 新增逻辑必须有对应测试。测试命名描述「场景 + 预期」 |
+| Formatting | Use the project's existing formatter (gofmt / Prettier / Black / rustfmt / clang-format / ktlint / swiftformat / dotnet format); do not hand-adjust formatting |
+| Naming | Descriptive names; avoid `a`, `b`, `tmp`, `data1`, `data2`. Common abbreviations (HTTP, URL, ID) are fine; non-common abbreviations are forbidden |
+| Function length | ≤ 50 lines recommended. Split if longer. Nesting depth ≤ 3 levels |
+| Comments | For complex logic, comment the "why", not the "what". The code itself should be self-explanatory about the "what" |
+| Error handling | Do not swallow exceptions. After catching, you must log, return, or rethrow |
+| Security | Validate input; do not weaken auth; secrets/passwords stay out of logs and the repository |
+| DRY | Do not repeat yourself. But avoid premature abstraction — extract after 3 repetitions |
+| Tests | New logic must have corresponding tests. Test names describe "scenario + expectation" |
 
 ### 7.2 Python
 
-**格式化**：Black（行宽 88）或项目已有的 formatter。
+**Formatting**: Black (line width 88) or the project's existing formatter.
 
-**风格**：遵循 PEP 8。
-- 缩进 4 空格
-- 行宽 ≤ 79（PEP 8 原始）或 ≤ 100（多数项目接受，以项目配置为准）
+**Style**: follow PEP 8.
+- Indent with 4 spaces
+- Line width ≤ 79 (original PEP 8) or ≤ 100 (accepted by most projects; follow the project's configuration)
 
-**命名**：
-- 变量/函数/方法：`snake_case`
-- 类：`PascalCase`
-- 常量：`UPPER_SNAKE_CASE`
-- 模块：全小写，短名称
+**Naming**:
+- Variables/functions/methods: `snake_case`
+- Classes: `PascalCase`
+- Constants: `UPPER_SNAKE_CASE`
+- Modules: all lowercase, short names
 
-**类型注解**：
-- 所有公开函数必须写类型注解。
-- 使用 `from __future__ import annotations` 或 Python 3.10+ 内置泛型。
+**Type annotations**:
+- All public functions must have type annotations.
+- Use `from __future__ import annotations` or Python 3.10+ built-in generics.
 
-**错误处理**：
-- 禁止裸 `except:`。使用具体异常类型。
-- 禁止 `except Exception: pass`。
+**Error handling**:
+- No bare `except:`. Use specific exception types.
+- No `except Exception: pass`.
 
-**测试**：
-- pytest 优先。
-- 测试文件命名 `test_*.py`。
-- 使用 fixture 管理测试依赖。
-
-
-## 八、文档与测试文件
-
-- **不要主动创建**独立设计文档、使用手册、E2E 测试套件
-- 用户可见说明优先写入既有 `README*`、`CHANGELOG`
-- 排查用临时文档/脚本：**完成后删除**
-- UI 验证走 Chrome MCP 自主测试（见第四节），而非新建测试文件
+**Tests**:
+- Prefer pytest.
+- Name test files `test_*.py`.
+- Use fixtures to manage test dependencies.
 
 
-## 九、代码与目录
+## 8. Documentation & Test Files
 
-- **单文件建议 ≤ 300 行**（项目附录可调整）
-- 按功能分目录：`frontend/` / `client/`、`backend/` / `server/`、`tools/`、`scripts/` 等
-- **不要在仓库根目录**堆放临时文件、调试脚本、生成物
-- 临时文件放 `tools/.tmp/` 或系统临时目录，任务结束后删除
-- 改动范围聚焦任务本身；不做无关重构
-- **任务单存放在 `tasks/` 目录**，裁决日志存放在 `logs/` 目录
+- **Do not proactively create** standalone design docs, user manuals, or E2E test suites
+- Prefer writing user-visible notes into the existing `README*` / `CHANGELOG`
+- Temporary docs/scripts for troubleshooting: **delete after use**
+- UI verification goes through Chrome MCP self-testing (see Section 4), not new test files
 
 
-## 十、命名参考
+## 9. Code & Directories
 
-| 对象 | 常见风格 |
+- **A single file should be ≤ 300 lines** (the Project Appendix may adjust this)
+- Organize directories by function: `frontend/` / `client/`, `backend/` / `server/`, `tools/`, `scripts/`, etc.
+- **Do not pile** temp files, debug scripts, or generated artifacts **in the repository root**
+- Put temporary files in `tools/.tmp/` or the system temp directory; delete them when the task ends
+- Keep the change scope focused on the task itself; no unrelated refactoring
+- **Task tickets are stored in the `tasks/` directory**; decision logs are stored in the `logs/` directory
+
+
+## 10. Naming Reference
+
+| Object | Common style |
 |------|----------|
-| 变量/函数 | `camelCase`（JS/TS/Java/Kotlin/Swift/C#）或 `snake_case`（Python/Rust/Go 内部） |
-| 类型/类 | `PascalCase` |
-| 常量 | `UPPER_SNAKE_CASE` |
-| 文件/目录 | `kebab-case`（Web）或 `snake_case`（Python/Rust）或语言惯例 |
-| UI 组件 | `PascalCase.vue` / `PascalCase.tsx`（从项目现有约定） |
-| 任务单 | `T-XXX.md` 或 `FEAT-XXX.md` |
+| Variables/functions | `camelCase` (JS/TS/Java/Kotlin/Swift/C#) or `snake_case` (Python/Rust/Go internals) |
+| Types/classes | `PascalCase` |
+| Constants | `UPPER_SNAKE_CASE` |
+| Files/directories | `kebab-case` (Web) or `snake_case` (Python/Rust) or language convention |
+| UI components | `PascalCase.vue` / `PascalCase.tsx` (follow the project's existing convention) |
+| Task tickets | `T-XXX.md` or `FEAT-XXX.md` |
 
-**优先原则**：如果项目已有明确约定，**遵循项目约定**，而非本表。
+**Priority principle**: if the project already has an established convention, **follow the project's convention**, not this table.
 
 
-## 十一、版本号（语义化 · 可选）
+## 11. Version Numbers (Semantic · Optional)
 
-若项目采用 SemVer：
+If the project uses SemVer:
 
-| 级别 | 递增时机 |
+| Level | When to increment |
 |------|----------|
-| Major | 不兼容 API / 重大架构 |
-| Minor | 向后兼容新功能 |
-| Patch | 修复、性能、文档 |
+| Major | Incompatible API / major architecture |
+| Minor | Backward-compatible new features |
+| Patch | Fixes, performance, docs |
 
-预发布：`alpha` · `beta` · `rc`
+Pre-releases: `alpha` · `beta` · `rc`
 
-通过项目统一版本工具修改，避免手改多处。
+Change versions through the project's unified version tooling; avoid hand-editing multiple places.
 
-### 发布闸口（硬性）
+### Release Gate (Hard Rule)
 
-发布新版本前，必须满足以下条件：
+Before releasing a new version, all of the following must be satisfied:
 
-- [ ] 所有任务单状态为 `done` 或 `verified`
-- [ ] 验证者出具最终验证报告
-- [ ] 版本号已按 SemVer 更新
-- [ ] CHANGELOG 已更新
-- [ ] 项目所有者已明确同意发布
+- [ ] All task tickets are `done` or `verified`
+- [ ] The Verifier has issued the final verification report
+- [ ] The version number has been updated per SemVer
+- [ ] The CHANGELOG has been updated
+- [ ] The project owner has explicitly agreed to the release
 
 
-## 十二、环境
+## 12. Environments
 
-| 环境 | 用途 |
+| Environment | Purpose |
 |------|------|
-| dev | 本地开发 |
-| test | 集成验证 |
-| staging | 预发 |
-| prod | 生产 |
+| dev | Local development |
+| test | Integration verification |
+| staging | Pre-production |
+| prod | Production |
 
-差异用环境变量与分环境配置；密钥不进仓库明文。
+Handle differences with environment variables and per-environment configuration; keep secrets out of the repository in plaintext.
 
 
-## 十三、快速检查清单（AI 自用）
+## 13. Quick Checklist (For AI Self-Use)
 
 ```
-[ ] 需求理解正确，改动范围最小
-[ ] 任务单已创建，包含任务ID、写入域、验收标准
-[ ] 未基于未验证的假设编码（API/字段/库均已确认存在）
-[ ] 未做无关重构（架构漂移已避免）
-[ ] 异常未被静默吞掉
-[ ] 跨智能体交接信息已显式写入任务单（无隐式假设）
-[ ] 验证者独立验证（非依赖执行者摘要）
-[ ] 新功能已在 feature/* 分支（非直接改 master）
-[ ] 未直接使用/写入 projects/（需用已复制到工作目录）
-[ ] 服务已启动且可访问
-[ ] Chrome MCP 已测关键路径（UI 任务）
-[ ] 控制台无新增 error
-[ ] 临时文件已删
-[ ] 小功能已自行 commit（功能分支），提交信息携带任务ID
-[ ] 合并 master / push 已征得项目所有者同意
-[ ] 多语言项目：已用项目指定的 formatter 格式化
-[ ] 多语言项目：命名符合该语言约定
-[ ] 变更影响分析已完成（修改共享代码时）
-[ ] README/CHANGELOG / 版本号已更新（若合并主线或发布版本）
+[ ] Requirements understood correctly; change scope minimal
+[ ] Task ticket created, with task ID, write scope, acceptance criteria
+[ ] Not coding on unverified assumptions (APIs/fields/libraries all confirmed to exist)
+[ ] No unrelated refactoring (architecture drift avoided)
+[ ] Exceptions not silently swallowed
+[ ] Cross-agent handover info explicitly written into the task ticket (no implicit assumptions)
+[ ] Verifier verified independently (not relying on the Coder's summary)
+[ ] New feature on a feature/* branch (not editing master directly)
+[ ] Not using/writing projects/ directly (copied to the work directory if needed)
+[ ] Service started and reachable
+[ ] Chrome MCP tested key paths (UI tasks)
+[ ] No new console errors
+[ ] Temporary files deleted
+[ ] Small features self-committed (feature branch) with the task ID in the commit message
+[ ] Merge to master / push approved by the project owner
+[ ] Multilingual project: formatted with the project's designated formatter
+[ ] Multilingual project: naming follows that language's convention
+[ ] Change impact analysis done (when modifying shared code)
+[ ] README/CHANGELOG / version number updated (if merging to main or releasing)
 ```
 
 
-## 十四、项目附录 · SurveyAuto（历史 · 已归档）
+## 14. Project Appendix · SurveyAuto (Historical · Archived)
 
-> ⚠️ **本章已归档（2026-11-01）**：现行为 §15「米家鸿蒙复刻」。§14 描述的是旧项目 SurveyAuto（Python/PyQt6 问卷自动化工具），
-> 其技术栈 / 目录结构 / 写入域 / 交付节奏**对本仓库现行代码不再有约束力**；完整原文见 git 历史（提交 4d64ad1 及之前）。
-> 保留此节只为两条跨项目教训：
+> ⚠️ **This chapter is archived (2026-11-01)**: the current one is §15 "Mijia HarmonyOS Replica". §14 describes the old project SurveyAuto (a Python/PyQt6 questionnaire automation tool);
+> its tech stack / directory structure / write scopes / delivery cadence **no longer constrain the current code in this repository**; see the git history (commit 4d64ad1 and earlier) for the full original text.
+> This section is kept only for two cross-project lessons:
 >
-> 1. **参考目录只读**（与 §一 一致）：refs/ 与 projects/ 只可读，禁止 symlink / import / 写入；要用先复制到工作路径。
-> 2. **不自证成功能验证**：旧项目曾因「执行者自己验证自己」放过多个致崩缺陷；现行项目改为「编译 + 安装 + 截图 + 用户终审」。
+> 1. **Reference directories are read-only** (consistent with §1): refs/ and projects/ are read-only; no symlink / import / writes; copy to a work path before using.
+> 2. **Do not let self-verification pass as feature verification**: the old project once let several crash-causing defects through because "the Coder verified itself"; the current project uses "compile + install + screenshot + user final review" instead.
 
-## 十五、项目附录 · 米家鸿蒙复刻（现行 · 唯一记忆源）
+## 15. Project Appendix · Mijia HarmonyOS Replica (Current · Single Source of Memory)
 
-> **交接入口：`docs/handoff/2026-11-01-handoff.md`**（项目是什么 / 红线 / 五分钟跑起来 / 代码地图 / 缺口 / 工作方法 / 下一步 ROI 排序）。新会话先读它。
+> **Handover entry point: `docs/handoff/2026-11-01-handoff.md`** (what the project is / red lines / get it running in five minutes / code map / gaps / working method / ROI-ranked next steps). New sessions should read it first.
 
-### 15.1 项目定位与范围红线
+### 15.1 Project Positioning & Scope Red Lines
 
-- **目标**：把 `refs/apk/米家.apk`（com.xiaomi.smarthome 11.9.625）的界面与功能，用 HarmonyOS ArkTS/ArkUI 复刻到「完全相同」。
-- **只做三个 tab：米家 / 智能 / 我的**。真实 App 底栏另有「产品」「商城（含双11运营位）」——**一律不做**（用户 2026-11-01：「你只需要'米家/智能/我的'，其他不要做」）。运营 banner 同理不做。
-- **界面 1:1 优先，数据用 mock**；真实米家后端接入（P9）非经用户裁决不启动。
-- **视觉必须高度一致**：整页渐变壁纸、真实产品图/图标资源；**禁止** emoji、字母缩写、"几何色块" 之类的占位图标（用户批评原话：「界面好丑啊，所有的图标和资源」）。
-- 目标设备：手机为主，平板/折叠自适应（断点见 PLAN.md §P2）。
-- 视觉唯一事实源：`docs/design-baseline/README.md` + `docs/design-baseline/shots/`（8 张真机截图）。与旧 APK 统计值冲突时以设计基线为准。
+- **Goal**: replicate the UI and functionality of the Mijia app (`refs/apk/米家.apk`, com.xiaomi.smarthome 11.9.625) in HarmonyOS ArkTS/ArkUI to be "exactly identical".
+- **Build only the three tabs: Home / Smart / Mine**. The real app's bottom bar also has "Products" and "Store (incl. Double 11 promo slots)" — **none of them are to be built** (user, 2026-11-01: "You only need 'Home / Smart / Mine'; don't build the rest"). Same for promo banners.
+- **UI first at 1:1 fidelity, data mocked**; real Mijia backend integration (P9) does not start without a user ruling.
+- **Visuals must be highly consistent**: full-page gradient wallpapers, real product images/icon assets; **no** placeholder icons like emoji, letter abbreviations, or "geometric color blocks" (the user's critical original words: "The UI is so ugly — all the icons and assets").
+- Target devices: phone first; tablet/foldable adaptive (breakpoints in PLAN.md §P2).
+- Single source of truth for visuals: `docs/design-baseline/README.md` + `docs/design-baseline/shots/` (8 real-device screenshots). Where they conflict with statistics from the old APK, the design baseline wins.
 
-### 15.2 操作红线（最高优先级 · 违反即后果自负）
+### 15.2 Operational Red Lines (Highest Priority · Violate at Your Own Risk)
 
-1. **AI 只能操作虚拟机这个"外壳"**：启动/前置窗口/截图/安装、卸载、启动 ability 均允许。
-2. **禁止操控模拟器内任何 App 的界面内容**：不得点击、滑动、输入、唤起菜单，包括我们自己装的 App 与系统 App。验证方式只有「截图 + 交用户手动操作」。
-3. `refs/` 只读（§一）：不 symlink、不 import、不写入；参考代码要用先复制到工作路径。
+1. **The AI may only operate the VM's "shell"**: launching/foregrounding windows, screenshots, installing, uninstalling, and launching abilities are all allowed.
+2. **Do not operate the UI content of any app inside the emulator**: no clicking, swiping, typing, or opening menus — including our own installed apps and system apps. The only verification method is "screenshot + have the user operate manually".
+3. `refs/` is read-only (§1): no symlink, no import, no writes; copy reference code to a work path before using it.
 
-### 15.3 技术栈与工具链（锁定）
+### 15.3 Tech Stack & Toolchain (Locked)
 
-| 项 | 值 |
+| Item | Value |
 |---|---|
-| 语言 / 框架 | ArkTS + ArkUI（Stage 模型），API 26 |
+| Language / framework | ArkTS + ArkUI (Stage model), API 26 |
 | bundleName | `com.mijia.harmony` |
-| 工具链 | Command Line Tools 26.0.0.865 / SDK 26.0.0 / hvigor 6.26.9 |
-| 编译环境变量 | `JAVA_HOME=/mydata/java/current`、`DEVECO_SDK_HOME=<tools>/sdk`、`DEVECO_NODE_HOME=/root/.nvm/versions/node/v24.22.1` |
-| 构建 | `hvigorw assembleHap` → `entry/build/default/outputs/default/entry-default-unsigned.hap` |
-| 安装/启动 | `hdc install -r <signed.hap>`；`hdc shell aa start -a EntryAbility -b com.mijia.harmony`；调试页 `--ps page gallery` |
+| Toolchain | Command Line Tools 26.0.0.865 / SDK 26.0.0 / hvigor 6.26.9 |
+| Build environment variables | `JAVA_HOME=/mydata/java/current`, `DEVECO_SDK_HOME=<tools>/sdk`, `DEVECO_NODE_HOME=/root/.nvm/versions/node/v24.22.1` |
+| Build | `hvigorw assembleHap` → `entry/build/default/outputs/default/entry-default-unsigned.hap` |
+| Install/launch | `hdc install -r <signed.hap>`; `hdc shell aa start -a EntryAbility -b com.mijia.harmony`; debug page `--ps page gallery` |
 
-### 15.4 目录结构与写入域
+### 15.4 Directory Structure & Write Scopes
 
 ```
 xiaomi_home_ohos/
 ├─ entry/src/main/ets/
-│  ├─ entryability/        # 应用入口
-│  ├─ pages/               # Index（三 tab 容器）、DebugGallery（组件走查页）
+│  ├─ entryability/        # app entry
+│  ├─ pages/               # Index (three-tab container), DebugGallery (component walkthrough page)
 │  ├─ views/               # HomeView / SmartView / MineView
-│  ├─ components/          # TabBar / DeviceCard / 通用组件
-│  ├─ theme/               # colors / dimens / typography（设计令牌唯一来源）
-│  ├─ model/               # 类型定义
-│  ├─ data/                # mock 数据
-│  └─ debug/               # 走查数据
-├─ docs/recon/             # APK 逆向取证报告（只增不改历史结论）
-├─ docs/design-baseline/   # 真机截图设计基线（唯一视觉事实源）
-├─ tasks/T-XXX.md          # 任务单
-├─ logs/                   # 裁决日志（决策 D-XXX）
-├─ refs/                   # 只读：apk + 参考仓库（已 gitignore）
-├─ tools/                  # 工具链与 .tmp/ 临时产物（.tmp 不纳版本控制）
-└─ PLAN.md                 # 阶段计划（P0–P9）
+│  ├─ components/          # TabBar / DeviceCard / common components
+│  ├─ theme/               # colors / dimens / typography (single source of design tokens)
+│  ├─ model/               # type definitions
+│  ├─ data/                # mock data
+│  └─ debug/               # walkthrough data
+├─ docs/recon/             # APK reverse-engineering forensics reports (append-only; historical conclusions not rewritten)
+├─ docs/design-baseline/   # real-device screenshot design baseline (single source of visual truth)
+├─ tasks/T-XXX.md          # task tickets
+├─ logs/                   # decision log (decisions D-XXX)
+├─ refs/                   # read-only: apk + reference repos (gitignored)
+├─ tools/                  # toolchain and .tmp/ temp artifacts (.tmp not under version control)
+└─ PLAN.md                 # phase plan (P0–P9)
 ```
 
-并行任务必须**写入域互斥**：同一文件同一时间只允许一个智能体修改。
+Parallel tasks must have **mutually exclusive write scopes**: only one agent may modify a given file at a time.
 
-### 15.5 硬性规则（违反即任务失败）
+### 15.5 Hard Rules (Violation = Task Failure)
 
-1. **一切派发落盘任务单**（`tasks/T-XXX.md`）：含任务ID、角色、状态、依赖、写入域、验收标准、上下文、输出。跨会话唯一事实源。
-2. **每次提交必须携带任务ID**：`type(scope): 简述 [T-XXX]`；提交前 `git status`/`git diff` 自查范围，禁止提交 `refs/`、`tools/.tmp/`、密钥。
-3. **方向性决策写裁决日志**：`logs/YYYY-MM-DD-decision-log.md`，编号 `D-XXX`，写明背景 / 选项 / 结论 / 依据（用户原话必须原文引用）。
-4. **阶段闸门**：每完成一个阶段（PLAN.md 的 P0–P9）**必须交用户测试并等待结论**，不得自行进入下一阶段。
-5. **单一真相**：页面/组件/规范一律以 PLAN.md + docs 为准，禁止在代码里另立一套隐性约定。
-6. **禁止静默失败**：异常必须记录或抛出；UI 上不可出现空白无提示。
-7. **不基于未验证假设编码**：API/属性/资源名先在 SDK 或现有代码里搜到再写；不确定就查 `docs/recon/` 或问用户。
-8. **单文件 ≤ 300 行**；超出拆子组件（已有 DebugGallery/HomeView 等按此执行）。
-9. **不做范围外重构**：改动严格限定在任务单写入域内。
-10. **临时文件一律放 `tools/.tmp/`**，任务结束删除；不堆在仓库根目录。
-11. **一个任务一个分支**（用户 m07920 指令）：开工先 `git switch -c feature/T-0XX-<slug>`，构建 + 截图验证通过后合回 `main` 并删除该分支；禁止长期分支、禁止直接在 main 上堆未验证改动。
+1. **Every dispatch is written to disk as a task ticket** (`tasks/T-XXX.md`): including task ID, role, status, dependencies, write scope, acceptance criteria, context, and output. The single source of truth across sessions.
+2. **Every commit must carry a task ID**: `type(scope): brief description [T-XXX]`; self-check scope with `git status`/`git diff` before committing; do not commit `refs/`, `tools/.tmp/`, or secrets.
+3. **Directional decisions go in the decision log**: `logs/YYYY-MM-DD-decision-log.md`, numbered `D-XXX`, stating background / options / conclusion / rationale (the user's original words must be quoted verbatim).
+4. **Phase gates**: after completing each phase (PLAN.md's P0–P9), you **must hand it to the user for testing and wait for the verdict**; do not move to the next phase on your own.
+5. **Single source of truth**: pages/components/standards all follow PLAN.md + docs; do not establish a separate set of implicit conventions in code.
+6. **No silent failures**: exceptions must be logged or thrown; the UI must not show blank areas with no explanation.
+7. **Do not code on unverified assumptions**: find API/property/resource names in the SDK or existing code before writing them; if unsure, check `docs/recon/` or ask the user.
+8. **A single file ≤ 300 lines**; split into sub-components when exceeded (existing DebugGallery/HomeView, etc. already follow this).
+9. **No out-of-scope refactoring**: changes strictly limited to the task ticket's write scope.
+10. **Temporary files always go in `tools/.tmp/`**, deleted when the task ends; do not pile them in the repository root.
+11. **One task, one branch** (user m07920's instruction): start with `git switch -c feature/T-0XX-<slug>`, and after build + screenshot verification passes, merge back into `main` and delete the branch; no long-lived branches, no piling unverified changes directly on main.
 
-12. **有现成实现就不许试（用户 2026-11-03 原话：「有现成的东西不用，非要浪费token去试？写入agent.md，有现成的东西就不允许试」）**：
-    动协议/接口/算法之前，**先读 `refs/projects/` 里的官方参考实现**（见 §15.9），按它写；
-    只有在参考实现里确实没有、且已记录「查过哪些文件、为什么用不上」之后，才允许自己试探。
-    **检索清单见 §15.9**（五个目录，含 HarmonyOS ArkTS 的 `hm_mijia` / `MiHome-Client`——登录、二次验证收尾、扫码登录都有现成实现）。
-    违反过：T-186 做过整套签名逆推（SHA1/HMAC/RC4 三版全试），而 `refs/projects/ha_xiaomi_home` 里
-    早就写明云端只用 OAuth2 + `Authorization: Bearer`，根本没有 ssecurity 签名。
+12. **If a ready-made implementation exists, do not experiment** (user's original words, 2026-11-03: "There's something ready-made and you don't use it — do you insist on wasting tokens to try? Write it into agent.md: if there's a ready-made thing, trying is not allowed"):
+    Before touching a protocol/interface/algorithm, **first read the official reference implementations in `refs/projects/`** (see §15.9) and write according to them;
+    only after confirming the reference implementation truly lacks it, and having recorded "which files were checked and why they don't apply", may you experiment on your own.
+    **See §15.9 for the search checklist** (five directories, including the HarmonyOS ArkTS `hm_mijia` / `MiHome-Client` — login, second-verification wrap-up, and QR-code login all have ready-made implementations).
+    Violated before: T-186 did a whole signature reverse-engineering exercise (tried all three SHA1/HMAC/RC4 versions), while `refs/projects/ha_xiaomi_home`
+    had long stated that the cloud only uses OAuth2 + `Authorization: ***` + ssecurity signing.
 
-### 15.6 交付节奏（覆盖通用条款）
+### 15.6 Delivery Cadence (Overrides the General Clauses)
 
-- 用户 2026-11-01 指令：**每完成一阶段必须交用户测试**；阶段内 AI 自测（编译 + 安装 + 截图自查）不可省，但**不得把测试责任推给用户后声称完成**。
-- 通用条款 §四（Chrome MCP 自测）对本项目**不适用**——本项目是原生 App，替代方案为：编译通过 → 安装到模拟器 → 启动 → **截图**（`import -window`）→ 与 `docs/design-baseline/shots/` 对照。
-- 通用条款 §2.4（防同源验证）、§3.5（验收闭环）在阶段闸门处仍适用：关键视觉与交互由用户终审。
+- User instruction of 2026-11-01: **every completed phase must be handed to the user for testing**; in-phase AI self-testing (compile + install + screenshot self-check) is not optional, but **do not push the testing responsibility onto the user and then claim completion**.
+- General clause §4 (Chrome MCP self-testing) **does not apply** to this project — it is a native app; the substitute is: compile passes → install into the emulator → launch → **screenshot** (`import -window`) → compare against `docs/design-baseline/shots/`.
+- General clauses §2.4 (same-source verification) and §3.5 (acceptance closed loop) still apply at phase gates: critical visuals and interactions get the user's final review.
 
-### 15.7 已沉淀的工具链坑（必须遵守）
+### 15.7 Recorded Toolchain Pitfalls (Must Follow)
 
-> **正文全集见 `docs/agents/pitfalls.md`（动手改代码前必读；每条末尾的 `T-0XX` 可回查任务单；行数不在此写死，以文件为准）。**
-> 这里只留最高频、最易踩的 15 条：
+> **The full set is in `docs/agents/pitfalls.md` (required reading before changing code; the `T-0XX` at the end of each entry can be traced back to its task ticket; line counts are not hardcoded here — the file is authoritative).**
+> Only the 15 most frequent and most easily-hit pitfalls are kept here:
 
-- **所有 dimens 都是「实测回填值」，不是设计稿值**：`.height()`/`.width()`/`.lineHeight()`/`margin` 在 ArkUI 里普遍膨胀 3–10dp，含 Text 的 Row/按钮按「目标 −4」起估再实测；改之前先复测，别按 APK 的 dp 直写。
-- **`Image` 的渲染框是请求值的 1.0755 倍**（SVG/PNG 都一样，padding 也一起放大）：按设计稿写死宽高前先除 1.0755 再实测；位图墨迹也可能大于画布（按墨迹回填，不按画布）。
-- **图标一律走 `resources/base/media/*.svg` + `Image`**；`Path().commands()` 只画最后一个子路径、`Shape.viewPort` 会二次缩放，禁止用。墨迹偏移用 `.offset()` 补偿，补偿值固化成 `*_DX/*_DY`。
-- **含两行以上 Text 的固定高容器会被撑高**：单/双/三行卡分别实测（70.1 / 139.8 / 209.9 那类），补丁一律「实测 − 目标」等量下修，一轮收敛。
-- **`Divider().strokeWidth(0.33)` 实测渲染成 1.3–2.2dp 灰带**；APK 里本来没有分割线的列表就干脆不画 Divider。
-- **改 `theme/dimens-*.ets` 前先 `grep` 类名与键名是否已被占用**（`dimens-secondary` 里有多个同名 `TITLE_TOP` 类，按行号定位；T-038 曾整文件覆盖掉 T-019 的 `VoiceSize` 导致 33 条编译错误）。补丁脚本 `rep()` 之后**必须立刻写盘**并打印计数。
-- **自定义组件成员名不能撞内建名**：`size`/`enabled`/`width`/`height`/`padding`/`margin`/`dragPreview`/`valueOf`/`accessibilityText` 都会报 `10505001 ... not assignable to the same property in base type`。
-- **`ForEach` 的 key 必须编码「内容身份 + 变化维度」**（宽度/筛选/选中态），否则集合变化时 ArkUI 复用旧子树导致缺项或不重绘（T-030/T-039）。
-- **`@State` 数组内部改写不触发刷新**：必须 `this.arr = next.slice()` 整体重赋值。
-- **`build()` 里组件链末尾不能带逗号**（报 `10605071` + `10905204`，报错位置指向下一行，极易误判）；**模块级函数不能夹在 import 之间**（`10605150`）；新增条件弹窗时必须把原根容器闭合括号下移（`10505001` + `10905210` 的真因是括号位置）。
-- **量测方法**：白卡纵向带要挑「不被文字穿过」的列；圆角卡高度用 `x=25dp` 列；页底 `#F7F7F7` 与 `#F5F5F5` 的颜色容差收到 `≤1`，否则整条底栏会被并进卡片；弹窗类白卡要限定 `x∈60..340dp` 统计，别把 TabBar 算进来。
-- **没有 REF 截图的页面**按 APK dp/fp 原值实现 + 一次实测回填，只修偏差 ≥3dp 的项，残差 ≤2dp 停手；任务单必须写明「未做逐像素标定」。
-- **调试直达**：`tools/.tmp/p0-build/shot.sh route=xxx+query=yyy:名字`（`+` 连接多对参数）可在**不点击模拟器界面**的前提下验证带初值参数的状态；屏外态/空态/多选态用「临时改数据或加 `.backgroundColor('#FF00FF00')` 量盒子」，标 `// TEMP-MEASURE`，量完立刻复原重编，终版截图取复原后的构建。
-- **原生页与插件面板是两套规范**：原生页开关是品牌绿 `#0CCE94`、tab 无下划线不大写、`setTextSize(1, 20f)` 是 dp；插件面板是蓝 `#5894FB` 一套。动入口前先查 `docs/recon/apk-15-panel-rest.md` 的分派表（哪些是 RN 页、哪些是原生 Activity）。
-- **单文件 ≤300 行**：先撞的通常是 `theme/colors.ets` 与 `pages/Index.ets`，按「一个页面的配色类整体搬走 / 覆盖层抽成 `RootOverlays`+`PanelOverlays`」拆分。
+- **All dimens are "measured backfill values", not design-spec values**: `.height()`/`.width()`/`.lineHeight()`/`margin` generally inflate by 3–10dp in ArkUI — for Rows/buttons containing Text, start estimating at "target − 4" and then measure; re-measure before changing, and do not write the APK's dp values straight in.
+- **An `Image`'s rendered box is 1.0755× the requested value** (same for SVG/PNG; padding is scaled up too): before hardcoding width/height from the design spec, divide by 1.0755 and then measure; bitmap ink may also exceed the canvas (backfill from the ink, not the canvas).
+- **Icons always go through `resources/base/media/*.svg` + `Image`**; `Path().commands()` only draws the last subpath and `Shape.viewPort` rescales a second time — do not use them. Compensate ink offsets with `.offset()`, and freeze the compensation values as `*_DX/*_DY`.
+- **Fixed-height containers with two or more lines of Text get stretched taller**: measure single/double/triple-line cards separately (the 70.1 / 139.8 / 209.9 kind); patches always adjust by exactly "measured − target", converging in one round.
+- **`Divider().strokeWidth(0.33)` actually renders as a 1.3–2.2dp gray band**; for lists that have no divider in the APK, simply do not draw a Divider.
+- **Before changing `theme/dimens-*.ets`, first `grep` whether the class name and key name are already taken** (there are multiple same-named `TITLE_TOP` entries in `dimens-secondary`; locate by line number; T-038 once overwrote the whole file and wiped T-019's `VoiceSize`, causing 33 compile errors). After a patch script's `rep()`, **write to disk immediately** and print the count.
+- **Custom component member names must not collide with built-in names**: `size`/`enabled`/`width`/`height`/`padding`/`margin`/`dragPreview`/`valueOf`/`accessibilityText` all report `10505001 ... not assignable to the same property in base type`.
+- **A `ForEach` key must encode "content identity + change dimensions"** (width/filter/selection state), otherwise ArkUI reuses the old subtree when the collection changes, causing missing items or no repaint (T-030/T-039).
+- **In-place mutation of a `@State` array does not trigger a refresh**: you must reassign the whole array with `this.arr = next.slice()`.
+- **No trailing comma at the end of a component chain inside `build()`** (reports `10605071` + `10905204`; the error position points to the next line, very easy to misdiagnose); **module-level functions must not sit between imports** (`10605150`); when adding a conditional dialog, you must move the original root container's closing bracket down (the real cause of `10505001` + `10905210` is bracket position).
+- **Measurement method**: for white-card vertical bands, pick columns "not crossed by text"; for rounded-card heights use the `x=25dp` column; tighten the color tolerance between the page-bottom `#F7F7F7` and `#F5F5F5` to `≤1`, otherwise the whole bottom bar gets merged into the card; for dialog-type white cards, restrict statistics to `x∈60..340dp` and do not count the TabBar.
+- **Pages without REF screenshots**: implement at the APK's original dp/fp values + one round of measured backfill; only fix deviations ≥3dp, stop when the residual is ≤2dp; the task ticket must state "no pixel-level calibration done".
+- **Debug direct access**: `tools/.tmp/p0-build/shot.sh route=xxx+query=yyy:name` (`+` joins multiple parameter pairs) lets you verify states with initial-value parameters **without clicking the emulator UI**; for off-screen/empty/multi-select states, use "temporarily change data or add `.backgroundColor('#FF00FF00')` to measure the box", mark it `// TEMP-MEASURE`, restore and rebuild immediately after measuring, and take the final screenshots from the restored build.
+- **Native pages and plugin panels follow two different standards**: native-page switches are brand green `#0CCE94`, tabs have no underline and are not capitalized, `setTextSize(1, 20f)` is dp; plugin panels are a blue `#5894FB` set. Before touching an entry point, check the dispatch table in `docs/recon/apk-15-panel-rest.md` (which are RN pages and which are native Activities).
+- **A single file ≤ 300 lines**: the first to hit the limit are usually `theme/colors.ets` and `pages/Index.ets`; split by "moving a whole page's color classes out / extracting overlays into `RootOverlays`+`PanelOverlays`".
 
-### 15.8 任务索引（唯一进度源）
+### 15.8 Task Index (Single Source of Progress)
 
-> **任务索引全文 → `docs/agents/task-index.md`**（T-003 起全部任务，按 ID 追加；2026-11-02 因 AGENTS.md 体积超预算从本章迁出）。
-> 本章只留「最近任务」与阶段进度。新增任务：在 `docs/agents/task-index.md` 末尾追加一行，并在这里同步「最近任务」。
+> **Full task index → `docs/agents/task-index.md`** (all tasks from T-003 on, appended by ID; moved out of this chapter on 2026-11-02 because AGENTS.md exceeded its size budget).
+> This chapter keeps only "recent tasks" and phase progress. To add a task: append one line at the end of `docs/agents/task-index.md` and sync the "recent tasks" list here.
 
-最近任务（滚动保留最近若干条；更早的 T-086 ~ T-289 见 `docs/agents/task-index.md`，含 P8/P9 数据面全部结论）：
-- **T-296** AGENTS 体积治理 **60483 → 45027 B**（75 条 bullet 迁 `task-index`、进度压 8 条要点、新增早期裁决索引 D-015~D-029 防丢号）
-- **T-297** 场景编辑页接 `GetSceneInfo` 展示云端真实条件/动作（`data/cloud-scene-detail.ets`；云端空则保留既有行，失败只写小字）
-- **T-298** **全路由回归扫**（21 浅 + 8 暗，冷启动 8s + 按 pid 过滤 E/F + 过滤器自检）→ `tools/.tmp/regression-2026-11-04.md`，**12 项缺陷 D-1~D-12** + 观察项 D-13/D-14；无白屏、`JsError` 全进程 0
-- **T-299 / T-300 / T-301** 回归修复 8 项已修：D-1 通知空态、D-5 pill、D-2 导航编辑种子、D-3 设备数、D-7 房间名兜底、D-8 扫码壳叠字、D-9 昵称占位（**「一一」是真昵称，误判已纠正**）、D-6 头像兜底；**D-10 判定非缺陷关闭**
-- **T-302 / T-303** 回归修复进行中：D-4 家庭设置房间数/家人来源 + D-14 终端设备演示数据；D-12 暗色产品图白块 + D-13 面板 8s 观察项
-- **T-304** 第二十五轮文档同步（pitfalls 100–102 + 索引 + 本轮 + **D-041** 缺陷优先级口径）— done
-- **T-305 / T-308** 未登录与宽屏验证改用**只读钩子**（`--ps query guest=1` → `session-guard.hasSession()`；`ResponsivePage.forceWidth`），**不清数据**（清了丢登录态且 AI 无法自行重登）；顺带纠正「`--ps width` 只改首页网格列数、不改窗口宽度」（pitfalls 105）
-- **T-306 / T-309** 面板只读属性 11 → 18（后扩 21）+ 状态行组件；**spec `unit` 是枚举串**（`celsius`/`watt`/`none`）须映射符号、`none` 不显示，**行名内置中文优先**（spec `description` 是英文，T-306 按 description 优先被真机打回，T-309 反转）（pitfalls 103）
-- **T-307** 冷启动请求去重 `data/cloud-perf.ets` `signedOnce`（uri+body 合并 + 8s 成功复用）→ 签名请求 **8 → 2（−75%）**、房间到齐 −19%；`resetHomeCache`/`resetRoomsCache` 必须同步 `resetSharedCache()`（pitfalls 104）
-- **T-309** 附带修 **G1**（通知页未登录静默空态：预取成功才 `markMessagesLoaded()` + 首挂载强制拉一次）与 **G2**（家庭管理错误态/空态互斥）
-- **T-312** 第二十六轮文档同步（pitfalls 103–105 + 索引 + handoff 傍晚批次二 + 裁决沿用 D-036~D-041）— done
-- **T-310** 首启隐私同意页与地区选择（`data/privacy.ets` + `pages/PrivacyPage.ets`，**纯本地不发请求**；`--ps query privacy=1/0`；已同意路径渲染树逐节点等价、数据链零影响）— done
-- **T-311 / T-313** 天气接真：取证 `POST /smh/get_home_env_data`（`apk-50`，实测 200 拿到 16°/雾/南京）→ `data/cloud-env.ets` + `components/HomeWeather.ets`（首帧 `-- °`、网络图优先 `ic_sun` 兜底、不可见即停轮询）；真机三轮修复后顶栏显示 **18°/多云/苏州**（pitfalls 106 双重 `data=` 400、107 少钻一层、108 pollSec 当重试间隔）
-- **T-314** 弱网/离线统一降级（`--ps query netfail=1` / `netdelay=<ms>` 只读钩子 + 统一 10s 超时 + 五页人话失败文案与重试）— 进行中
-- **T-315** 第二十七轮文档同步（pitfalls 106–108 + 索引 + handoff 夜间批次 + 裁决沿用 D-036~D-041）— done
-- **T-320 ~ T-339 · 用户 17 条缺陷清单（2026-11-04 21:35，`tasks/T-320-backlog.md`）逐条修**：通知空列表走 `typelist`（T-320）／返回与设置图标（T-321）／添加设备页权限+真图+扫码页按 `az4`/`az5` 重写并清除自造字样（T-322/T-339）／顶栏单一来源（T-323）／返回改上一层（T-324）／页面转场与 tab 淡入（T-337）／天气图标取 `front_icon_*`（T-335）／耗材胶囊可点+半屏 sheet（T-327/T-339）／排序接云端+副标题真值（T-328）／去 10 秒节流并写后回读（T-330）／图标改云端来源（T-331/T-336）／**幽灵设备**改吃真值域（T-333）／智能页下线「探索」（T-334）／手动控制页绿钮执行+卡面进编辑（T-338）／首页卡几何与图框按原图回填（T-339）。**逐条一行一任务见 `task-index.md` 的 T-320~T-349**
-- **T-341 ~ T-347 · 设备详情「像小程序」的替代路线（D-042 / D-043）**：原版是 RN bundle 运行时 ⇒ 改 **miot-spec 驱动渲染**；T-341 取证发现 APK 自带 `assets/cardControl` 控件配置（15 种 `cardType` / 187 点归 6 类控件）；T-342 dump 13 台真机 spec（**10/13 可用 6 类拼出、3 台无可用 instance**）；T-343 接线 + 按原版 `control_tiny_layout` **白名单**重建面板行、无 spec 落 img11 四行兜底页；T-344 单位换算收敛 `panel-units`；T-345/T-346 属性中文名落表（13 条插件 i18n + 24 条自维护）；T-347 枚举中文化与离线提示去重
-- **T-348 / T-349**：「我的」设备数与首页对齐 + 清 pill 死代码 + 头像键名诊断（T-348）；首页两处「疑似缺陷」复核 **closed：不是缺陷**（T-349，同时产出首页视觉基线量尺）
+Recent tasks (rolling; keep the latest few; earlier T-086 ~ T-289 are in `docs/agents/task-index.md`, including all P8/P9 data-plane conclusions):
+- **T-296** AGENTS.md size trimming **60483 → 45027 B** (75 bullets migrated to `task-index`, progress compressed to 8 key points, added an early decision index D-015~D-029 to prevent losing numbers)
+- **T-297** Scene edit page wired to `GetSceneInfo` to show real cloud conditions/actions (`data/cloud-scene-detail.ets`; if the cloud returns empty, keep existing rows; on failure, write only a small note)
+- **T-298** **Full-route regression scan** (21 light + 8 dark, cold start 8s + per-pid E/F filtering + filter self-check) → `tools/.tmp/regression-2026-11-04.md`, **12 defects D-1~D-12** + observations D-13/D-14; no white screens, `JsError` 0 across all processes
+- **T-299 / T-300 / T-301** Regression fixes, 8 items fixed: D-1 notification empty state, D-5 pill, D-2 navigation edit seed, D-3 device count, D-7 room-name fallback, D-8 scan shell overlapping text, D-9 nickname placeholder (**"Yiyi" is a real nickname — misjudgment corrected**), D-6 avatar fallback; **D-10 judged not-a-defect and closed**
+- **T-302 / T-303** Regression fixes in progress: D-4 home-settings room count/family-member source + D-14 terminal-device demo data; D-12 dark-mode product-image white blocks + D-13 panel 8s observation item
+- **T-304** 25th-round documentation sync (pitfalls 100–102 + index + this round + **D-041** defect-priority criteria) — done
+- **T-305 / T-308** Logged-out and wide-screen verification switched to **read-only hooks** (`--ps query guest=1` → `session-guard.hasSession()`; `ResponsivePage.forceWidth`), **without clearing data** (clearing loses the login state and the AI can't re-login on its own); also corrected the note that "`--ps width` only changes the home grid column count, not the window width" (pitfalls 105)
+- **T-306 / T-309** Panel read-only properties 11 → 18 (later expanded to 21) + status-row component; **the spec `unit` is an enum string** (`celsius`/`watt`/`none`) that must be mapped to symbols, `none` shows nothing, **built-in Chinese row names take priority** (the spec `description` is in English; T-306 prioritized description and was rejected on the real device, T-309 reversed it) (pitfalls 103)
+- **T-307** Cold-start request deduplication `data/cloud-perf.ets` `signedOnce` (uri+body merging + 8s success reuse) → signed requests **8 → 2 (−75%)**, time-to-all-rooms −19%; `resetHomeCache`/`resetRoomsCache` must also call `resetSharedCache()` in sync (pitfalls 104)
+- **T-309** Also fixed **G1** (notification page silent empty state when logged out: only `markMessagesLoaded()` after a successful prefetch + force one fetch on first mount) and **G2** (home-management error state / empty state mutually exclusive)
+- **T-312** 26th-round documentation sync (pitfalls 103–105 + index + handoff evening batch 2 + rulings carried over D-036~D-041) — done
+- **T-310** First-launch privacy consent page and region selection (`data/privacy.ets` + `pages/PrivacyPage.ets`, **purely local, no requests**; `--ps query privacy=1/0`; the already-consented path's render tree is node-for-node equivalent, zero impact on the data chain) — done
+- **T-311 / T-313** Weather wired to real data: forensics on `POST /smh/get_home_env_data` (`apk-50`; measured 200 returning 16°/fog/Nanjing) → `data/cloud-env.ets` + `components/HomeWeather.ets` (first frame shows `-- °`, network image preferred with `ic_sun` fallback, polling stops when not visible); after three rounds of fixes on the real device, the top bar shows **18°/cloudy/Suzhou** (pitfalls 106 double `data=` 400, 107 one level short in drilling, 108 pollSec treated as the retry interval)
+- **T-314** Unified weak-network/offline degradation (`--ps query netfail=1` / `netdelay=<ms>` read-only hooks + unified 10s timeout + plain-language failure messages and retries on five pages) — in progress
+- **T-315** 27th-round documentation sync (pitfalls 106–108 + index + handoff night batch + rulings carried over D-036~D-041) — done
+- **T-320 ~ T-339 · User's 17-item defect list (2026-11-04 21:35, `tasks/T-320-backlog.md`) fixed item by item**: notification empty list goes through `typelist` (T-320) / back & settings icons (T-321) / add-device page permissions + real images + scan page rewritten per `az4`/`az5` with self-invented wording removed (T-322/T-339) / top bar single source (T-323) / back now goes to the previous level (T-324) / page transitions & tab fade-in (T-337) / weather icons use `front_icon_*` (T-335) / consumables capsule clickable + half-screen sheet (T-327/T-339) / sorting wired to the cloud + real subtitle values (T-328) / removed the 10-second throttle and added read-after-write (T-330) / icons switched to cloud sources (T-331/T-336) / **ghost devices** now read from the real value domain (T-333) / Smart page retires "Explore" (T-334) / manual control page: green button executes + card face enters editing (T-338) / home card geometry & image frames backfilled from the original images (T-339). **One line per item, one task each — see T-320~T-349 in `task-index.md`**
+- **T-341 ~ T-347 · Device-detail "mini-program-like" alternative route (D-042 / D-043)**: the original runs an RN bundle ⇒ switched to **miot-spec-driven rendering**; T-341 forensics found the APK ships with `assets/cardControl` control configs (15 `cardType` kinds / 187 points collapsed into 6 control types); T-342 dumped specs from 13 real devices (**10/13 assemblable from the 6 types; 3 devices have no usable instance**); T-343 wiring + panel rows rebuilt per the original `control_tiny_layout` **whitelist**, no-spec devices fall back to the img11 four-row page; T-344 unit conversion converged into `panel-units`; T-345/T-346 property Chinese names entered into the table (13 plugin i18n entries + 24 self-maintained); T-347 enum Chinese localization and offline-notice dedup
+- **T-348 / T-349**: "Mine" device count aligned with the home page + dead pill code removed + avatar key-name diagnostics (T-348); two "suspected defects" on the home page rechecked, **closed: not defects** (T-349, also produced the home-page visual baseline measurements)
 
-阶段进度以 `PLAN.md` 勾选状态为准。
+Phase progress is authoritative in `PLAN.md`'s checkbox state.
 
-- **P0 完成；P2 / P3 / P4 / P5 / P7 / P8 进行中**：三 tab 1:1（动效层 T-066、列表项进出场 T-086、暗色三档 T-112、P9 数据面 T-159~T-168）、P4 面板七品类 + 二级页（T-026~T-041）、P7「我的」22 个二级页、P6 家庭管理与房间增删/壁纸（T-044/T-060/T-075/T-079/T-081）、P5 筛选弹窗（T-046）；逐条见 `docs/agents/task-index.md`。
-- **数据面打通（2026-11-03）**：登录 → 权威 `ssecurity`/`serviceToken` → `api.mijia.tech` 签名 200（`docs/recon/apk-39` §12）。账号云端实况 = **1 设备 / 0 房间 / 0 场景 / 0 日志**。
-- **早期裁决索引（D-015 ~ D-029，明细见 `logs/2026-11-01-decision-log.md`）**：**D-015** 房间增删入口显式显示（真机把它 `setVisibility(8)`）、**D-016** 暗色暂缓（后被用户 m01752 解除）、**D-017** 房间壁纸 mock 口径、**D-018** 面板折叠为二值切换无过渡动画、**D-019** 第八轮文档同步、**D-020** 智能页无排序入口（不做）、**D-021** 家庭邀请面板为页内覆盖层、**D-022**/**D-023** 场景条件参数化取 B 档切片、**D-029** 并单提交口径。
-- **裁决链**：**D-030** 数据源口径（演示数据优先 vs 诚实空态）→ **D-031** 定 **A（诚实空态）**（任务单原写 D-017，撞号已顺延）；**D-032** 多账号 + 切换账号；**D-033** 原生登录为唯一入口；**D-034** 本地会话恢复。
-- **真实控制（2026-11-04 三批）**：属性只读 → **插座4 单点写（D-036，其余设备只读）**；场景执行 `NewRunScene`；房间读写闭环与设备移房（**D-038**）；家庭写与设备排序 `did_order`；探索页真实推荐流 + 分类下钻；消息未读/全部已读；真扫码（`@kit.ScanKit`，**D-039**）。
-- **默认关闭的写**：场景改名/排序（**D-037**）；家庭删除与场景写双默认关闭（**D-040**）。**不做**：设备定时（云端无接口）、房间删除、设备共享、固件 OTA、灯组、设备日志。
-- **待用户裁决 5 项**：写范围是否扩大 / 房间删除 / 场景改名排序是否默认开 / 场景编辑是否存云端 / **暗色 H5 整页白底（D-11）**（明细与放开方式见 `docs/handoff/2026-11-01-handoff.md` §六「A-裁决」）。
-- **实测基线**：插座4 `did=530770896`、`model=chuangmi.plug.212a01`、房间=客厅；首屏批量读 `asked=8 okItems=6`。
+- **P0 done; P2 / P3 / P4 / P5 / P7 / P8 in progress**: three tabs 1:1 (animation layer T-066, list item enter/exit T-086, dark-mode three tiers T-112, P9 data plane T-159~T-168), P4 panels for seven categories + secondary pages (T-026~T-041), P7 "Mine" 22 secondary pages, P6 home management & room add/remove/wallpaper (T-044/T-060/T-075/T-079/T-081), P5 filter dialog (T-046); item by item, see `docs/agents/task-index.md`.
+- **Data plane connected (2026-11-03)**: login → authoritative `ssecurity`/`serviceToken` → `api.mijia.tech` signed requests returning 200 (`docs/recon/apk-39` §12). The account's real cloud state = **1 device / 0 rooms / 0 scenes / 0 logs**.
+- **Early decision index (D-015 ~ D-029, details in `logs/2026-11-01-decision-log.md`)**: **D-015** room add/remove entry shown explicitly (the real device had it `setVisibility(8)`), **D-016** dark mode deferred (later lifted by user m01752), **D-017** room wallpaper mock policy, **D-018** panel collapse as a binary toggle with no transition animation, **D-019** 8th-round documentation sync, **D-020** Smart page has no sort entry (not built), **D-021** home invite panel is an in-page overlay, **D-022**/**D-023** scene-condition parameterization takes the B-tier slice, **D-029** combined-commit policy.
+- **Decision chain**: **D-030** data-source policy (demo data first vs. honest empty state) → **D-031** settled on **A (honest empty state)** (the ticket originally wrote D-017; the number collision was re-sequenced); **D-032** multi-account + account switching; **D-033** native login is the only entry; **D-034** local session restoration.
+- **Real control (2026-11-04, three batches)**: properties read-only → **Plug 4 single-point write (D-036; other devices read-only)**; scene execution via `NewRunScene`; room read/write closed loop & device room moves (**D-038**); home writes & device ordering via `did_order`; Explore page real recommendation feed + category drill-down; message unread / mark-all-read; real QR scanning (`@kit.ScanKit`, **D-039**).
+- **Writes off by default**: scene rename/sort (**D-037**); home deletion and scene writes both off by default (**D-040**). **Not built**: device timers (no cloud API), room deletion, device sharing, firmware OTA, light groups, device logs.
+- **5 items awaiting user ruling**: whether to expand the write scope / room deletion / whether scene rename & sort default to on / whether scene edits are stored in the cloud / **dark-mode H5 full-page white background (D-11)** (details and how to unlock them: `docs/handoff/2026-11-01-handoff.md` §6 "A-Rulings").
+- **Measured baseline**: Plug 4 (`did=530770896`, `model=chuangmi.plug.212a01`, room = Living Room); first-screen batch read `asked=8 okItems=6`.
 
-### 15.9 参考实现索引（`refs/projects/`，只读 · 动手前必查）
+### 15.9 Reference Implementation Index (`refs/projects/`, Read-Only · Must Check Before Coding)
 
-| 目录 | 是什么 | 能查到什么 | 许可 |
+| Directory | What it is | What you can find | License |
 |---|---|---|---|
-| `ha_xiaomi_home` | 小米官方 Home Assistant 集成（Python） | **云端全套**：OAuth2 客户端 `2882303761520251711`、`account.xiaomi.com/oauth2/authorize`、`ha.api.io.mi.com/app/v2/ha/oauth/get_token`、业务接口 `/app/v2/homeroom/gethome`、`/app/v2/home/device_list_page`、`/app/v2/miotspec/prop/get|set`、`/app/v2/miotspec/action`；请求头 `X-Client-BizId: haapi`、`Authorization: Bearer<token>`、`X-Client-AppId`；MQTT `ha.mqtt.io.mi.com`；以及 MIoT spec 解析与实体映射 | 小米非商用许可（只读学协议） |
-| `mihome-windows` | 米家 Windows 客户端 | 界面结构、SIUI 控件、部分协议封装 | 未核对 |
-| `miot-plugin-sdk` | 米家插件 SDK | 设备面板插件 API（`device.getPropertyValue` 之类）| 未核对 |
-| `hm_mijia` | **HarmonyOS ArkTS 原生米家客户端**（全真实协议） | **登录全链唯一范本**：`mjhm/entry/src/main/ets/service/MiCloud.ets:223-311` 三步握手、`:313-414` 二次验证后重放 auth2 取 **ssecurity（唯一正确来源）**、`:416-559` 收尾四方式（含 `identity/result/check` 的 `callback` 参数即 sts 签发地址，`:441-462`）、`:87` `mergeCookieFromWeb` 双向同步、`:1808` nonce 是 19 位 Long 须字符串提取；`pages/Login.ets:83-96` **三类回跳判定**、`:240-273` `onLoadIntercept` 三分支（result/check 放行+并行换票 / sts 放行一次后拦截 / `callbackLogin`+`/pass/callback` 拦截）；另有 `docs/米家逆向文档/米家云API协议逆向文档.md`（三步握手+AES/RC4+Cookie 结构+关键教训 7 条） | GPL-3.0（只读学协议） |
-| `MiHome-Client` | HarmonyOS ArkTS 米家客户端 | **纯 HTTP 扫码登录**（不依赖 WebView、不耗短信）：`entry/src/main/ets/oauth/MijiaQrLoginService.ets:118-137` `serviceLogin?_json=true&sid=mijia` 取 location query → `:55-85` 灌进 `longPolling/loginUrl`（`_qrsize=240`/`_hasLogo=false`/`_dc`）得 `{loginUrl,qr,lp}` → `:86-115` GET `lp` 取 `psecurity/ssecurity/passToken/userId/cUserId` + GET location 取 `serviceToken`；`cloud/MijiaApiClient.ets:63` 基址 `api.mijia.tech/app` | GPL-3.0（只读学协议） |
+| `ha_xiaomi_home` | Xiaomi's official Home Assistant integration (Python) | **The full cloud side**: OAuth2 client `2882303761520251711`, `account.xiaomi.com/oauth2/authorize`, `ha.api.io.mi.com/app/v2/ha/oauth/get_token`, business APIs `/app/v2/homeroom/gethome`, `/app/v2/home/device_list_page`, `/app/v2/miotspec/prop/get|set`, `/app/v2/miotspec/action`; request headers `X-Client-BizId: haapi`, `Authorization: Bearer...`, MQTT `ha.mqtt.io.mi.com`; plus MIoT spec parsing and entity mapping | Xiaomi non-commercial license (read-only to study the protocol) |
+| `mihome-windows` | Mijia Windows client | UI structure, SIUI controls, partial protocol wrappers | Not verified |
+| `miot-plugin-sdk` | Mijia plugin SDK | Device-panel plugin APIs (`device.getPropertyValue` and the like) | Not verified |
+| `hm_mijia` | **HarmonyOS ArkTS native Mijia client** (fully real protocol) | **The only model for the full login chain**: `mjhm/entry/src/main/ets/service/MiCloud.ets:223-311` three-step handshake, `:313-414` after second verification replay auth2 to obtain **ssecurity (the only correct source)**, `:416-559` four wrap-up methods (including the `callback` parameter of `identity/result/check`, i.e. the sts issuance address, `:441-462`), `:87` `mergeCookieFromWeb` two-way sync, `:1808` the nonce is a 19-digit Long and must be extracted as a string; `pages/Login.ets:83-96` **three-way redirect-back determination**, `:240-273` `onLoadIntercept` three branches (result/check pass through + parallel ticket exchange / sts passes once then intercepted / `callbackLogin`+`/pass/callback` intercepted); also `docs/米家逆向文档/米家云API协议逆向文档.md` (three-step handshake + AES/RC4 + Cookie structure + 7 key lessons) | GPL-3.0 (read-only to study the protocol) |
+| `MiHome-Client` | HarmonyOS ArkTS Mijia client | **Pure-HTTP QR login** (no WebView dependency, no SMS consumption): `entry/src/main/ets/oauth/MijiaQrLoginService.ets:118-137` `serviceLogin?_json=true&sid=mijia` take the location query → `:55-85` feed into `longPolling/loginUrl` (`_qrsize=240`/`_hasLogo=false`/`_dc`) to get `{loginUrl,qr,lp}` → `:86-115` GET `lp` to obtain `psecurity/ssecurity/passToken/userId/cUserId` + GET location to obtain `serviceToken`; `cloud/MijiaApiClient.ets:63` base URL `api.mijia.tech/app` | GPL-3.0 (read-only to study the protocol) |
 
-**用法**：先 `grep` 再写；协议一律以参考实现为准，与 `docs/recon` 的静态推定冲突时**以可运行的参考实现为准**，
-并把差异回写 recon。**许可证注意**：`ha_xiaomi_home` 为小米非商用许可、`hm_mijia`/`MiHome-Client` 为 GPL-3.0，**一律只可阅读学协议，不可复制代码进本仓库**。
+**Usage**: grep first, then write; protocols always follow the reference implementations; when they conflict with the static inferences in `docs/recon`, the runnable reference implementation wins,
+and write the differences back into recon. **License note**: `ha_xiaomi_home` is under Xiaomi's non-commercial license, `hm_mijia`/`MiHome-Client` are GPL-3.0 — **all may only be read to study the protocol; code must not be copied into this repo**.
 
-**硬规矩（用户 2026-11-03）**：**新写任何协议相关代码之前，先 `grep -r` 这几个参考目录**；`refs/` 缺失或没有同平台实现时，先 `git clone --depth 1 https://gh-proxy.com/https://github.com/<owner>/<repo>.git refs/projects/<name>` 补上再动手（用户指定用 `gh-proxy.com`）。
+**Hard rule (user, 2026-11-03)**: **before writing any protocol-related code, first `grep -r` these reference directories**; when `refs/` is missing or has no same-platform implementation, clone it first with `git clone --depth 1 https://gh-proxy.com/https://github.com/<owner>/<repo>.git refs/projects/<name>` to fill the gap, then start (the user specified `gh-proxy.com`).
 
-## 附：本次重构中针对 AI 问题的关键修改说明
+## Appendix: Key Changes in This Refactor Addressing AI Problems
 
-以下列出本次重构中，**直接针对 AI 多智能体协作常见问题**新增或强化的条款：
+Listed below are the clauses added or strengthened in this refactor that **directly target common AI multi-agent collaboration problems**:
 
-| AI 团队常见问题 | 文献依据 | 本文件对应条款 |
+| Common AI-team problem | Literature basis | Corresponding clause in this file |
 |---|---|---|
-| 53% 失败源于模型自身错误假设 | ASE 2025 论文 | §2.1 禁止基于未验证的假设编码 |
-| 智能体之间假设对方“知道”隐含信息 | Swarm 协作指南 | §2.1 跨智能体信息必须显式传递 |
-| 破坏性修改效应：改 bug 变重构 | Agentic-AI SDLC 研究 | §2.2 禁止架构漂移 |
-| 同源验证陷阱：同一模型产生一致幻觉 | Zenodo 研究 | §2.4 防止“同源验证”陷阱 |
-| 协调不一致导致任务失败 | SEMAP 论文 | §三 任务单制度 |
-| 跨会话上下文丢失 | GitHub Copilot 13 大陷阱 | §2.5 上下文管理 |
-| 智能体超出权限范围操作 | Agentic 失败模式研究 | §0.2 角色权限最小化 |
-| 并行写入冲突 | DSH 多角色协作插件 | §0.2 写入域互斥 |
-| 验收标准未被强制执行 | Agentic 工程模式 | §3.5 验收闭环 |
+| 53% of failures stem from the model's own wrong assumptions | ASE 2025 paper | §2.1 Do Not Code on Unverified Assumptions |
+| Agents assume the other "knows" implicit information | Swarm collaboration guide | §2.1 Cross-agent information must be passed explicitly |
+| Destructive modification effect: fixing a bug turns into refactoring | Agentic-AI SDLC research | §2.2 Do Not Drift the Architecture |
+| Same-source verification trap: the same model produces consistent hallucinations | Zenodo research | §2.4 Avoid the "Same-Source Verification" Trap |
+| Inconsistent coordination causes task failure | SEMAP paper | §3 Task Ticket System |
+| Cross-session context loss | GitHub Copilot's 13 big pitfalls | §2.5 Context Management |
+| Agents operating beyond their permission scope | Agentic failure-mode research | §0.2 Role permission minimization |
+| Parallel write conflicts | DSH multi-role collaboration plugin | §0.2 Mutually exclusive write scopes |
+| Acceptance criteria not enforced | Agentic engineering patterns | §3.5 Acceptance Closed Loop |
 
-这些条款的共同逻辑是：**AI 团队不会因为你告诉它“要小心”就变得小心**。必须把规避动作拆成可检查的步骤——先搜索再调用、改动超 5 文件先确认、禁止空 catch、跨智能体交接必须显式写出上下文——才能在行为层面真正生效。
+The common logic of these clauses is: **an AI team does not become careful just because you tell it to "be careful"**. The avoidance actions must be broken into checkable steps — search before calling, confirm before changing more than 5 files, no empty catch, cross-agent handoffs must explicitly write out context — only then do they truly take effect at the behavior level.

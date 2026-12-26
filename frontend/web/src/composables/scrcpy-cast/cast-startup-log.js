@@ -1,10 +1,10 @@
 /**
- * 启动日志通道（T-433 从 useDeviceScrcpyCast 抽出）。
+ * Startup log channel (extracted from useDeviceScrcpyCast in T-433).
  *
- * 为什么单独成模块：启动日志的写入点分散在连接、流参数、错误三条路径上，
- * 而它同时承担两件事——(1) 面板上滚动的文本；(2) 通过 bridgeCastStreamLog
- * 把同一行转发到「日志」页。集中在一处才能保证两边内容永远一致。
- * 后端日志轮询也放这里，因为它唯一的消费者就是这块文本。
+ * Why a separate module: startup log write points are scattered across three paths — connection, stream parameters, errors —
+ * and it serves two roles at once: (1) the scrolling text on the panel; (2) forwarding each line via bridgeCastStreamLog
+ * to the "Logs" page. Keeping it in one place guarantees the two stay consistent forever.
+ * Backend log polling lives here too, because its only consumer is this text.
  */
 import { bridgeCastStreamLog } from "../../utils/cast-stream-log-bridge.js";
 import { getDeviceCastStatus } from "../../utils/cast-api.js";
@@ -24,7 +24,7 @@ export function createCastStartupLogChannel({ ctx, serialRef }) {
     sync();
   }
 
-  /** 只把「新出现」的行转发到日志页，避免每轮轮询重复写整段历史。 */
+  /** Forward only "newly appeared" lines to the Logs page, so each poll does not rewrite the whole history. */
   function ingest(entries) {
     const before = ctx.startupLog.lines.length;
     ctx.startupLog.ingest(entries);
@@ -66,7 +66,7 @@ export function createCastStartupLogChannel({ ctx, serialRef }) {
         ingest(entries.slice(ctx.logPollConsumed));
         ctx.logPollConsumed = entries.length;
       } catch {
-        // 轮询失败不打断投屏：后端 404/超时都会走到这里，下一轮自然重试。
+        // A failed poll does not interrupt the cast: backend 404s/timeouts land here, and the next round retries naturally.
       }
     }, 600);
   }

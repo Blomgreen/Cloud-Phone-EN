@@ -1,7 +1,7 @@
 <script setup>
 /**
- * 配对结果两行展示（T-430 从 AddDeviceModal 抽出）。
- * 配对码与二维码两条路径共用同一段「配对结果 / 连接结果」文案，抽出来避免两份漂移。
+ * Two-line pairing result display (extracted from AddDeviceModal in T-430).
+ * The pair-code and QR paths share the same "pairing result / connect result" copy; extracting it avoids two drifting copies.
  */
 import { useI18n } from "vue-i18n";
 

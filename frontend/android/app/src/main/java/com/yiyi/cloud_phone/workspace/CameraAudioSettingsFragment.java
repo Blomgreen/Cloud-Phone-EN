@@ -10,21 +10,21 @@ public class CameraAudioSettingsFragment extends CastSettingsTabFragment {
         boolean audioDupSupported = sdk <= 0 || sdk >= 33;
 
         form.addSwitch(
-                "禁用音频",
-                "关闭后仅传输视频。",
+                "Disable audio",
+                "Video only when off.",
                 CastJson.bool(audio, "disabled", false),
                 value -> CastJson.putBool(audio, "disabled", value)
         );
         form.addSpinner(
-                "音频源",
-                "摄像头模式常用 mic。",
+                "Audio source",
+                "Camera mode usually uses mic.",
                 CastOptionLists.cameraAudioSources(),
                 CastJson.text(audio, "source", "mic"),
                 value -> CastJson.putText(audio, "source", value)
         );
         form.addSpinner(
-                "音频编码",
-                "对应 --audio-code。",
+                "Audio codec",
+                "Maps to --audio-code.",
                 CastOptionLists.audioCodes(),
                 CastJson.text(audio, "audioCode", CastJson.text(audio, "codec", "opus")),
                 value -> {
@@ -33,30 +33,30 @@ public class CameraAudioSettingsFragment extends CastSettingsTabFragment {
                 }
         );
         form.addSpinner(
-                "比特率",
-                "音频编码目标比特率（kbps）。",
+                "Bitrate",
+                "Target audio codec bitrate (kbps).",
                 CastOptionLists.audioBitrates(),
                 String.valueOf(CastJson.integer(audio, "bitRateKbps", 128)),
                 value -> CastJson.putInt(audio, "bitRateKbps", parseInt(value, 128))
         );
         form.addSwitch(
-                "音频复制到设备",
+                "Copy audio to device",
                 audioDupSupported
-                        ? "开启后手机与浏览器同时出声，需 Android 13+。"
-                        : "本机 SDK 较低，仅浏览器播放。",
+                        ? "When on, both the phone and the browser play sound; requires Android 13+."
+                        : "This device has a lower SDK; browser playback only.",
                 CastJson.bool(audio, "audioDup", false),
                 value -> CastJson.putBool(audio, "audioDup", value)
         );
         form.addNumberField(
-                "缓冲 (ms)",
-                "Web 投屏当前忽略，仅保留配置项。",
+                "Buffer (ms)",
+                "Ignored by web casting for now; kept as a config option.",
                 String.valueOf(CastJson.integer(audio, "bufferMs", 0)),
                 false,
                 value -> CastJson.putInt(audio, "bufferMs", parseInt(value, 0))
         );
         form.addNumberField(
-                "输出缓冲 (ms)",
-                "Web 投屏当前忽略。",
+                "Output buffer (ms)",
+                "Ignored by web casting for now.",
                 String.valueOf(CastJson.integer(audio, "outputBufferMs", 0)),
                 false,
                 value -> CastJson.putInt(audio, "outputBufferMs", parseInt(value, 0))

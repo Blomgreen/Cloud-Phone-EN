@@ -177,7 +177,7 @@ export class ScrcpyH264Player {
     }
 
     if (token === this.configureToken) {
-      this.lastError = `H.264 配置失败 (${codec})`;
+      this.lastError = `H.264 configuration failed (${codec})`;
     }
   }
 

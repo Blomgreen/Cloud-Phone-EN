@@ -27,7 +27,7 @@ const tabs = computed(() => {
     { id: "settings", label: t("sidebar.settings"), icon: "settings" },
   ];
 
-  // 与侧边栏一致：只读分享访问下不摆「群控」入口
+  // Same as the sidebar: do not show the Group control entry under read-only share access
   return props.readOnly ? items.filter((tab) => tab.id !== "group-control") : items;
 });
 </script>

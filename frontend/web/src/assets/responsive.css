@@ -40,7 +40,7 @@
     width: 42%;
     min-width: 7.5rem;
     aspect-ratio: auto;
-    /* 行内布局不需要 12rem 的竖屏占位，避免卡片被撑高 */
+    /* Inline layout does not need the 12rem portrait placeholder; avoids inflating the card */
     min-height: 7.5rem;
     flex: 0 0 auto;
   }
@@ -103,7 +103,7 @@
     padding: 0.75rem;
   }
 
-  /* ≤560px：弹窗贴底成 sheet，只留顶部圆角，拇指可达且不挡顶部内容 */
+  /* ≤560px: the modal docks to the bottom as a sheet, keeping only top rounded corners — thumb-reachable without covering top content */
   .modal-layer > :not(.auth-stage) {
     width: 100%;
     max-height: calc(100dvh - 24px);
@@ -189,10 +189,10 @@
 }
 
 
-/* ---------- 设备控制权租约（T-422） ---------- */
+/* ---------- Device control lease (T-422) ---------- */
 
-/* 工具栏第一个按钮（取得/释放/被占用）沿用 .device-workspace__action 的尺寸与排版，
-   只用颜色区分状态：绿=我在控制、琥珀=别人在控制、默认=空闲。 */
+/* The first toolbar button (acquire/release/occupied) reuses .device-workspace__action sizing and typography;
+      only color distinguishes state: green = I am controlling, amber = someone else is, default = idle. */
 .device-workspace__action--lease-mine {
   border-color: color-mix(in srgb, var(--success) 45%, var(--line));
   background: var(--success-soft);
@@ -205,7 +205,7 @@
   color: var(--warning);
 }
 
-/* 被占用时的 hover 不能跳成通用绿色，否则会误导成「已取得」 */
+/* Hover while occupied must not jump to the generic green, or it would mislead as acquired */
 .device-workspace__action--lease-other:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--warning) 62%, var(--line));
   background: color-mix(in srgb, var(--warning) 20%, transparent);
@@ -233,8 +233,8 @@
   cursor: progress;
 }
 
-/* 设备卡：「控制中 / 只读」角标挂在状态胶囊下方，不与截图内容抢位置。
-   只做提示不可点，所以不吃鼠标事件，避免挡住卡片本身的点击打开。 */
+/* Device card: the controlling / read-only badge sits under the status capsule, not competing with the screenshot content.
+      It is a hint only and not clickable, so it takes no mouse events and does not block the card's own click-to-open. */
 .device-card__control {
   position: absolute;
   top: 2.15rem;
@@ -260,14 +260,14 @@
   color: var(--warning);
 }
 
-/* 控制权标签是「谁在控制」的唯一界面线索，给它比普通按键更宽的额度，
-   否则「由 Pixel 7 · Firefox 控制」会被截成「由 Pixel 7 · …」。 */
+/* The control label is the only UI clue to who is controlling; it gets a wider allowance than ordinary buttons,
+      otherwise Controlled by Pixel 7 · Firefox would truncate to Controlled by Pixel 7 · …. */
 .device-workspace__action--lease .device-workspace__action-label {
   max-width: 11rem;
 }
 
-/* 窄屏下工具栏默认隐藏文字（只剩图标），但控制权是靠文字读的，
-   唯独这个按钮保留标签，否则用户在手机上只看到一个盾牌。 */
+/* On narrow screens the toolbar hides text by default (icons only), but control state is read from text,
+      so this button alone keeps its label — otherwise on a phone users see only a shield. */
 @media (max-width: 560px) {
   .device-workspace__action--lease .device-workspace__action-label {
     display: block;
@@ -276,7 +276,7 @@
   }
 }
 
-/* ── 只读分享（T-425）─────────────────────────────────────────────
-   分享访问的观感必须和「管理员丢了权限」区分开：横幅用品牌色而非错误色，
-   列表/表单沿用设置页的既有节奏，只有分享链接本身需要等宽字体。 */
+/* ── Read-only sharing (T-425) ────────────────────────────────────────────
+      Share access must look distinct from the admin lost permission case: the banner uses the brand color, not the error color;
+      lists/forms keep the settings page's rhythm; only the share link itself needs a monospace font. */
 

@@ -21,7 +21,7 @@ let resignerPromise = null;
 
 function ensureWasmBundle() {
   if (!fs.existsSync(WASM_SOURCE)) {
-    throw new Error("未安装 @lbr77/zsign-wasm-resigner-wrapper，请在 backend/node 执行 npm install。");
+    throw new Error("@lbr77/zsign-wasm-resigner-wrapper is not installed; run npm install in backend/node.");
   }
 
   if (!fs.existsSync(WASM_CACHE)) {
@@ -54,15 +54,15 @@ async function signIpaFile({
   bundleId,
 }) {
   if (!fs.existsSync(inputPath)) {
-    throw new Error(`未找到待签名 IPA：${inputPath}`);
+    throw new Error(`IPA to sign not found: ${inputPath}`);
   }
 
   if (!fs.existsSync(p12Path)) {
-    throw new Error(`未找到签名证书：${p12Path}`);
+    throw new Error(`Signing certificate not found: ${p12Path}`);
   }
 
   if (!fs.existsSync(mobileprovisionPath)) {
-    throw new Error(`未找到描述文件：${mobileprovisionPath}`);
+    throw new Error(`Provisioning profile not found: ${mobileprovisionPath}`);
   }
 
   const inputIpa = fs.readFileSync(inputPath);

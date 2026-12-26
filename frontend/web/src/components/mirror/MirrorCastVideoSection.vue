@@ -39,34 +39,34 @@ const orientationOptions = computed(() =>
 const resolutionHint = computed(() => {
   const item = MIRROR_RESOLUTIONS.find((entry) => entry.value === props.video.resolution);
   if (!item || item.maxSize === 0) {
-    return "不限制长边，由设备原生分辨率决定。";
+    return "No long-edge limit; the device's native resolution is used.";
   }
-  return `编码长边不超过 ${item.maxSize}px，等比缩放。`;
+  return `Encoded long edge capped at ${item.maxSize}px, scaled proportionally.`;
 });
 
 const encoderHelp = computed(() => {
   if (props.encodersLoading) {
-    return "正在从设备加载编码器列表（最多约 15 秒）…";
+    return "Loading the encoder list from the device (up to ~15 seconds)…";
   }
   if (props.encodersError) {
     return props.encodersError;
   }
   if (!encoderOptions.value.length) {
-    return "未获取到编码器，请确认设备已连接并刷新页面。";
+    return "No encoders retrieved; make sure the device is connected and refresh the page.";
   }
   if (encoderOptions.value.some((item) => item.unsupported)) {
-    return "网页端目前只能解码 H.264，H.265/AV1 条目已置灰；需要这些编码请改用 scrcpy/escrcpy 桌面端。";
+    return "The web client can currently only decode H.264; H.265/AV1 entries are greyed out. Use the scrcpy/escrcpy desktop client if you need those codecs.";
   }
-  return "列表第一项为默认；网页投屏请优先选择 H.264 条目。";
+  return "The first entry in the list is the default; prefer H.264 entries for web casting.";
 });
 </script>
 
 <template>
-  <NCollapseItem title="视频" name="video">
+  <NCollapseItem title="Video" name="video">
     <NForm size="small" :show-label="true" label-placement="left">
       <MirrorSettingRow
-        label="禁用视频（仅音频）"
-        help="开启后画布显示音频波纹，需 Android 11+。音频相关选项见「音频」分组。"
+        label="Disable video (audio only)"
+        help="When on, the canvas shows an audio waveform; requires Android 11+. See the Audio section for audio options."
         variant="checkbox"
       >
         <template #control>
@@ -74,18 +74,18 @@ const encoderHelp = computed(() => {
         </template>
       </MirrorSettingRow>
 
-      <MirrorSettingRow label="视频编码器" :help="encoderHelp">
+      <MirrorSettingRow label="Video encoder" :help="encoderHelp">
         <MirrorSearchableSelect
           v-model:value="video.encoder"
           :options="encoderOptions"
           :disabled="video.disabled || !encoderOptions.length"
-          placeholder="选择编码器"
+          placeholder="Select an encoder"
         />
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="比特率 (Mbps)"
-        help="对应 scrcpy --video-bit-rate；越高画质越好，占用带宽越大。"
+        label="Bit rate (Mbps)"
+        help="Maps to scrcpy --video-bit-rate; higher means better quality and more bandwidth."
       >
         <NInputNumber
           v-model:value="video.bitRateMbps"
@@ -97,7 +97,7 @@ const encoderHelp = computed(() => {
         />
       </MirrorSettingRow>
 
-      <MirrorSettingRow label="刷新率 (fps)" help="对应 --max-fps，限制编码帧率上限。">
+      <MirrorSettingRow label="Frame rate (fps)" help="Maps to --max-fps; caps the encoded frame rate.">
         <NInputNumber
           v-model:value="video.maxFps"
           :min="1"
@@ -108,7 +108,7 @@ const encoderHelp = computed(() => {
         />
       </MirrorSettingRow>
 
-      <MirrorSettingRow label="分辨率" :help="resolutionHint">
+      <MirrorSettingRow label="Resolution" :help="resolutionHint">
         <MirrorSearchableSelect
           v-model:value="video.resolution"
           :options="resolutionOptions"
@@ -117,20 +117,20 @@ const encoderHelp = computed(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="裁剪区域"
-        help="对应 scrcpy --crop，格式 宽:高:x:y，例如 1080:1920:0:0；经 WebSocket 下发。"
+        label="Crop region"
+        help="Maps to scrcpy --crop, format width:height:x:y, e.g. 1080:1920:0:0; sent over WebSocket."
       >
         <NInput
           v-model:value="video.crop"
-          placeholder="宽:高:x:y"
+          placeholder="width:height:x:y"
           :disabled="video.disabled"
           spellcheck="false"
         />
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="显示方向（采集）"
-        help="对应 --display-orientation：旋转编码后的画面（非仅浏览器预览）。0° 跟随设备；改后约 1 秒生效。"
+        label="Display orientation (capture)"
+        help="Maps to --display-orientation: rotates the encoded video (not just the browser preview). 0° follows the device; takes effect after ~1 second."
       >
         <MirrorSearchableSelect
           v-model:value="video.captureOrientation"
@@ -140,8 +140,8 @@ const encoderHelp = computed(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="关键帧间隔 (秒)"
-        help="I 帧间隔；连接后通过 WebSocket 下发，部分机型可能忽略。"
+        label="Key frame interval (seconds)"
+        help="I-frame interval; sent over WebSocket after connecting; some devices may ignore it."
       >
         <NInputNumber
           v-model:value="video.iFrameInterval"
@@ -154,8 +154,8 @@ const encoderHelp = computed(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="预览旋转 (°)"
-        help="仅旋转浏览器预览画布；要旋转投屏画面请改「显示方向（采集）」。"
+        label="Preview rotation (°)"
+        help="Rotates only the browser preview canvas; change Display orientation (capture) to rotate the cast video."
       >
         <NInputNumber
           v-model:value="video.rotationDeg"

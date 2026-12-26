@@ -28,45 +28,45 @@ final class Win11CalendarLunar {
     }
 
     private static final String[] WEEKDAY_LABELS = {
-            "星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"
+            "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
     };
-    private static final String[] WEEKDAY_SHORT = {"一", "二", "三", "四", "五", "六", "日"};
+    private static final String[] WEEKDAY_SHORT = {"Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"};
     private static final String[] LUNAR_MONTHS = {
-            "正月", "二月", "三月", "四月", "五月", "六月",
-            "七月", "八月", "九月", "十月", "冬月", "腊月"
+            "First Month", "Second Month", "Third Month", "Fourth Month", "Fifth Month", "Sixth Month",
+            "Seventh Month", "Eighth Month", "Ninth Month", "Tenth Month", "Eleventh Month", "Twelfth Month"
     };
     private static final String[] LUNAR_DAYS = {
-            "", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
-            "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
-            "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
+            "", "Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7", "Day 8", "Day 9", "Day 10",
+            "Day 11", "Day 12", "Day 13", "Day 14", "Day 15", "Day 16", "Day 17", "Day 18", "Day 19", "Day 20",
+            "Day 21", "Day 22", "Day 23", "Day 24", "Day 25", "Day 26", "Day 27", "Day 28", "Day 29", "Day 30"
     };
     private static final Map<String, String> SOLAR_TERMS_2026 = new HashMap<>();
 
     static {
-        SOLAR_TERMS_2026.put("2026-01-05", "小寒");
-        SOLAR_TERMS_2026.put("2026-01-20", "大寒");
-        SOLAR_TERMS_2026.put("2026-02-04", "立春");
-        SOLAR_TERMS_2026.put("2026-02-18", "雨水");
-        SOLAR_TERMS_2026.put("2026-03-05", "惊蛰");
-        SOLAR_TERMS_2026.put("2026-03-20", "春分");
-        SOLAR_TERMS_2026.put("2026-04-04", "清明");
-        SOLAR_TERMS_2026.put("2026-04-20", "谷雨");
-        SOLAR_TERMS_2026.put("2026-05-05", "立夏");
-        SOLAR_TERMS_2026.put("2026-05-21", "小满");
-        SOLAR_TERMS_2026.put("2026-06-05", "芒种");
-        SOLAR_TERMS_2026.put("2026-06-21", "夏至");
-        SOLAR_TERMS_2026.put("2026-07-07", "小暑");
-        SOLAR_TERMS_2026.put("2026-07-23", "大暑");
-        SOLAR_TERMS_2026.put("2026-08-07", "立秋");
-        SOLAR_TERMS_2026.put("2026-08-23", "处暑");
-        SOLAR_TERMS_2026.put("2026-09-07", "白露");
-        SOLAR_TERMS_2026.put("2026-09-23", "秋分");
-        SOLAR_TERMS_2026.put("2026-10-08", "寒露");
-        SOLAR_TERMS_2026.put("2026-10-23", "霜降");
-        SOLAR_TERMS_2026.put("2026-11-07", "立冬");
-        SOLAR_TERMS_2026.put("2026-11-22", "小雪");
-        SOLAR_TERMS_2026.put("2026-12-07", "大雪");
-        SOLAR_TERMS_2026.put("2026-12-22", "冬至");
+        SOLAR_TERMS_2026.put("2026-01-05", "Minor Cold");
+        SOLAR_TERMS_2026.put("2026-01-20", "Major Cold");
+        SOLAR_TERMS_2026.put("2026-02-04", "Start of Spring");
+        SOLAR_TERMS_2026.put("2026-02-18", "Rain Water");
+        SOLAR_TERMS_2026.put("2026-03-05", "Awakening of Insects");
+        SOLAR_TERMS_2026.put("2026-03-20", "Spring Equinox");
+        SOLAR_TERMS_2026.put("2026-04-04", "Pure Brightness");
+        SOLAR_TERMS_2026.put("2026-04-20", "Grain Rain");
+        SOLAR_TERMS_2026.put("2026-05-05", "Start of Summer");
+        SOLAR_TERMS_2026.put("2026-05-21", "Grain Buds");
+        SOLAR_TERMS_2026.put("2026-06-05", "Grain in Ear");
+        SOLAR_TERMS_2026.put("2026-06-21", "Summer Solstice");
+        SOLAR_TERMS_2026.put("2026-07-07", "Minor Heat");
+        SOLAR_TERMS_2026.put("2026-07-23", "Major Heat");
+        SOLAR_TERMS_2026.put("2026-08-07", "Start of Autumn");
+        SOLAR_TERMS_2026.put("2026-08-23", "End of Heat");
+        SOLAR_TERMS_2026.put("2026-09-07", "White Dew");
+        SOLAR_TERMS_2026.put("2026-09-23", "Autumn Equinox");
+        SOLAR_TERMS_2026.put("2026-10-08", "Cold Dew");
+        SOLAR_TERMS_2026.put("2026-10-23", "Frost Descent");
+        SOLAR_TERMS_2026.put("2026-11-07", "Start of Winter");
+        SOLAR_TERMS_2026.put("2026-11-22", "Minor Snow");
+        SOLAR_TERMS_2026.put("2026-12-07", "Major Snow");
+        SOLAR_TERMS_2026.put("2026-12-22", "Winter Solstice");
     }
 
     private Win11CalendarLunar() {
@@ -76,37 +76,37 @@ final class Win11CalendarLunar {
         return WEEKDAY_SHORT.clone();
     }
 
-    /** Match web: `7月30日, 星期四` */
+    /** Match web: `December 26, Saturday` */
     static String formatGregorianHeader(Calendar now) {
         int weekday = now.get(Calendar.DAY_OF_WEEK) - 1;
         return String.format(
-                Locale.CHINA,
-                "%d月%d日, %s",
-                now.get(Calendar.MONTH) + 1,
+                Locale.US,
+                "%s %d, %s",
+                new java.text.SimpleDateFormat("MMMM d", Locale.US).format(now.getTime()),
                 now.get(Calendar.DAY_OF_MONTH),
                 WEEKDAY_LABELS[weekday]
         );
     }
 
-    /** Match web: lunar month + day name, e.g. `六月十七` */
+    /** Match web: lunar month + day name, e.g. `Eleventh Month Day 17` */
     static String formatLunarHeader(Calendar now) {
         LunarParts parts = lunarParts(now.getTime());
-        return parts.monthName + parts.dayName;
+        return parts.monthName + " " + parts.dayName;
     }
 
     static String formatMonthPickerLabel(Calendar viewDate) {
         return String.format(
-                Locale.CHINA,
-                "%d年%d月",
-                viewDate.get(Calendar.YEAR),
-                viewDate.get(Calendar.MONTH) + 1
+                Locale.US,
+                "%s %d",
+                new java.text.SimpleDateFormat("MMMM", Locale.US).format(viewDate.getTime()),
+                viewDate.get(Calendar.YEAR)
         );
     }
 
-    /** Match web taskbar: zh-CN `HH:mm:ss` */
+    /** Match web taskbar: `HH:mm:ss` */
     static String formatTaskbarTime(Calendar now) {
         return String.format(
-                Locale.CHINA,
+                Locale.US,
                 "%02d:%02d:%02d",
                 now.get(Calendar.HOUR_OF_DAY),
                 now.get(Calendar.MINUTE),
@@ -114,10 +114,10 @@ final class Win11CalendarLunar {
         );
     }
 
-    /** Match web taskbar: zh-CN `yyyy/M/d` */
+    /** Match web taskbar: `yyyy/M/d` */
     static String formatTaskbarDate(Calendar now) {
         return String.format(
-                Locale.CHINA,
+                Locale.US,
                 "%d/%d/%d",
                 now.get(Calendar.YEAR),
                 now.get(Calendar.MONTH) + 1,
@@ -155,7 +155,7 @@ final class Win11CalendarLunar {
             return term;
         }
         LunarParts parts = lunarParts(date.getTime());
-        if ("初一".equals(parts.dayName)) {
+        if ("Day 1".equals(parts.dayName)) {
             return parts.monthName;
         }
         return parts.dayName;
@@ -168,10 +168,11 @@ final class Win11CalendarLunar {
         int day = cc.get(ChineseCalendar.DAY_OF_MONTH);
         boolean leap = cc.get(ChineseCalendar.IS_LEAP_MONTH) == 1;
         String monthName;
+        String intercalary = leap ? " (intercalary)" : "";
         if (monthIndex >= 0 && monthIndex < LUNAR_MONTHS.length) {
-            monthName = (leap ? "闰" : "") + LUNAR_MONTHS[monthIndex];
+            monthName = LUNAR_MONTHS[monthIndex] + intercalary;
         } else {
-            monthName = (leap ? "闰" : "") + (monthIndex + 1) + "月";
+            monthName = "Month " + (monthIndex + 1) + intercalary;
         }
         String dayName = day > 0 && day < LUNAR_DAYS.length ? LUNAR_DAYS[day] : String.valueOf(day);
         return new LunarParts(monthName, dayName);

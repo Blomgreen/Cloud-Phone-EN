@@ -1,8 +1,8 @@
 /**
- * harmony / ios 的投屏会话只在路由层建立与结束，而它们的 session store 只提供
- * 「按 serial 取会话」，没有枚举接口，采集时算不出总数。
- * 这里用「操作前后读同一份真值」的方式记账，而不是在每个分支手写 +1/-1：
- * 重复 start、start 抛错、stop 一个本来就不存在的会话都不会把计数带偏。
+ * harmony / ios cast sessions are created and destroyed only at the route layer, and their session stores only offer
+ * "get session by serial" with no enumeration, so the total cannot be computed at scrape time. Accounting here reads the
+ * same source of truth before and after the operation instead of hand-writing +1/-1 in every branch: duplicate starts,
+ * starts that throw, and stops of sessions that never existed all leave the count correct.
  */
 
 import { getHarmonyCastSession } from "../services/harmony-cast/session-store.js";
@@ -33,7 +33,7 @@ export async function withCastSessionTracking(platform, serial, operation) {
   try {
     return await operation();
   } finally {
-    // finally 里记账：start 之后才抛错的会话也算「已建立」，否则计数会永久偏低
+    // Account in finally: a session that throws after start still counts as "created", otherwise the count stays permanently low
     const existsAfter = Boolean(read(serial));
     noteNonScrcpyCastSession(Number(existsAfter) - Number(existedBefore));
   }

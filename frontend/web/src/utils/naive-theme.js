@@ -1,7 +1,7 @@
 /** Naive UI theme overrides aligned with Cloud Phone CSS variables */
 export const naiveThemeOverrides = {
   common: {
-    // 与 main.css 的 --primary 同步：#15803d 配白字 5.02:1（原 #22c55e 白字仅 2.28:1）
+    // Kept in sync with --primary in main.css: #15803d with white text is 5.02:1 (the old #22c55e was only 2.28:1 with white)
     primaryColor: "#15803d",
     primaryColorHover: "#166534",
     primaryColorPressed: "#14532d",
@@ -14,7 +14,7 @@ export const naiveThemeOverrides = {
     heightSmall: "32px",
   },
   Button: {
-    // 主色按钮文字固定白色：#15803d 上 5.02:1，满足 AA
+    // Primary button text is fixed white: 5.02:1 on #15803d, meeting AA
     textColorPrimary: "#ffffff",
     borderRadiusMedium: "0.65rem",
     borderRadiusSmall: "0.55rem",

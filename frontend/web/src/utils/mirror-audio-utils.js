@@ -50,14 +50,14 @@ export function formatAudioCodeLabel(item) {
   const name = item.label || item.encoder || item.value;
 
   if (item.codec === "raw" || item.value === "raw") {
-    return "raw（PCM 16-bit LE）";
+    return "raw (PCM 16-bit LE)";
   }
 
   if (item.encoder) {
     return `${codec} - ${item.encoder}`;
   }
 
-  return `${codec}（自动编码器）`;
+  return `${codec} (auto encoder)`;
 }
 
 /**

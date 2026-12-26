@@ -25,8 +25,8 @@ import {
 } from "../utils/protected-http.js";
 
 /**
- * service 层抛出的 4xx（目前是包名等入参校验，statusCode=400）必须映射为 HTTP 4xx，
- * 否则前端把「参数非法」当成服务端故障，会误报错误并掩盖真实问题。
+ * 4xx thrown by the service layer (currently input validation such as package names, statusCode=400) must map to HTTP 4xx;
+ * otherwise the frontend treats “invalid arguments” as a server fault, raising false alarms and hiding the real problem.
  *
  * @param {unknown} error
  * @param {number} [fallback]
@@ -37,8 +37,8 @@ function resolveErrorStatus(error, fallback = 500) {
 }
 
 /**
- * 安装包临时文件名必须不可预测：写入 tmpdir 期间若名字可猜，同机进程可抢先放置/抢占同名文件。
- * 随机名 + 0600 同时消除「内容可被预先创建后读取」与「读到他人残留文件」两类问题。
+ * The install-package temp file name must be unpredictable: while it sits in tmpdir, a guessable name lets another process on the same machine pre-place or hijack the file.
+ * A random name + 0600 eliminates both “content pre-created and then read” and “reading someone else’s leftover file”.
  */
 function createInstallTempPath() {
   return path.join(os.tmpdir(), `cloud-phone-install-${crypto.randomBytes(16).toString("hex")}.apk`);
@@ -61,7 +61,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
 
   if (method === "PUT" && installMatch) {
     const serial = decodeURIComponent(installMatch[1]);
-    // 安装会改设备状态：strict 下非持有者 409；advisory 下不拦，行为与既有完全一致
+    // Install changes device state: 409 for non-holders under strict; under advisory nothing is blocked, behavior identical to before
     if (denyWriteIfNotController(req, res, serial, "app_install")) return true;
     const tmpPath = createInstallTempPath();
 
@@ -73,7 +73,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
           success: false,
           version: APP_VERSION,
           error: "install_empty_body",
-          message: "安装包内容为空。",
+          message: "The install package body is empty.",
         });
         return true;
       }
@@ -92,7 +92,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "install_failed",
-        message: error instanceof Error ? error.message : "安装失败",
+        message: error instanceof Error ? error.message : "Install failed",
       });
     } finally {
       await safeUnlink(tmpPath);
@@ -118,7 +118,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "device_apps_list_failed",
-        message: error instanceof Error ? error.message : "读取应用列表失败",
+        message: error instanceof Error ? error.message : "Failed to read the app list",
       });
     }
 
@@ -147,7 +147,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "apk_pull_failed",
-        message: error instanceof Error ? error.message : "导出 APK 失败",
+        message: error instanceof Error ? error.message : "Failed to export the APK",
       });
     } finally {
       if (localPath) {
@@ -162,7 +162,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
     const serial = decodeURIComponent(stateMatch[1]);
     const packageName = decodeURIComponent(stateMatch[2]);
 
-    // 冻结/解冻会改设备状态，与安装同属写类操作
+    // Freeze/unfreeze changes device state; like install, it is a write operation
     if (denyWriteIfNotController(req, res, serial, "app_freeze")) return true;
 
     try {
@@ -173,7 +173,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
           success: false,
           version: APP_VERSION,
           error: "invalid_body",
-          message: "请求体需包含布尔字段 frozen。",
+          message: "The request body must contain the boolean field frozen.",
         });
         return true;
       }
@@ -195,7 +195,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "freeze_failed",
-        message: error instanceof Error ? error.message : "操作失败",
+        message: error instanceof Error ? error.message : "Operation failed",
       });
     }
 
@@ -220,7 +220,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "orientation_failed",
-        message: error instanceof Error ? error.message : "读取应用方向失败",
+        message: error instanceof Error ? error.message : "Failed to read the app orientation",
       });
     }
 
@@ -247,7 +247,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "package_detail_failed",
-        message: error instanceof Error ? error.message : "读取应用详情失败",
+        message: error instanceof Error ? error.message : "Failed to read the app details",
       });
     }
 
@@ -264,12 +264,12 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: "confirm_required",
-        message: "请在确认卸载后附带参数 confirm=1。",
+        message: "Add the confirm=1 parameter once the uninstall has been confirmed.",
       });
       return true;
     }
 
-    // 先确认（客户端错误 400）再判控制权，避免把「忘了带 confirm」误报成 409
+    // Check confirmation (client error 400) before control permission, so “forgot confirm=1” is not misreported as 409
     if (denyWriteIfNotController(req, res, serial, "app_uninstall")) return true;
 
     try {
@@ -287,7 +287,7 @@ export async function handleDeviceAppsRoute(req, res, method, pathname, url) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "uninstall_failed",
-        message: error instanceof Error ? error.message : "卸载失败",
+        message: error instanceof Error ? error.message : "Uninstall failed",
       });
     }
 

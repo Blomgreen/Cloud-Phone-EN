@@ -38,10 +38,10 @@ import {
 } from "./utils/protected-http.js";
 
 /**
- * viewer（只读分享）能碰的接口：只放行读，且排除分享管理与认证管理，
- * 否则「看一眼画面」的凭据就能给自己续期或改密码。
+ * Endpoints a viewer (read-only share) may touch: reads only, and share/auth management is excluded,
+ * otherwise the credential for "just watching the screen" could renew itself or change the password.
  */
-/** 分享 cookie 与管理员会话 cookie 同源同 Path，但作用域只有读：见 isViewerAllowed。 */
+/** The share cookie and the admin session cookie share origin and Path, but its scope is read-only: see isViewerAllowed. */
 function buildShareCookie(token, maxAgeSeconds, secure) {
   const parts = [
     `${SHARE_COOKIE_NAME}=${encodeURIComponent(token)}`,
@@ -59,8 +59,8 @@ function buildShareCookie(token, maxAgeSeconds, secure) {
 }
 
 /**
- * viewer 唯一允许的写操作是「开启/停止自己的投屏观看」：
- * 不 start 就没有画面可看，不 stop 会话无处释放；两者都不改设备状态（不注入输入）。
+ * The only write a viewer may perform is "start/stop one's own cast viewing":
+ * without start there is no picture to watch, and without stop the session is never released; neither changes device state (no input injection).
  */
 const VIEWER_ALLOWED_WRITE = [
   { method: "POST", pattern: /^\/api\/devices\/[^/]+\/cast\/start$/ },
@@ -91,8 +91,8 @@ function sendUnauthorized(res) {
 }
 
 /**
- * 请求处理函数单独导出：HTTP 与 HTTPS（BACKEND_TLS=1）共用同一套逻辑，
- * 避免为 TLS 复制整份路由分发。
+ * The request handler is exported separately: HTTP and HTTPS (BACKEND_TLS=1) share the same logic,
+ * avoiding a duplicated route dispatch just for TLS.
  */
 export function createRequestHandler() {
   return async (req, res) => {
@@ -115,15 +115,15 @@ export function createRequestHandler() {
       return;
     }
 
-    // /metrics 自带访问控制（默认仅回环；远端需 Bearer METRICS_TOKEN）。不满足时返回 false
-    // 交给末尾的通用 404，避免用响应差异暴露这个端点存在。
+    // /metrics has its own access control (loopback only by default; remote needs Bearer METRICS_TOKEN). When unauthorized it returns false
+    // and falls through to the generic 404 at the bottom, so response differences do not reveal that the endpoint exists.
     if (method === "GET" && pathname === "/metrics" && serveMetricsIfAuthorized(req, res)) {
       return;
     }
 
     let accessRole = "admin";
-    // 审计用身份：管理员会话与分享访客要能区分开，日志的 actor 列由服务端判定，
-    // 不接受客户端自报（否则日志里的"谁干的"可以被伪造）。
+    // Audit identity: admin sessions and share guests must be distinguishable. The actor column in logs is decided server-side and
+    // never taken from the client (otherwise "who did it" in the logs could be forged).
     let accessActor = "admin";
 
     if (pathname.startsWith("/api/") && !isPublicApiPath(pathname, method)) {
@@ -132,7 +132,7 @@ export function createRequestHandler() {
       if (session) {
         attachResponseEncryption(res, session.encryptionKey);
       } else {
-        // 没有管理员会话时再试只读分享令牌：viewer 只能读，写一律 403
+        // Without an admin session, try the read-only share token: a viewer may only read; writes always get 403
         const share = resolveShareToken(cookies[SHARE_COOKIE_NAME]);
 
         if (!share) {
@@ -145,23 +145,23 @@ export function createRequestHandler() {
             success: false,
             version: APP_VERSION,
             error: "viewer_forbidden",
-            message: "当前是只读分享访问，无法执行该操作。",
+            message: "Read-only share access; this operation is not allowed.",
             role: "viewer",
           });
           return;
         }
 
-        // viewer 也要能解/发加密信封：没有会话密钥时统一用 login-wire key。
-        // 这只是混淆（常量公开），真正的机密性靠 TLS 与只读授权。
+        // Viewers must also decrypt/encrypt envelopes: with no session key, the login-wire key is used uniformly.
+        // This is obfuscation only (the constant is public); real confidentiality comes from TLS and the read-only grant.
         attachResponseEncryption(res, getLoginWireKey());
         accessRole = "viewer";
         accessActor = share.label ? `viewer:${share.label}` : "viewer";
       }
     }
 
-    // 分享链接落地页：把 ?token= 换成 HttpOnly cookie 再跳回控制台。
-    // 放在鉴权闸门之前，因为分享链接本身就是凭据；也放在 /api/public 之外，
-    // 避免被 isPublicApiPath 的语义混淆。
+    // Share-link landing page: exchange ?token= for an HttpOnly cookie, then redirect back to the console.
+    // Placed before the auth gate because the share link is itself the credential; kept outside /api/public to avoid
+    // confusion with isPublicApiPath semantics.
     if (method === "GET" && pathname === "/api/share/redeem") {
       const token = requestUrl.searchParams.get("token") ?? "";
       const share = resolveShareToken(token);

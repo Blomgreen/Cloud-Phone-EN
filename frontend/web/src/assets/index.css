@@ -1,5 +1,5 @@
-/* T-429：main.css 已按「连续行区间」拆成 16 个模块，导入顺序严格等于原文件行序。
-   任何调整都必须保持顺序不变，否则级联结果会变；等价性自证命令见 tasks/T-429.md。 */
+/* T-429: main.css was split into 16 modules by contiguous line ranges; the import order strictly equals the original file's line order.
+      Any adjustment must preserve the order, otherwise the cascade changes; see tasks/T-429.md for the equivalence self-proof commands. */
 @import "./base.css";
 @import "./shell-sidebar.css";
 @import "./layout.css";
@@ -16,8 +16,8 @@
 @import "./device-terminal.css";
 @import "./responsive.css";
 @import "./share.css";
-/* 新增（非拆分产物）：移动端/触屏触控目标 ≥44px，见 U-19 */
+/* Added (not a split artifact): mobile/touch tap targets ≥44px, see U-19 */
 @import "./touch-targets.css";
-/* T-434：Windows 桌面壳语义色 token + 深色组件级修补 */
+/* T-434: Windows desktop-shell semantic color tokens + dark-mode component-level patches */
 @import "./win-tokens.css";
 @import "./theme-dark.css";

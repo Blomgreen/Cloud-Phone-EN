@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  T-414：API 31+ 的数据提取规则（dataExtractionRules）。
-  cloud-backup 对应云备份，device-transfer 对应换机迁移；两个通道都要整棵排除，
-  否则「不备份但允许换机迁移」等于留了同一条外泄路径。
-  域清单与 backup_rules.xml 保持一致，便于对照维护。
+  T-414: data extraction rules for API 31+ (dataExtractionRules).
+  cloud-backup maps to cloud backup and device-transfer maps to phone-switch migration; both
+  channels must be excluded whole, otherwise "no backup but migration allowed" leaves the same
+  leak path open. The domain list mirrors backup_rules.xml for easy side-by-side maintenance.
 -->
 <data-extraction-rules>
     <cloud-backup>

@@ -11,7 +11,7 @@ import java.util.Locale;
 
 final class GroupStartupLogBuffer {
     private static final int MAX_LINES = 80;
-    private static final String PLACEHOLDER = "等待连接日志…";
+    private static final String PLACEHOLDER = "Waiting for connection logs…";
 
     private final List<String> lines = new ArrayList<>();
     private final SimpleDateFormat timeFormat =

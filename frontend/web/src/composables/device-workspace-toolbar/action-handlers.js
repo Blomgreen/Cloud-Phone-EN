@@ -31,9 +31,9 @@ export function createToolbarActionHandlers({
     try {
       await viewport.stopCastRecording(true);
       const ext = castOptions?.value?.mirror?.video?.disabled === true ? "MP3" : "MP4";
-      onHint?.(`投屏已结束，${ext} 已保存`);
+      onHint?.(`Cast ended; ${ext} saved`);
     } catch (error) {
-      onHint?.(getErrorMessage(error, "保存录屏失败"));
+      onHint?.(getErrorMessage(error, "Failed to save the recording"));
     } finally {
       recordBusy.value = false;
     }
@@ -43,7 +43,7 @@ export function createToolbarActionHandlers({
     const viewport = castViewportRef.value;
 
     if (!viewport?.toggleCastRecording) {
-      onHint?.("录屏组件未就绪");
+      onHint?.("Recorder is not ready");
       return;
     }
 
@@ -54,7 +54,7 @@ export function createToolbarActionHandlers({
       await viewport.toggleCastRecording(device.displayName ?? device.serial);
       const isAudioOnly = castOptions?.value?.mirror?.video?.disabled === true;
 
-      logInfo("ui", wasRecording ? "toolbar.record.stop" : "toolbar.record.start", wasRecording ? "停止录屏" : "开始录屏", {
+      logInfo("ui", wasRecording ? "toolbar.record.stop" : "toolbar.record.start", wasRecording ? "Stop recording" : "Start recording", {
         deviceSerial: device.serial,
         deviceName: device.displayName ?? device.serial,
         details: { audioOnly: isAudioOnly },
@@ -63,14 +63,14 @@ export function createToolbarActionHandlers({
       onHint?.(
         wasRecording
           ? isAudioOnly
-            ? "MP3 已保存"
-            : "MP4 已保存"
+            ? "MP3 saved"
+            : "MP4 saved"
           : isAudioOnly
-            ? "开始录制音频（MP3）"
-            : "开始录制画面（MP4）",
+            ? "Start recording audio (MP3)"
+            : "Start recording video (MP4)",
       );
     } catch (error) {
-      onHint?.(getErrorMessage(error, "录屏失败"));
+      onHint?.(getErrorMessage(error, "Recording failed"));
     } finally {
       recordBusy.value = false;
     }
@@ -87,12 +87,12 @@ export function createToolbarActionHandlers({
 
     try {
       await downloadDeviceScreenshot(device.serial, device.displayName);
-      logInfo("ui", "toolbar.screenshot", "截屏", {
+      logInfo("ui", "toolbar.screenshot", "Screenshot", {
         deviceSerial: device.serial,
         deviceName: device.displayName ?? device.serial,
       });
     } catch (error) {
-      onHint?.(getErrorMessage(error, "截屏失败"));
+      onHint?.(getErrorMessage(error, "Screenshot failed"));
     } finally {
       screenshotBusy.value = false;
     }
@@ -116,7 +116,7 @@ export function createToolbarActionHandlers({
       return;
     }
 
-    logDebug("ui", "toolbar.navigation", `发送导航键：${actionId}`, {
+    logDebug("ui", "toolbar.navigation", `Sending navigation key: ${actionId}`, {
       deviceSerial: device.serial,
       deviceName: device.displayName ?? device.serial,
       details: { actionId },
@@ -130,7 +130,7 @@ export function createToolbarActionHandlers({
       return;
     }
 
-    logDebug("ui", "toolbar.volume", `发送音量键：${subAction.id}`, {
+    logDebug("ui", "toolbar.volume", `Sending volume key: ${subAction.id}`, {
       deviceSerial: device.serial,
       deviceName: device.displayName ?? device.serial,
       details: { actionId: subAction.id },
@@ -164,7 +164,7 @@ export function createToolbarActionHandlers({
     }
 
     castViewportRef.value?.applyPreviewRotation?.(rotationDeg);
-    logDebug("cast", "cast.preview.rotate", `预览旋转：${rotationDeg}°`, {
+    logDebug("cast", "cast.preview.rotate", `Preview rotation: ${rotationDeg}°`, {
       deviceSerial: device.serial,
       deviceName: device.displayName ?? device.serial,
       details: { rotationDeg },

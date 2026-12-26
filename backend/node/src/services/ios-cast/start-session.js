@@ -14,7 +14,7 @@ export async function startIosCast(serial) {
 
   const session = await createIosCastSession(serial);
   setIosCastSession(serial, session);
-  appendIosStartupLog(session, "后端：开始 iOS cast/start");
+  appendIosStartupLog(session, "backend: starting iOS cast/start");
   logIosCastInfo(serial, "cast.start", { endpoint: session.endpoint });
 
   try {
@@ -24,7 +24,7 @@ export async function startIosCast(serial) {
         ? { width: screen.width, height: screen.height }
         : null;
 
-    appendIosStartupLog(session, "后端：cast/start 完成，等待 WebSocket 连接");
+    appendIosStartupLog(session, "backend: cast/start complete, waiting for WebSocket connection");
 
     const encoded = encodeURIComponent(serial);
 

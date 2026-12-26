@@ -65,8 +65,8 @@ export const NEW_DISPLAY_PRESET_GROUPS = [
 export const NEW_DISPLAY_PRESETS = NEW_DISPLAY_PRESET_GROUPS.flatMap((group) => group.options);
 
 export const DISPLAY_IME_POLICIES = [
-  { value: "", label: "默认（scrcpy 默认）" },
-  { value: "local", label: "local（虚拟屏本地 IME，escrcpy 推荐）" },
-  { value: "fallback", label: "fallback（回退主屏键盘）" },
-  { value: "hide", label: "hide（隐藏 IME）" },
+  { value: "", label: "Default (scrcpy default)" },
+  { value: "local", label: "local (virtual-display local IME, recommended by escrcpy)" },
+  { value: "fallback", label: "fallback (fall back to the primary screen keyboard)" },
+  { value: "hide", label: "hide (hide the IME)" },
 ];

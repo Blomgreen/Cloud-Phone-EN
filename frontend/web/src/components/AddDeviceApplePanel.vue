@@ -1,13 +1,14 @@
 <script setup>
 /**
- * 苹果（WebDriverAgent 签名安装）接入面板。
+ * Apple (WebDriverAgent signed install) onboarding panel.
  *
- * 为什么这里只剩展示：状态与请求都搬到了 add-device/useAppleWdaPipeline.js，
- * 进度区/准备项/登录表单拆成三个子组件（T-433）。组件只做「把 composable 的
- * ref 解构出来 + 绑到子组件」这一件事，改动时不需要同时读模板和请求逻辑。
+ * Why only presentation remains here: state and requests moved to add-device/useAppleWdaPipeline.js,
+ * and the progress area / preparation items / login form were split into three child components
+ * (T-433). This component only destructures the composable refs and binds them to the children,
+ * so changes do not require reading template and request logic at once.
  *
- * 注意：解构是关键——`<script setup>` 只对顶层 ref 做模板自动解包，
- * 若写成 pipeline.appleId 再传给子组件会传成 Ref 对象而不是字符串。
+ * Note: destructuring is key - `<script setup>` only auto-unwraps top-level refs in templates;
+ * passing pipeline.appleId to a child would pass a Ref object instead of a string.
  */
 import { Icon } from "@iconify/vue";
 import { useI18n } from "vue-i18n";
@@ -50,7 +51,7 @@ const {
   startPipeline,
   startSkipInstallPipeline,
 } = useAppleWdaPipeline({
-  // 用 lambda 读 props：父组件在弹窗生命周期内可能替换 onConnected，取值必须是最新的。
+  // Read props via a lambda: the parent may replace onConnected during the dialog lifetime, so the value must be fetched fresh.
   onConnected: (device) => props.onConnected?.(device),
 });
 </script>

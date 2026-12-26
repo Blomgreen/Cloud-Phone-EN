@@ -1,20 +1,20 @@
 /**
- * canvas 等比自适应布局（视频画面 == canvas 的 CSS 盒子）。
+ * Aspect-ratio adaptive canvas layout (the video picture == the canvas CSS box).
  *
- * 为什么需要独立模块：canvas 是替换元素，`object-fit` 对它**无效**。此前用
- * width/height:100% 把 canvas 撑满容器，等于把位图非等比拉伸——画面变形，
- * 而且触摸换算（utils/canvas-rotation.js 的 mapClientToVideoLocal）是按 canvas
- * 盒子的宽高比去推算黑边的，拉伸后推算出的黑边与实际画面完全不符，点击必然偏移。
+ * Why a separate module: canvas is a replaced element, so `object-fit` has **no effect** on it. Previously
+ * width/height:100% stretched the canvas to fill the container, non-uniformly scaling the bitmap — the picture distorted,
+ * and the touch mapping (mapClientToVideoLocal in utils/canvas-rotation.js) derives the letterbox from the canvas
+ * box aspect ratio; after stretching, the computed letterbox no longer matched the real picture, so taps were necessarily offset.
  *
- * 这里的做法：用「容器尺寸 + 视频宽高比」算出实际画面矩形，把 canvas 的 CSS
- * 盒子精确设成这个矩形并居中。于是
- *   1. 盒子宽高比 == 视频宽高比 ⇒ 位图等比缩放，任意容器比例下都不变形；
- *   2. canvas.getBoundingClientRect() 就是画面矩形 ⇒ 触摸坐标与画面像素 1:1 对齐，
- *      canvas-rotation.js 里的 letterbox 修正自然退化为 0（无需改动那个文件）；
- *   3. 画面四周的空白由父容器背景承担，即黑边。
+ * The approach here: compute the real picture rectangle from "container size + video aspect ratio" and set the canvas CSS
+ * box to exactly that rectangle, centered. Then
+ *   1. box aspect ratio == video aspect ratio ⇒ the bitmap scales uniformly, no distortion at any container ratio;
+ *   2. canvas.getBoundingClientRect() is exactly the picture rectangle ⇒ touch coordinates align 1:1 with picture pixels,
+ *      the letterbox correction in canvas-rotation.js naturally reduces to 0 (no change needed to that file);
+ *   3. the empty space around the picture is covered by the parent container background — the letterbox.
  */
 
-/** 需要快照/还原的内联样式属性：destroy 时还原，避免影响复用同一个 canvas 的其它播放器。 */
+/** Inline style properties that need snapshot/restore: restored on destroy so they do not affect other players reusing the same canvas. */
 const MANAGED_STYLE_PROPS = ["position", "left", "top", "width", "height"];
 
 export class CanvasFitLayout {
@@ -24,9 +24,9 @@ export class CanvasFitLayout {
   constructor(canvas) {
     this.canvas = canvas ?? null;
     this.host = canvas?.parentElement ?? null;
-    /** 视频（位图）尺寸，0 表示尚未收到首帧 */
+    /** Video (bitmap) size; 0 means the first frame has not arrived yet */
     this.videoSize = { width: 0, height: 0 };
-    /** 画面在宿主容器内的矩形（CSS px，宿主坐标系）；供触摸/旋转换算读取 */
+    /** The picture rectangle inside the host container (CSS px, host coordinate system); read by touch/rotation mapping */
     this.contentRect = null;
     this._prevStyle = null;
     this._hostPositionPatched = false;
@@ -38,8 +38,8 @@ export class CanvasFitLayout {
   }
 
   #attach() {
-    // 只在宿主是 static 时补定位上下文；旋转包装层自身可能已由 canvas-rotation.js
-    // 设置 position，不能覆盖。sync() 里会再次校验，防止被外部重置后失配。
+    // Only add a positioning context when the host is static; the rotation wrapper may already have position set by canvas-rotation.js
+    // and must not be overwritten. sync() re-checks to avoid a mismatch after an external reset.
     this.#ensureHostPositioned();
 
     this._prevStyle = {};
@@ -48,7 +48,7 @@ export class CanvasFitLayout {
     }
     this.canvas.style.position = "absolute";
 
-    // 容器尺寸会随窗口缩放、全屏、预览旋转（canvas-rotation.js 会改写包装层宽高）变化
+    // The container size changes with window resizing, fullscreen, and preview rotation (canvas-rotation.js rewrites the wrapper width/height)
     if (typeof ResizeObserver === "function") {
       this._resizeObserver = new ResizeObserver(() => this.sync());
       this._resizeObserver.observe(this.host);
@@ -61,7 +61,7 @@ export class CanvasFitLayout {
     if (!this.host) {
       return;
     }
-    // 内联已设过就不必再看 computed style，减少布局读取
+    // If inline styles are already set, skip computed style to reduce layout reads
     if (this.host.style.position) {
       return;
     }
@@ -71,7 +71,7 @@ export class CanvasFitLayout {
     }
   }
 
-  /** 首帧解码后调用；尺寸没变则不做任何布局动作。 */
+  /** Called after the first frame decodes; does nothing layout-wise if the size is unchanged. */
   setVideoSize(width, height) {
     const nextWidth = Math.max(0, Math.floor(Number(width) || 0));
     const nextHeight = Math.max(0, Math.floor(Number(height) || 0));
@@ -83,7 +83,7 @@ export class CanvasFitLayout {
   }
 
   /**
-   * 依据容器尺寸与视频宽高比重算画面矩形并落成内联样式。
+   * Recompute the picture rectangle from the container size and video aspect ratio and apply it as inline styles.
    * @returns {{ left: number, top: number, width: number, height: number } | null}
    */
   sync() {
@@ -100,8 +100,8 @@ export class CanvasFitLayout {
     let height = hostHeight;
 
     if (videoWidth > 0 && videoHeight > 0) {
-      // 取单一缩放比的较小值 ⇒ 等比缩放且完整可见；两个方向分别 round 后的
-      // 宽高比误差 < 1px，不会造成可见的变形或触摸偏差
+      // Take the smaller of the two scale ratios ⇒ uniform scaling, fully visible; rounding each direction separately leaves
+      // an aspect-ratio error < 1px, causing no visible distortion or touch offset
       const scale = Math.min(hostWidth / videoWidth, hostHeight / videoHeight);
       width = Math.max(1, Math.round(videoWidth * scale));
       height = Math.max(1, Math.round(videoHeight * scale));
@@ -122,8 +122,8 @@ export class CanvasFitLayout {
     this._resizeObserver?.disconnect();
     this._resizeObserver = null;
 
-    // 还原内联样式：音频可视化等播放器会复用同一个 canvas，残留的绝对定位
-    // 与 px 尺寸会让它们错位
+    // Restore inline styles: players such as the audio visualizer reuse the same canvas, and leftover absolute positioning
+    // and px sizes would misalign them
     if (this.canvas && this._prevStyle) {
       for (const prop of MANAGED_STYLE_PROPS) {
         this.canvas.style[prop] = this._prevStyle[prop] ?? "";

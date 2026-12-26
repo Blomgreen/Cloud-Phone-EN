@@ -170,12 +170,12 @@ export function buildToolEnv(extra = {}) {
  */
 export function requireJavaHomeMessage() {
   if (process.platform === "win32") {
-    return "需要 JDK 17+。请设置 CLOUD_PHONE_JAVA_HOME 或安装 JDK 17（Program Files\\Java）。";
+    return "JDK 17+ is required. Set CLOUD_PHONE_JAVA_HOME or install JDK 17 (Program Files\\Java).";
   }
 
   if (process.platform === "darwin") {
-    return "需要 JDK 17+。请设置 CLOUD_PHONE_JAVA_HOME、JAVA_HOME，或安装 Android Studio / Temurin 17。";
+    return "JDK 17+ is required. Set CLOUD_PHONE_JAVA_HOME or JAVA_HOME, or install Android Studio / Temurin 17.";
   }
 
-  return "需要 JDK 17+。请设置 CLOUD_PHONE_JAVA_HOME、JAVA_HOME，或安装 openjdk-17-jdk / Android Studio。";
+  return "JDK 17+ is required. Set CLOUD_PHONE_JAVA_HOME or JAVA_HOME, or install openjdk-17-jdk / Android Studio.";
 }

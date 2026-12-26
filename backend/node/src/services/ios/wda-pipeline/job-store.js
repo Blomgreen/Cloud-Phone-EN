@@ -10,7 +10,7 @@ export function createWdaPipelineJob(payload = {}) {
     status: "pending",
     step: "prepare",
     progress: 0,
-    message: "等待开始…",
+    message: "Waiting to start…",
     error: null,
     code: null,
     result: null,

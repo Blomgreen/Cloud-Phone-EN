@@ -103,7 +103,7 @@ export async function handleHarmonyCastWebSocket(ws, serial) {
   }
 
   logHarmonyCastInfo(serial, "ws.client.connected", { localPort: session.localPort });
-  appendHarmonyStartupLog(session, "后端：WebSocket 客户端已接入");
+  appendHarmonyStartupLog(session, "backend: WebSocket client connected");
 
   try {
     await ensureHarmonyCastPipe(serial);

@@ -54,7 +54,7 @@ export async function softRecoverSession(deps) {
 
   state.reauthenticating = true;
   state.sessionStateText = texts.sessionChecking;
-  logWarn("auth", "auth.session.recover", "会话失效，尝试静默恢复");
+  logWarn("auth", "auth.session.recover", "Session expired; attempting silent recovery");
 
   try {
     remember.resetAutoLogin();
@@ -62,7 +62,7 @@ export async function softRecoverSession(deps) {
     if (restored) {
       state.sessionStateText = texts.sessionValid;
       resetSessionExpiredGate();
-      logInfo("auth", "auth.session.restore", "通过 Cookie 恢复登录会话", {
+      logInfo("auth", "auth.session.restore", "Restored login session from cookie", {
         details: { sessionExpiresAt: restored.result.sessionExpiresAt },
       });
       return;

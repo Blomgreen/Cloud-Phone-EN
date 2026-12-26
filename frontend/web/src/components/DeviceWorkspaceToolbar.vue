@@ -77,7 +77,7 @@ defineProps({
   <div
     class="device-workspace-toolbar-layer"
     :class="{ 'device-workspace-toolbar-layer--floating': floating }"
-    aria-label="设备控制工具栏"
+    aria-label="Device control toolbar"
   >
     <div
       class="device-workspace__toolbar device-workspace-toolbar-layer__toolbar"
@@ -87,9 +87,9 @@ defineProps({
         'device-workspace-toolbar-layer__toolbar--vertical': floating && !longHorizontal,
       }"
       role="toolbar"
-      aria-label="设备控制"
+      aria-label="Device control"
     >
-      <!-- 控制权按钮插槽排在最前：它决定后面这些按键能不能按，先看到状态再动手 -->
+      <!-- The control lease slot comes first: it determines whether the following buttons are clickable, so check its state before acting -->
       <slot name="lease" />
       <template v-for="action in actions" :key="action.id">
         <div
@@ -115,7 +115,7 @@ defineProps({
             v-show="volumeMenuOpen"
             class="device-workspace__volume-menu"
             role="group"
-            aria-label="音量调节"
+            aria-label="Volume adjustment"
           >
             <button
               v-for="sub in volumeSubActions"

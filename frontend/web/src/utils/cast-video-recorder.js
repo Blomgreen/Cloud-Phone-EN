@@ -31,7 +31,7 @@ function pickVideoMp4MimeType() {
   const mimeType = pickMediaRecorderMimeType(VIDEO_MP4_MIME_CANDIDATES);
 
   if (!mimeType) {
-    throw new Error("当前浏览器不支持 MP4 录屏，请使用 Chrome 或 Edge。");
+    throw new Error("This browser does not support MP4 screen recording; use Chrome or Edge.");
   }
 
   return mimeType;
@@ -58,7 +58,7 @@ export class CastVideoRecorder {
     }
 
     if (!isCastVideoRecordingSupported()) {
-      throw new Error("当前浏览器不支持 MP4 录屏。");
+      throw new Error("This browser does not support MP4 screen recording.");
     }
 
     this.recordingName = displayName;
@@ -107,7 +107,7 @@ export class CastVideoRecorder {
         this.mediaRecorder = null;
         this.chunks = [];
         this.#releaseStream();
-        reject(new Error("MP4 录屏编码失败"));
+        reject(new Error("MP4 screen recording encoding failed"));
       };
 
       try {
@@ -116,7 +116,7 @@ export class CastVideoRecorder {
         this.mediaRecorder = null;
         this.chunks = [];
         this.#releaseStream();
-        reject(error instanceof Error ? error : new Error("停止录屏失败"));
+        reject(error instanceof Error ? error : new Error("Failed to stop recording"));
       }
     });
   }

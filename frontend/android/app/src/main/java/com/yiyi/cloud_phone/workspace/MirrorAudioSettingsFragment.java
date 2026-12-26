@@ -11,35 +11,35 @@ public class MirrorAudioSettingsFragment extends CastSettingsTabFragment {
         int sdk = host.getDeviceSdk();
         boolean audioDupSupported = sdk <= 0 || sdk >= 33;
 
-        form.addBanner("Web 投屏与视频同传时使用 PCM 到浏览器；仅音频模式为 48kHz 立体声 PCM。");
+        form.addBanner("Web casting sends PCM to the browser alongside video; audio-only mode is 48 kHz stereo PCM.");
 
         if (!videoDisabled) {
             form.addSwitch(
-                    "禁用音频",
-                    "对应 --no-audio。",
+                    "Disable audio",
+                    "Maps to --no-audio.",
                     CastJson.bool(audio, "disabled", false),
                     value -> CastJson.putBool(audio, "disabled", value)
             );
         }
 
         form.addSwitch(
-                "音频复制到设备",
+                "Copy audio to device",
                 audioDupSupported
-                        ? "开启后手机与浏览器同时出声，需 Android 13+。"
-                        : "本机 SDK 较低，仅浏览器播放。",
+                        ? "When on, both the phone and the browser play sound; requires Android 13+."
+                        : "This device has a lower SDK; browser playback only.",
                 CastJson.bool(audio, "audioDup", false),
                 value -> CastJson.putBool(audio, "audioDup", value)
         );
         form.addSpinner(
-                "音频源",
-                "output 为设备输出，playback 需 Android 13+。",
+                "Audio source",
+                "output is device output; playback requires Android 13+.",
                 CastOptionLists.audioSources(),
                 CastJson.text(audio, "source", "output"),
                 value -> CastJson.putText(audio, "source", value)
         );
         form.addSpinner(
-                "音频编码",
-                "对应 --audio-code，Web 投屏以 PCM 传输。",
+                "Audio codec",
+                "Maps to --audio-code; web casting transfers PCM.",
                 CastOptionLists.audioCodes(),
                 CastJson.text(audio, "audioCode", "opus"),
                 value -> {
@@ -48,22 +48,22 @@ public class MirrorAudioSettingsFragment extends CastSettingsTabFragment {
                 }
         );
         form.addSpinner(
-                "比特率",
-                "音频编码目标比特率（kbps）。",
+                "Bitrate",
+                "Target audio codec bitrate (kbps).",
                 CastOptionLists.audioBitrates(),
                 String.valueOf(CastJson.integer(audio, "bitRateKbps", 128)),
                 value -> CastJson.putInt(audio, "bitRateKbps", parseInt(value, 128))
         );
         form.addNumberField(
-                "缓冲 (ms)",
-                "Web 投屏当前忽略，仅保留配置项。",
+                "Buffer (ms)",
+                "Ignored by web casting for now; kept as a config option.",
                 String.valueOf(CastJson.integer(audio, "bufferMs", 0)),
                 false,
                 value -> CastJson.putInt(audio, "bufferMs", parseInt(value, 0))
         );
         form.addNumberField(
-                "输出缓冲 (ms)",
-                "Web 投屏当前忽略。",
+                "Output buffer (ms)",
+                "Ignored by web casting for now.",
                 String.valueOf(CastJson.integer(audio, "outputBufferMs", 0)),
                 false,
                 value -> CastJson.putInt(audio, "outputBufferMs", parseInt(value, 0))

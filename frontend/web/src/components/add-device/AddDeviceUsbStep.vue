@@ -1,9 +1,10 @@
 <script setup>
 /**
- * 添加设备弹窗的 USB 等待页（T-430 从 AddDeviceModal 抽出）。
+ * The USB waiting page of the Add Device dialog (extracted from AddDeviceModal in T-430).
  *
- * Android 与鸿蒙两个分支长得几乎一样，差别只有三处：鸿蒙没有插线示意图、
- * 设备列表只显示「已连接」、空态文案不同。用 variant 区分，避免两份重复模板。
+ * The Android and HarmonyOS branches look nearly identical, differing in only three places: HarmonyOS
+ * has no plug-in illustration, its device list shows only "Connected", and the empty-state copy differs.
+ * A variant prop distinguishes them, avoiding two duplicate templates.
  */
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
@@ -74,7 +75,7 @@ const desc = computed(() => (isHarmony.value ? t("devices.addDeviceModal.harmony
               <strong>{{ device.displayName || device.serial }}</strong>
               <span class="add-device-modal__usb-item-sub">{{ device.serial }}</span>
             </div>
-            <!-- 鸿蒙分支只列出已连接设备，状态恒为「已连接」 -->
+            <!-- The HarmonyOS branch lists only connected devices; the state is always "Connected" -->
             <span
               class="add-device-modal__usb-state"
               :class="

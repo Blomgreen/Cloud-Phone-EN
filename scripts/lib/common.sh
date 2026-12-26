@@ -37,14 +37,14 @@ cp_check_node() {
 cp_ensure_env_file() {
   local root="$1"
   if [ -f "$root/.env" ]; then
-    tui_log info ".env 已存在，跳过复制"
+    tui_log info ".env already exists; skipping copy"
     return 0
   fi
   if [ -f "$root/.env.example" ]; then
     cp "$root/.env.example" "$root/.env"
-    tui_log ok "已从 .env.example 创建 .env"
+    tui_log ok "Created .env from .env.example"
   else
-    tui_log warn "未找到 .env.example"
+    tui_log warn ".env.example not found"
   fi
 }
 
@@ -56,7 +56,7 @@ cp_npm_install_dir() {
 
 cp_npm_install_all() {
   local root="$1"
-  cp_npm_install_dir "$root" "根目录"
+  cp_npm_install_dir "$root" "repo root"
   cp_npm_install_dir "$root/backend/node" "backend/node"
   cp_npm_install_dir "$root/frontend/web" "frontend/web"
 }
@@ -64,14 +64,14 @@ cp_npm_install_all() {
 cp_try_build_scrcpy_server() {
   local root="$1"
   if [ ! -f "$root/tools/build-scrcpy-server.mjs" ]; then
-    tui_log warn "未找到 build-scrcpy-server.mjs，跳过"
+    tui_log warn "build-scrcpy-server.mjs not found; skipping"
     return 0
   fi
   if ! cp_check_node; then
-    tui_log warn "Node 不可用，跳过 scrcpy-server 编译"
+    tui_log warn "Node unavailable; skipping scrcpy-server build"
     return 0
   fi
-  tui_run "编译魔改 scrcpy-server（Gradle）" \
+  tui_run "Build the modified scrcpy-server (Gradle)" \
     bash -c "cd '$root' && node tools/build-scrcpy-server.mjs"
 }
 
@@ -83,10 +83,10 @@ cp_export_android_env_hint() {
   fi
   local guess="$HOME/Android/Sdk"
   if [ -d "$guess" ]; then
-    tui_log info "建议: export ANDROID_HOME=$guess"
+    tui_log info "Suggestion: export ANDROID_HOME=$guess"
     return 0
   fi
-  tui_log warn "未检测到 Android SDK，投屏前需 JDK 17+ 与 SDK"
+  tui_log warn "No Android SDK detected; JDK 17+ and the SDK are required before casting"
 }
 
 cp_finish_screen() {
@@ -100,11 +100,11 @@ cp_finish_screen() {
     backend_port="${BACKEND_PORT:-3000}"
   fi
   tui_clear
-  tui_box_open "安装完成"
-  tui_box_line "仓库: $root"
-  tui_box_line "启动: cd 仓库 && npm run dev"
-  tui_box_line "前端: http://localhost:${frontend_port}"
-  tui_box_line "后端: http://localhost:${backend_port}/health"
-  tui_box_line "默认账号: admin（请尽快改密）"
+  tui_box_open "Installation complete"
+  tui_box_line "Repository: $root"
+  tui_box_line "Start: cd into the repo && npm run dev"
+  tui_box_line "Frontend: http://localhost:${frontend_port}"
+  tui_box_line "Backend: http://localhost:${backend_port}/health"
+  tui_box_line "Default account: admin (change the password soon)"
   tui_box_close
 }

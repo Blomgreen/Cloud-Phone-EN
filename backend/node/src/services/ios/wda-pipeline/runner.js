@@ -90,19 +90,19 @@ export async function startWdaPipeline(input = {}) {
   const config = readWdaConfig();
 
   if (!prepare.ipaExists && !(Boolean(input.skipInstall) && Boolean(input.skipSign))) {
-    const error = new Error(`未找到 WDA IPA，请将文件放到 ${WDA_IPA_PATH}`);
+    const error = new Error(`WDA IPA not found; place the file at ${WDA_IPA_PATH}`);
     error.code = "wda_ipa_missing";
     throw error;
   }
 
   if (!prepare.pipelineExists) {
-    const error = new Error("WDA 安装脚本缺失。");
+    const error = new Error("WDA install script is missing.");
     error.code = "wda_pipeline_missing";
     throw error;
   }
 
   if (!input.skipSign && !isZsignWasmAvailable()) {
-    const error = new Error("未安装 zsign-wasm 签名依赖，请在 backend/node 目录执行 npm install。");
+    const error = new Error("The zsign-wasm signing dependency is not installed; run npm install in the backend/node directory.");
     error.code = "wda_signer_missing";
     throw error;
   }
@@ -142,7 +142,7 @@ export async function startWdaPipeline(input = {}) {
     status: "running",
     step: "prepare",
     progress: 0,
-    message: "正在启动 WDA 流水线…",
+    message: "Starting the WDA pipeline…",
   });
 
   child.stdin.write(`${JSON.stringify(pythonConfig)}\n`);
@@ -199,7 +199,7 @@ export async function startWdaPipeline(input = {}) {
     if (code !== 0) {
       updateWdaPipelineJob(job.id, {
         status: "error",
-        error: current.message || "WDA 流水线异常退出",
+        error: current.message || "The WDA pipeline exited unexpectedly",
         code: "wda_pipeline_failed",
       });
       return;
@@ -220,7 +220,7 @@ export async function startWdaPipeline(input = {}) {
           status: "completed",
           step: "connect",
           progress: 100,
-          message: "设备连接成功",
+          message: "Device connected",
           result: {
             ...current.result,
             device,
@@ -231,7 +231,7 @@ export async function startWdaPipeline(input = {}) {
           status: "error",
           step: "connect",
           progress: 100,
-          message: error instanceof Error ? error.message : "设备注册失败",
+          message: error instanceof Error ? error.message : "Device registration failed",
           error: error instanceof Error ? error.message : "connect_failed",
           code: "ios_connect_failed",
         });
@@ -244,7 +244,7 @@ export async function startWdaPipeline(input = {}) {
       status: "completed",
       step: "connect",
       progress: 100,
-      message: "流水线完成",
+      message: "Pipeline complete",
     });
   });
 

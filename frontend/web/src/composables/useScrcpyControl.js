@@ -23,7 +23,7 @@ export function useScrcpyControl(serialRef, screenSizeRef) {
     const serial = serialRef.value;
 
     if (!serial) {
-      return Promise.reject(new Error("设备序列号缺失"));
+      return Promise.reject(new Error("Device serial is missing"));
     }
 
     close();
@@ -32,7 +32,7 @@ export function useScrcpyControl(serialRef, screenSizeRef) {
       socket = new WebSocket(buildControlWebSocketUrl(serial));
 
       socket.addEventListener("open", () => resolve());
-      socket.addEventListener("error", () => reject(new Error("控制 WebSocket 连接失败")));
+      socket.addEventListener("error", () => reject(new Error("Control WebSocket connection failed")));
 
       socket.addEventListener("message", (event) => {
         if (typeof event.data !== "string") {

@@ -19,13 +19,13 @@ const emit = defineEmits(["update:show", "close-window", "switch-mirror", "retry
 
 const bodyText = computed(() => {
   const detail = String(props.detail || "").trim();
-  if (detail.includes("当前设备系统不允许创建虚拟显示")) {
+  if (detail.includes("does not allow creating a virtual display")) {
     return detail;
   }
   return (
-    "当前设备系统不允许创建虚拟显示（常见于 Android 15 / 部分华为等机型缺少 ADD_TRUSTED_DISPLAY 权限）。"
-    + "多应用独立窗口依赖虚拟屏，因此无法在此设备上使用。"
-    + (detail ? `\n\n技术详情：${detail}` : "")
+    "The device system does not allow creating a virtual display (common on Android 15 and some Huawei models missing the ADD_TRUSTED_DISPLAY permission)."
+    + "Multi-app independent windows rely on a virtual display, so they cannot be used on this device."
+    + (detail ? `\n\nTechnical details: ${detail}` : "")
   );
 });
 
@@ -38,16 +38,16 @@ function closeModal() {
   <NModal
     :show="show"
     preset="card"
-    title="无法创建虚拟屏"
+    title="Unable to create a virtual display"
     :mask-closable="false"
     style="width: min(460px, 92vw)"
     @update:show="(open) => emit('update:show', open)"
   >
     <p class="multi-app-vd-error__body">{{ bodyText }}</p>
     <ul class="multi-app-vd-error__tips">
-      <li>可改用「镜像投屏」操作主屏幕</li>
-      <li>或等待厂商系统升级（官方 scrcpy 在 Android 16 起恢复该权限）</li>
-      <li>部分机型可尝试解锁屏幕后重试</li>
+      <li>You can switch to Mirror casting to control the main screen</li>
+      <li>Or wait for a vendor system update (official scrcpy regains this permission on Android 16+)</li>
+      <li>On some models, unlocking the screen and retrying may help</li>
     </ul>
     <div class="multi-app-vd-error__actions">
       <UiButton
@@ -57,7 +57,7 @@ function closeModal() {
           emit('close-window');
         "
       >
-        关闭窗口
+        Close window
       </UiButton>
       <UiButton
         variant="ghost"
@@ -66,7 +66,7 @@ function closeModal() {
           emit('retry');
         "
       >
-        重试
+        Retry
       </UiButton>
       <UiButton
         variant="primary"
@@ -75,7 +75,7 @@ function closeModal() {
           emit('switch-mirror');
         "
       >
-        切换镜像投屏
+        Switch to mirror casting
       </UiButton>
     </div>
   </NModal>

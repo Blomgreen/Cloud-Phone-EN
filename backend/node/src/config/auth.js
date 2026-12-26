@@ -1,5 +1,5 @@
 export const AUTH_COOKIE_NAME = "cloud_phone_session";
-/** 只读分享令牌的 cookie：与管理员会话分开，便于「看一眼画面」而不交出写权限。 */
+/** Cookie for the read-only share token: kept separate from the admin session so someone can "just watch the screen" without receiving write access. */
 export const SHARE_COOKIE_NAME = "cloud_phone_share";
 export const DEFAULT_PASSWORD = "admin";
 export const PASSWORD_MIN_LENGTH = 6;

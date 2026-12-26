@@ -79,8 +79,8 @@ const { options: encoderOptions } = useVideoEncoderOptions(
   ({ from, to }) => {
     feedback.warning(
       to
-        ? `当前浏览器无法解码 ${formatCodecPrefix(from.codec)}，已自动回退 ${formatCodecPrefix(to.codec)}（${to.value}）。`
-        : `当前浏览器无法解码 ${formatCodecPrefix(from.codec)}，且设备未提供其它编码器，投屏会黑屏。`,
+        ? `This browser cannot decode ${formatCodecPrefix(from.codec)}; automatically fell back to ${formatCodecPrefix(to.codec)} (${to.value}).`
+        : `This browser cannot decode ${formatCodecPrefix(from.codec)} and the device provides no other encoder; the cast will show a black screen.`,
     );
   },
 );
@@ -148,7 +148,7 @@ function getSettings() {
   return settings;
 }
 
-/** Toolbar「旋转」: same field as「预览旋转 (°)」. */
+/** Toolbar "Rotate": same field as "Preview rotation (°)". */
 function stepPreviewRotationDeg() {
   settings.video.rotationDeg = nextPreviewRotationDeg(settings.video.rotationDeg);
   return settings.video.rotationDeg;
@@ -186,8 +186,8 @@ defineExpose({ getSettings, stepPreviewRotationDeg });
           </NCollapse>
 
           <div v-if="casting" class="mirror-settings__lock">
-            <NText strong>投屏进行中，参数已锁定</NText>
-            <NText depth="3">停止投屏后可修改</NText>
+            <NText strong>Casting in progress; options are locked</NText>
+            <NText depth="3">Stop the cast to change them</NText>
           </div>
         </div>
       </template>

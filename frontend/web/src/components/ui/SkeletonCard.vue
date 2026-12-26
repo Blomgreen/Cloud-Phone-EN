@@ -2,8 +2,8 @@
 import { computed } from "vue";
 
 /**
- * 骨架卡：纯 CSS shimmer（不引入依赖），用于首屏/加载态占位。
- * count > 1 时按设备画廊同样的网格自适应排列，避免加载完成瞬间布局跳动。
+ * Skeleton card: pure CSS shimmer (no dependencies), used as a first-paint/loading placeholder.
+ * When count > 1 it lays out in the same adaptive grid as the device gallery, avoiding a layout jump when loading finishes.
  */
 const props = defineProps({
   count: {
@@ -14,7 +14,7 @@ const props = defineProps({
     type: [String, Number],
     default: "14rem",
   },
-  /** 读屏提示文案（可选），卡片本身 aria-hidden */
+  /** Screen-reader hint text (optional); the card itself is aria-hidden */
   label: {
     type: String,
     default: "",

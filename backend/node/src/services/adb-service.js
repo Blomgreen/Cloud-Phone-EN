@@ -123,7 +123,7 @@ export async function connectDeviceByHost(host, preferredPort, options = {}) {
 export async function disconnectWirelessDevice(serial) {
   return runWithAdbLock(async () => {
     if (!isWirelessAdbSerial(serial)) {
-      const error = new Error("USB 连接的设备不支持断开。");
+      const error = new Error("USB-connected devices cannot be disconnected.");
       error.code = "usb_device_not_disconnectable";
       throw error;
     }

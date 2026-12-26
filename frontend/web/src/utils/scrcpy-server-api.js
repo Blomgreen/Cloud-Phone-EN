@@ -14,7 +14,7 @@ async function postRawFile(url, file) {
   const result = await parseEncryptedFetchResponse(response);
 
   if (!response.ok || result?.success === false) {
-    throw new Error(result?.message ?? `安装失败（HTTP ${response.status}）`);
+    throw new Error(result?.message ?? `Installation failed (HTTP ${response.status})`);
   }
 
   return result;

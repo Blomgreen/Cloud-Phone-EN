@@ -195,13 +195,13 @@ export function useDeviceTerminal(props) {
     const serial = props.device.value?.serial;
 
     if (!serial) {
-      errorMessage.value = "设备序列号无效";
+      errorMessage.value = "Invalid device serial";
       status.value = "error";
       return;
     }
 
     if (!props.device.value?.connected) {
-      errorMessage.value = "设备未在线";
+      errorMessage.value = "Device offline";
       status.value = "error";
       return;
     }
@@ -246,7 +246,7 @@ export function useDeviceTerminal(props) {
     });
 
     socket.addEventListener("error", () => {
-      errorMessage.value = "终端连接失败";
+      errorMessage.value = "Terminal connection failed";
       status.value = "error";
     });
 

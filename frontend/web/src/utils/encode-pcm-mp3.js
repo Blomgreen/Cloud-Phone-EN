@@ -19,7 +19,7 @@ export function encodeInterleavedPcmToMp3(interleavedStereo, sampleRate = 48_000
     encoder = new Mp3Encoder(2, sampleRate, kbps);
   } catch (error) {
     throw new Error(
-      error instanceof Error ? error.message : "MP3 编码器初始化失败",
+      error instanceof Error ? error.message : "MP3 encoder initialization failed",
     );
   }
 

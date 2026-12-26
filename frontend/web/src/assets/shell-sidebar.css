@@ -70,8 +70,8 @@
   font-size: 0.9rem;
   line-height: 1.2;
   font-weight: 500;
-  /* ≤900px 侧栏变横排后可用宽度只够一行，按钮文字不能折行（曾把「退出登录」
-     拆成竖排四个字） */
+  /* ≤900px: the sidebar becomes horizontal and only one line fits; button text must not wrap (it once split Log out
+        into four stacked characters) */
   white-space: nowrap;
 }
 

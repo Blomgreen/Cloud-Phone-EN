@@ -15,7 +15,7 @@ export async function getPackageDetail(serial, packageName) {
     });
 
     if (!stdout || stdout.includes("Unable to find package") || stdout.length < 50) {
-      const err = new Error("未找到该应用或无法读取包信息。");
+      const err = new Error("App not found, or unable to read package info.");
       err.code = "package_not_found";
       throw err;
     }

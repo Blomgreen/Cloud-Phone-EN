@@ -318,7 +318,7 @@ public final class MultiAppWindowCastSession {
             return;
         }
         if (reconnectAttempts >= 3) {
-            presentError(reason == null ? "画面中断，重连失败" : reason);
+            presentError(reason == null ? "Video interrupted; reconnection failed" : reason);
             return;
         }
         reconnectAttempts += 1;
@@ -350,7 +350,7 @@ public final class MultiAppWindowCastSession {
             return;
         }
         if (callback != null) {
-            callback.onError(message == null || message.isEmpty() ? "投屏启动失败" : message);
+            callback.onError(message == null || message.isEmpty() ? "Failed to start casting" : message);
         }
     }
 }

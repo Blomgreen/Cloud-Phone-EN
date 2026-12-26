@@ -26,7 +26,7 @@ export class CastAudioMp3Recorder {
     }
 
     if (!isCastAudioRecordingSupported()) {
-      throw new Error("当前浏览器不支持音频录制。");
+      throw new Error("This browser does not support audio recording.");
     }
 
     await capture.resumeForUserPlayback?.();
@@ -57,14 +57,14 @@ export class CastAudioMp3Recorder {
 
     if (!pcm?.length) {
       throw new Error(
-        "未采集到音频数据。请确认仅音频投屏已连接、设备正在出声，并录制至少数秒。",
+        "No audio data was captured. Make sure the audio-only cast is connected, the device is producing sound, and you record for at least a few seconds.",
       );
     }
 
     const blob = encodeInterleavedPcmToMp3(pcm);
 
     if (!blob?.size) {
-      throw new Error("MP3 编码失败，请重试。");
+      throw new Error("MP3 encoding failed; please retry.");
     }
 
     return blob;

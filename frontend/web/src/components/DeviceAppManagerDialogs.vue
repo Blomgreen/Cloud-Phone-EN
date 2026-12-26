@@ -28,7 +28,7 @@ const emit = defineEmits([
     class="device-apps__detail-modal"
     role="dialog"
     aria-modal="true"
-    aria-label="应用详情"
+    aria-label="App details"
     @click="emit('close-detail')"
   >
     <div class="device-apps__detail-card" @click.stop>
@@ -39,24 +39,24 @@ const emit = defineEmits([
           </h4>
           <p class="device-apps__detail-sub">{{ selectedPackage }}</p>
         </div>
-        <button type="button" class="device-files__close" title="关闭" @click="emit('close-detail')">
+        <button type="button" class="device-files__close" title="Close" @click="emit('close-detail')">
           ×
         </button>
       </header>
 
       <div class="device-apps__detail-body" aria-live="polite">
-        <p v-if="detailLoading" class="device-files__status">正在读取详情…</p>
+        <p v-if="detailLoading" class="device-files__status">Loading details…</p>
         <p v-else-if="detailError" class="device-files__status device-files__status--error">
           {{ detailError }}
         </p>
         <div v-else-if="detail" class="device-apps__detail-inner">
           <dl class="device-apps__dl">
             <div>
-              <dt>包名</dt>
+              <dt>Package name</dt>
               <dd>{{ detail.packageName }}</dd>
             </div>
             <div v-if="detail.versionName || detail.versionCode">
-              <dt>版本</dt>
+              <dt>Version</dt>
               <dd>
                 {{ detail.versionName || "—" }}
                 <span v-if="detail.versionCode" class="device-apps__muted"
@@ -72,15 +72,15 @@ const emit = defineEmits([
               </dd>
             </div>
             <div>
-              <dt>状态</dt>
-              <dd>{{ detail.enabled ? "已启用" : "已冻结（用户）" }}</dd>
+              <dt>Status</dt>
+              <dd>{{ detail.enabled ? "Enabled" : "Frozen (user)" }}</dd>
             </div>
             <div v-if="detail.dataDir">
-              <dt>数据目录</dt>
+              <dt>Data directory</dt>
               <dd class="device-apps__mono">{{ detail.dataDir }}</dd>
             </div>
             <div v-if="detail.codePath">
-              <dt>安装路径</dt>
+              <dt>Install path</dt>
               <dd class="device-apps__mono">{{ detail.codePath }}</dd>
             </div>
           </dl>
@@ -91,10 +91,10 @@ const emit = defineEmits([
             type="button"
             class="device-apps__btn"
             :disabled="actionBusy || detail?.system"
-            :title="detail?.system ? '不建议卸载系统应用' : ''"
+            :title="detail?.system ? 'Uninstalling a system app is not recommended' : ''"
             @click="emit('request-uninstall')"
           >
-            卸载…
+            Uninstall…
           </button>
           <button
             type="button"
@@ -102,7 +102,7 @@ const emit = defineEmits([
             :disabled="actionBusy"
             @click="emit('freeze-toggle')"
           >
-            {{ detail?.enabled ? "冻结" : "解冻" }}
+            {{ detail?.enabled ? "Freeze" : "Unfreeze" }}
           </button>
           <button
             type="button"
@@ -110,7 +110,7 @@ const emit = defineEmits([
             :disabled="actionBusy"
             @click="emit('extract-apk')"
           >
-            提取 APK
+            Extract APK
           </button>
           <button
             type="button"
@@ -118,7 +118,7 @@ const emit = defineEmits([
             :disabled="!detail?.dataDir"
             @click="emit('open-data-dir')"
           >
-            打开 data 目录
+            Open data directory
           </button>
         </div>
       </div>
@@ -133,9 +133,9 @@ const emit = defineEmits([
     aria-labelledby="apps-uninstall-title"
   >
     <div class="device-apps__confirm-card" @click.stop>
-      <h4 id="apps-uninstall-title">确认卸载</h4>
+      <h4 id="apps-uninstall-title">Confirm uninstall</h4>
       <p>
-        将卸载「{{ uninstallTarget.label }}」（{{ uninstallTarget.packageName }}），此操作不可撤销。
+        "{{ uninstallTarget.label }}" ({{ uninstallTarget.packageName }}) will be uninstalled. This cannot be undone.
       </p>
       <div class="device-apps__confirm-actions">
         <button
@@ -144,7 +144,7 @@ const emit = defineEmits([
           :disabled="actionBusy"
           @click="emit('cancel-uninstall')"
         >
-          取消
+          Cancel
         </button>
         <button
           type="button"
@@ -152,7 +152,7 @@ const emit = defineEmits([
           :disabled="actionBusy"
           @click="emit('confirm-uninstall')"
         >
-          确认卸载
+          Confirm uninstall
         </button>
       </div>
     </div>

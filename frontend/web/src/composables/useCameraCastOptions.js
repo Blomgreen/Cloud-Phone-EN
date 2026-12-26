@@ -40,7 +40,7 @@ export function useCameraCastOptions(getSerial) {
       }
     } catch (requestError) {
       encodersError.value =
-        requestError instanceof Error ? requestError.message : "加载编码器列表失败。";
+        requestError instanceof Error ? requestError.message : "Failed to load the encoder list.";
       videoEncoders.value = [...FALLBACK_VIDEO_ENCODERS];
       deviceAudioEncoders.value = [];
     } finally {
@@ -68,7 +68,7 @@ export function useCameraCastOptions(getSerial) {
       }
 
       error.value =
-        requestError instanceof Error ? requestError.message : "加载摄像头信息失败。";
+        requestError instanceof Error ? requestError.message : "Failed to load camera information.";
       cameras.value = [];
     } finally {
       if (generation === loadGeneration) {

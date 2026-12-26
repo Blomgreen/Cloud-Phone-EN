@@ -11,7 +11,7 @@ const DEFAULT_SETTINGS = Object.freeze({
 });
 const DEFAULT_PREFERENCES = Object.freeze({
   theme: "light",
-  locale: "zh-CN",
+  locale: "en-US",
 });
 const DEFAULT_RUNTIME_STATE = Object.freeze({
   activeTab: "devices",

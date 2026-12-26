@@ -52,7 +52,7 @@ export async function loginRequest(password) {
   const envelope = await response.json();
 
   if (!envelope?.encrypted) {
-    throw new Error(envelope.message ?? envelope.error ?? "登录响应未加密。");
+    throw new Error(envelope.message ?? envelope.error ?? "Login response not encrypted.");
   }
 
   if (!response.ok) {

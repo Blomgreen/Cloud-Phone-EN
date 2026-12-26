@@ -28,11 +28,11 @@ export async function downloadDeviceFile(serial, devicePath, filenameHint) {
   // helper decrypt, surface "session expired", and raise the server message.
   if (contentType.includes("application/json")) {
     const result = await parseEncryptedFetchResponse(response);
-    throw new Error(result?.message ?? result?.error ?? "下载失败。");
+    throw new Error(result?.message ?? result?.error ?? "Download failed.");
   }
 
   if (!response.ok) {
-    throw new Error(`下载失败（HTTP ${response.status}）。`);
+    throw new Error(`Download failed (HTTP ${response.status}).`);
   }
 
   const fileBlob = await response.blob();

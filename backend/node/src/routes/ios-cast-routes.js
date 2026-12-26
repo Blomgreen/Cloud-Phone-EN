@@ -88,7 +88,7 @@ export async function handleIosCastWebSocket(ws, serial) {
   }
 
   logIosCastInfo(serial, "ws.client.connected", { endpoint: session.endpoint });
-  appendIosStartupLog(session, "后端：WebSocket 客户端已接入");
+  appendIosStartupLog(session, "backend: WebSocket client connected");
 
   try {
     await ensureIosCastPipe(serial);

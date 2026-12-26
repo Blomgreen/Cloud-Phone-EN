@@ -1,7 +1,7 @@
-# 本地构建镜像（context 为仓库根目录，当前机器架构）
-# Linux 默认 host 网络；Mac/Windows 叠加 docker-compose.bridge.yml
-# 多架构请用 build-multiarch.sh
-# 用法:
+# Build images locally (context is the repo root, current machine architecture)
+# Linux defaults to host networking; Mac/Windows layer on docker-compose.bridge.yml
+# For multi-arch builds use build-multiarch.sh
+# Usage:
 #   ./compose.sh -f docker-compose.build.yml up -d --build
 #   docker compose -f docker-compose.build.yml --env-file ../.env up -d --build
 name: cloud-phone
@@ -24,7 +24,7 @@ services:
       CLOUD_PHONE_DATA_DIR: /data
     volumes:
       - ./data:/data
-    # 与 docker-compose.yml 对齐：容器内已是 uid 10001，禁止提权程序获得新权限
+    # Aligned with docker-compose.yml: the container already runs as uid 10001; block privilege-escalating binaries
     security_opt:
       - no-new-privileges:true
     cap_drop:

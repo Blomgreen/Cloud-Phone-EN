@@ -1,10 +1,10 @@
 /**
- * WebSocket 视频流的连接生命周期（T-433 从 useDeviceScrcpyCast 抽出）。
+ * WebSocket video stream connection lifecycle (extracted from useDeviceScrcpyCast in T-433).
  *
- * 为什么这一整段不能被切得更碎：它围绕三个局部变量（settled / videoPipeLive /
- * streamParametersSent）做「谁先到就软就绪、否则超时硬失败」的仲裁，拆开就必须把
- * 这些状态外提成模块级字段，反而更容易在多次连接之间串味。这里保留单函数 +
- * 内联闭包，只是把与连接无关的判断（首帧 sniff、错误文案）移到 cast-stream-probe.js。
+ * Why this whole section cannot be split further: it arbitrates around three local variables (settled / videoPipeLive /
+ * streamParametersSent) with "soft-ready on whichever arrives first, otherwise hard-fail on timeout"; splitting it would require
+ * hoisting this state into module-level fields, which is more prone to cross-contamination between connections. This keeps a single function +
+ * inline closures, moving only the connection-independent checks (first-frame sniff, error wording) to cast-stream-probe.js.
  */
 import { unref } from "vue";
 
@@ -29,7 +29,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
       const canvas = canvasRef.value;
 
       if (!canvas) {
-        reject(new Error("投屏画布未就绪"));
+        reject(new Error("Cast canvas not ready"));
         return;
       }
 
@@ -38,8 +38,8 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
       ctx.player.value = nextPlayer;
       nextPlayer.onFirstFrameRendered = frameState.markFirstFrameRendered;
       if (!audioOnly && typeof nextPlayer.onNeedKeyframe !== "undefined") {
-        // 丢包后请求关键帧要限速：设备端每次 RESET_VIDEO 都会真的重编一帧，
-        // 连发会把弱网变成反复卡顿。
+        // Rate-limit keyframe requests after packet loss: each RESET_VIDEO makes the device truly re-encode a frame,
+        // and firing them back-to-back turns a weak network into repeated stutter.
         let lastResetAt = 0;
         nextPlayer.onNeedKeyframe = () => {
           const now = Date.now();
@@ -50,7 +50,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
           try {
             socketApi.sendControl(serializeResetVideo());
           } catch {
-            // 关键帧请求是尽力而为：socket 已断时静默即可，由 close 事件统一收尾。
+            // Keyframe requests are best-effort: stay silent when the socket is already down; the close event handles cleanup.
           }
         };
       }
@@ -127,16 +127,16 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
         }
         // Prefer soft-ready over hard-fail: VD may exist while decode still warms up.
         if (streamParametersSent) {
-          appendStartupLog("首帧较慢，先结束等待（继续收流）");
+          appendStartupLog("First frame is slow; ending the wait early (keeping the stream)");
           settleReady();
           return;
         }
-        failReady(new Error("等待视频超时，请重试"));
+        failReady(new Error("Timed out waiting for video; please retry"));
       }, 8_000);
 
       const sendStreamParameters = (reason) => {
         if (!ctx.socket || ctx.socket.readyState !== WebSocket.OPEN) {
-          appendStartupLog(`流参数未发送（socket 未就绪，${reason}）`);
+          appendStartupLog(`Stream parameters not sent (socket not ready, ${reason})`);
           return false;
         }
 
@@ -149,11 +149,11 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
           copy.set(body);
           socketApi.sendControl(copy);
           streamParametersSent = true;
-          appendStartupLog(`已发送流参数 (${reason}, ${copy.byteLength}B)`);
+          appendStartupLog(`Stream parameters sent (${reason}, ${copy.byteLength}B)`);
           return true;
         } catch (error) {
           appendStartupLog(
-            `流参数发送失败 (${reason}): ${error instanceof Error ? error.message : String(error)}`,
+            `Stream parameters send failed (${reason}): ${error instanceof Error ? error.message : String(error)}`,
           );
           return false;
         }
@@ -173,7 +173,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
       };
 
       ctx.socket.addEventListener("open", () => {
-        appendStartupLog("WebSocket 已连接");
+        appendStartupLog("WebSocket connected");
         sendStreamParameters("ws-open");
         scheduleStreamParamRetries();
         socketApi.queueStartAppAfterConnect(400);
@@ -182,7 +182,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
         settleFallbackTimer = setTimeout(() => {
           settleFallbackTimer = null;
           if (!settled && streamParametersSent) {
-            appendStartupLog("流参数已发送，结束连接等待");
+            appendStartupLog("Stream parameters sent; ending the connection wait");
             settleReady();
           }
         }, 700);
@@ -195,7 +195,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
             const friendly = formatCastErrorForUser(castError);
             ctx.status.value = "error";
             ctx.errorMessage.value = friendly;
-            appendStartupLog(`设备报错：${castError.code} ${castError.message || ""}`.trim());
+            appendStartupLog(`Device error: ${castError.code} ${castError.message || ""}`.trim());
             clearStreamParamRetry();
             clearSettleFallback();
             failReady(new Error(friendly));
@@ -207,7 +207,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
           videoPipeLive = true;
           clearStreamParamRetry();
           clearSettleFallback();
-          appendStartupLog("已收到视频流");
+          appendStartupLog("Video stream received");
           if (!settled && !audioOnly) {
             settleReady();
           }
@@ -223,10 +223,10 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
             errorMessage: ctx.errorMessage,
             onInitialInfo: () => {
               if (!streamParametersSent) {
-                appendStartupLog("设备已响应，发送流参数");
+                appendStartupLog("Device responded; sending stream parameters");
                 sendStreamParameters("scrcpy-initial");
               } else {
-                appendStartupLog("设备已响应，流参数已发送");
+                appendStartupLog("Device responded; stream parameters already sent");
                 clearStreamParamRetry();
               }
               streamParamRecovered = true;
@@ -257,7 +257,7 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
       });
 
       ctx.socket.addEventListener("error", () => {
-        failReady(new Error("投屏 WebSocket 连接失败"));
+        failReady(new Error("Cast WebSocket connection failed"));
       });
 
       ctx.socket.addEventListener("close", (event) => {
@@ -266,14 +266,14 @@ export function createCastStreamConnection({ ctx, canvasRef, castOptionsRef, soc
         if (!settled) {
           const reason = typeof event.reason === "string" && event.reason.trim()
             ? event.reason.trim()
-            : "投屏 WebSocket 连接已关闭";
+            : "Cast WebSocket connection closed";
           failReady(new Error(reason));
           return;
         }
 
         if (ctx.status.value === "streaming") {
           ctx.status.value = "error";
-          ctx.errorMessage.value = "投屏连接已断开";
+          ctx.errorMessage.value = "Cast connection lost";
         }
       });
     });

@@ -35,7 +35,7 @@ export function useDevices(
       error.value = "";
     } catch (requestError) {
       if (devices.value.length === 0 && !isSessionExpiredError(requestError)) {
-        error.value = getErrorMessage(requestError, "设备列表加载失败。");
+        error.value = getErrorMessage(requestError, "Failed to load the device list.");
       }
     } finally {
       initialLoading.value = false;

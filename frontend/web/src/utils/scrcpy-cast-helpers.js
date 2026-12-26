@@ -86,7 +86,7 @@ export function handleWsScrcpyBinary(ctx, data) {
       nextPlayer.hasRenderedFrame
     ) {
       status.value = "error";
-      errorMessage.value = `H.264 解码失败：${nextPlayer.lastError}`;
+      errorMessage.value = `H.264 decode failed: ${nextPlayer.lastError}`;
     }
     return;
   }

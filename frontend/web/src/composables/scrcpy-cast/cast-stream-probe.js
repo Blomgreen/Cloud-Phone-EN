@@ -1,9 +1,9 @@
 /**
- * 视频流二进制帧的识别与设备错误文案归一（T-433 从 useDeviceScrcpyCast 抽出）。
+ * Video stream binary frame detection and device error wording normalization (extracted from useDeviceScrcpyCast in T-433).
  *
- * 为什么单独放：这两段都是「纯判断」，不含连接状态，抽出来可以单独验证——
- * 首帧 sniff 一旦写错，表现为 beginCast 永远不返回（多开窗口卡在 loading 遮罩），
- * 很难在联调里定位，所以让它保持小而可测。
+ * Why kept separate: both are "pure checks" with no connection state, so extracting them makes them independently verifiable —
+ * if the first-frame sniff is wrong, beginCast never returns (multi-app windows stuck on the loading overlay),
+ * which is hard to locate during integration, so it stays small and testable.
  */
 import {
   formatVirtualDisplayUserMessage,
@@ -11,11 +11,11 @@ import {
 } from "../../utils/cast-error-message.js";
 
 /**
- * 判断一帧二进制数据是否已经是视频流（而不是握手期的控制回包）。
+ * Decide whether a binary frame is already the video stream (rather than a control reply during the handshake).
  *
- * 原理：scrcpy 的视频包以 12 字节帧头开头，前 4 字节是 PTS 高 32 位；
- * 新协议的视频包以 0x00 0x00 0x01 起始，旧协议用 0x00 0x00 0x00 0x01。
- * 只看前 4 字节就够——真正的解码交给 player，这里只为「流已活」这个事实。
+ * Rationale: scrcpy video packets start with a 12-byte frame header whose first 4 bytes are the high 32 bits of the PTS;
+ * new-protocol video packets start with 0x00 0x00 0x01, the old protocol uses 0x00 0x00 0x00 0x01.
+ * Looking at the first 4 bytes is enough — real decoding is left to the player; this only establishes that "the stream is alive".
  */
 export function isVideoStreamStart(data) {
   if (!(data instanceof ArrayBuffer || ArrayBuffer.isView(data))) {
@@ -37,12 +37,12 @@ export function isVideoStreamStart(data) {
 }
 
 /**
- * 把设备回报的错误码/信息翻成用户能看懂的一句。
- * 虚拟显示（多开）失败的后端文案是给开发看的，必须替换成带操作建议的版本。
+ * Translate the error code/message reported by the device into one user-readable sentence.
+ * The backend wording for virtual-display (multi-app) failures is written for developers and must be replaced with an actionable version.
  */
 export function formatCastErrorForUser(castError) {
   const raw = castError?.message || castError?.code;
   return isVirtualDisplayError(raw)
     ? formatVirtualDisplayUserMessage(castError?.message)
-    : castError?.message || "投屏失败";
+    : castError?.message || "Cast failed";
 }

@@ -22,7 +22,7 @@ public final class MultiAppVdErrorDialog {
         String message = MultiAppVdErrorHelper.formatUserMessage(detail);
         AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(R.string.multi_app_vd_error_title)
-                .setMessage(message + "\n\n• 可改用「镜像投屏」操作主屏幕\n• 或等待厂商系统升级\n• 部分机型可尝试解锁屏幕后重试")
+                .setMessage(message + "\n\n• Switch to Mirror cast to operate the home screen\n• Or wait for an OEM system update\n• On some models, unlock the screen and try again")
                 .setCancelable(false)
                 .setNegativeButton(R.string.multi_app_vd_close_window, (d, w) -> {
                     if (onCloseWindow != null) {

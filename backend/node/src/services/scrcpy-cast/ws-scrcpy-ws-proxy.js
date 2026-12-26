@@ -223,7 +223,7 @@ export async function proxyWebSocket(clientWs, remoteUrl, options = {}) {
   });
 
   logCastInfo(serial, "ws.proxy.ready", { remoteUrl, stats: counters });
-  appendCastStartupLog(getCastSession(serial), "后端：WebSocket 代理已连接设备 scrcpy-server");
+  appendCastStartupLog(getCastSession(serial), "backend: WebSocket proxy connected to the device scrcpy-server");
 
   return remoteWs;
 }
