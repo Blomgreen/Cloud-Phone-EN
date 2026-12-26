@@ -30,13 +30,13 @@ export const DEVICE_WORKSPACE_ACTIONS = [
     title: "Record the cast: saves MP4 with video, MP3 for audio only",
   },
   {
-    id: "paste-clipboard",
-    label: "Paste text",
+    id: "send-text",
+    label: "Send text",
     icon: "clipboard-paste",
-    kind: "paste-clipboard",
+    kind: "send-text",
     pressHold: false,
     title:
-      "Paste this PC's clipboard into the phone: copies it to the phone clipboard and presses Paste. Focus a text field on the phone first",
+      "Type text here and send it to the phone; it is typed into the field that is focused on the phone",
   },
   {
     id: "files",

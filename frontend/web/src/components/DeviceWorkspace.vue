@@ -10,6 +10,7 @@ import DeviceFileExplorer from "./DeviceFileExplorer.vue";
 import DeviceTerminal from "./DeviceTerminal.vue";
 import DeviceWorkspaceToolbar from "./DeviceWorkspaceToolbar.vue";
 import DeviceWorkspaceLeftPanel from "./DeviceWorkspaceLeftPanel.vue";
+import SendTextToPhoneModal from "./SendTextToPhoneModal.vue";
 import MultiAppDesktop from "./multi-app/MultiAppDesktop.vue";
 import MirrorSearchableSelect from "./mirror/MirrorSearchableSelect.vue";
 import { useDeviceWorkspaceToolbar } from "../composables/useDeviceWorkspaceToolbar.js";
@@ -58,6 +59,7 @@ const filesExplorerOpen = ref(false);
 const filesExplorerPath = ref(null);
 const appsManagerOpen = ref(false);
 const terminalOpen = ref(false);
+const sendTextOpen = ref(false);
 const mobileCastOptionsOpen = ref(false);
 const isMobileLayout = ref(false);
 const mobileCastOptionsInitialized = ref(false);
@@ -79,6 +81,7 @@ const fullscreenMobileToolbarActionIds = new Set([
   "volume",
   "screenshot",
   "record",
+  "send-text",
 ]);
 
 const {
@@ -126,6 +129,13 @@ const {
   onOpenTerminal: () => {
     terminalOpen.value = true;
     logInfo("ui", "modal.terminal.open", "Open terminal", {
+      deviceSerial: props.device.serial,
+      deviceName: props.device.displayName ?? props.device.serial,
+    });
+  },
+  onOpenSendText: () => {
+    sendTextOpen.value = true;
+    logInfo("ui", "modal.sendtext.open", "Open send text", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
@@ -209,6 +219,23 @@ const toolbarActions = computed(() => {
 
 function handleCameraControl(payload) {
   castViewportRef.value?.sendCameraControl?.(payload);
+}
+
+function handleSendText(value) {
+  const text = String(value ?? "");
+
+  if (!text) {
+    return;
+  }
+
+  castViewportRef.value?.sendInjectText?.(text);
+  sendTextOpen.value = false;
+  feedback.info("Text sent to the phone");
+  logInfo("ui", "modal.sendtext.submit", "Send text to phone", {
+    deviceSerial: props.device.serial,
+    deviceName: props.device.displayName ?? props.device.serial,
+    details: { length: text.length },
+  });
 }
 
 async function startCast(options) {
@@ -695,6 +722,12 @@ async function handleViewportFullscreenChange(isFullscreen) {
       :device="device"
       :open="terminalOpen"
       @close="terminalOpen = false"
+    />
+    <SendTextToPhoneModal
+      :open="sendTextOpen"
+      :device-name="device.displayName ?? device.serial"
+      @close="sendTextOpen = false"
+      @send="handleSendText"
     />
   </section>
 </template>

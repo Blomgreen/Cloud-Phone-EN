@@ -71,7 +71,7 @@ export function createToolbarActionPresentation({
       return !isWebCastSession();
     }
 
-    if (action.kind === "paste-clipboard") {
+    if (action.kind === "send-text") {
       return !isWebCastSession();
     }
 

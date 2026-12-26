@@ -159,6 +159,7 @@ defineExpose({
   toggleCastRecording: (...args) => cast.toggleCastRecording(...args),
   resumeCastAudio: (...args) => cast.resumeCastAudio(...args),
   sendCameraControl: (...args) => cast.sendCameraControl(...args),
+  sendInjectText: (...args) => cast.sendInjectText(...args),
   pasteClipboardToDevice: (...args) => cast.pasteClipboardToDevice(...args),
   copyClipboardFromDevice: (...args) => cast.copyClipboardFromDevice(...args),
   getEffectiveScreenSize: () => cast.getEffectiveScreenSize(),
