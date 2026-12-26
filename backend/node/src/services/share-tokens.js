@@ -1,18 +1,18 @@
 import crypto from "node:crypto";
 
 /**
- * 只读分享链接（viewer 角色）。
+ * Read-only share links (viewer role).
  *
- * 现在的认证只有「一个密码 = 全部权限」：想让同事看一眼某台设备的画面，
- * 只能把管理密码给出去，等于连安装/卸载/终端一起给了。
+ * Authentication today is “one password = all permissions”: to let a colleague watch one device’s screen,
+ * the admin password must be handed out, which also grants install/uninstall/terminal.
  *
- * 这里引入第二种凭据：管理员生成的一次性分享令牌，凭它进入的是 viewer 角色 ——
- * 只能读（设备列表、截图、投屏画面、日志），不能控制、不能写。
+ * This introduces a second credential: an admin-generated share token that grants the viewer role —
+ * read only (device list, screenshots, cast video, logs), no control, no writes.
  *
- * 设计取舍：
- * - 令牌只存哈希：分享链接一旦生成，服务端只保留 sha256，泄库不等于泄令牌；
- * - 内存态：与租约一致，进程重启即失效，避免「重启后遗留的分享链接还活着」；
- * - 不需要用户系统：viewer 不是账号，只是「一张限时门禁卡」，与单密码体系兼容。
+ * Design trade-offs:
+ * - Only the hash is stored: once a share link is generated the server keeps just the sha256, so leaking the database does not leak the token;
+ * - In-memory: like leases, everything expires on process restart, avoiding “share links left over from before a restart still working”;
+ * - No user system needed: a viewer is not an account, just “a time-limited access card”, compatible with the single-password scheme.
  */
 
 const DEFAULT_TTL_MINUTES = 24 * 60;
@@ -51,7 +51,7 @@ export function createShareToken(options = {}) {
   const ttlMinutes = normalizeTtl(options.ttlMinutes);
   const record = {
     id: crypto.randomBytes(6).toString("hex"),
-    label: String(options.label ?? "").trim().slice(0, MAX_LABEL_LENGTH) || "只读分享",
+    label: String(options.label ?? "").trim().slice(0, MAX_LABEL_LENGTH) || "Read-only share",
     createdAt: now,
     expiresAt: now + ttlMinutes * 60_000,
     lastUsedAt: 0,
@@ -60,7 +60,7 @@ export function createShareToken(options = {}) {
 
   shares.set(hashShareToken(token), record);
 
-  // 明文令牌只在创建时返回一次，之后无法再取回
+  // The plaintext token is returned once at creation and can never be retrieved again
   return { token, share: toPublicShare(record) };
 }
 
@@ -105,7 +105,7 @@ export function revokeShareToken(id) {
   return false;
 }
 
-/** 校验分享令牌；过期的顺手清掉。返回公开视图（不含哈希）。 */
+/** Validate a share token; expired ones are cleaned up along the way. Returns the public view (no hash). */
 export function resolveShareToken(token) {
   if (!token) {
     return null;

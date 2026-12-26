@@ -1,18 +1,20 @@
 /**
- * 苹果（WebDriverAgent）接入流程的状态机（T-433 从 AddDeviceApplePanel 抽出）。
+ * State machine for the Apple (WebDriverAgent) onboarding flow (extracted from AddDeviceApplePanel in T-433).
  *
- * 为什么单独成文件：面板组件原本 383 行，其中 script 部分占了 223 行（准备项检查、
- * 流水线轮询、步骤状态推导）。这些逻辑与模板无耦合，抽出来后组件只剩展示，
- * 状态与请求仍在同一处维护，避免被拆成多个组件后各自持有一份 pipelineJob。
+ * Why a separate file: the panel component was originally 383 lines, 223 of them in the script
+ * section (preparation checks, pipeline polling, step-state derivation). That logic is not coupled
+ * to the template; after extraction the component is presentation-only, while state and requests
+ * stay maintained in one place, avoiding multiple components each holding their own pipelineJob.
  *
- * 对外返回值与原本 setup 内的同名 ref / 函数一一对应，父组件直接解构即可。
+ * The returned values map one-to-one to the original same-named refs / functions in setup, so the
+ * parent can destructure them directly.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { getErrorMessage, requestJson } from "../../utils/api.js";
 
-// 后端流水线的步骤顺序：进度条的当前步与每步状态都由它推导，改顺序必须与后端一致。
+// Step order of the backend pipeline: the progress bar's current step and each step's state are derived from it; any reordering must match the backend.
 export const APPLE_PIPELINE_STEPS = ["prepare", "login", "sign", "install", "discover", "connect"];
 
 export function useAppleWdaPipeline(options = {}) {
@@ -76,7 +78,7 @@ export function useAppleWdaPipeline(options = {}) {
   function resolveStepState(stepId) {
     const job = pipelineJob.value;
 
-    // 还没有 job 时，只要准备项已就绪就把 prepare 标成完成（否则整条进度看起来像卡住）。
+    // When there is no job yet, mark prepare as done as soon as the preparation checks are ready (otherwise the whole progress looks stuck).
     if (!job) {
       return stepId === "prepare" && !loadingPrepare.value ? "done" : "pending";
     }
@@ -168,8 +170,8 @@ export function useAppleWdaPipeline(options = {}) {
     const useSkipInstall = submitOptions.skipInstall ?? skipInstall.value;
     const useSkipSign = submitOptions.skipSign ?? skipSign.value;
 
-    // 三个前置校验的先后顺序是有意的：先判登录信息、再判 IPA、最后判「跳过安装但没跳过签名」，
-    // 用户看到的错误提示顺序与原实现保持一致。
+    // The order of the three pre-checks is deliberate: login info first, then IPA, then
+    // "skip install but not signing" last, so users see errors in the same order as the original implementation.
     if (!useSkipSign && (!appleId.value.trim() || !password.value.trim())) {
       pipelineError.value = t("devices.addDeviceModal.apple.pipeline.loginRequired");
       return;
@@ -233,7 +235,7 @@ export function useAppleWdaPipeline(options = {}) {
     void loadPrepare();
   });
 
-  // 轮询定时器必须在卸载时清掉：组件被弹窗关掉后继续请求会污染下一次进入的状态。
+  // The polling timer must be cleared on unmount: requests continuing after the dialog closes would pollute the state of the next entry.
   onBeforeUnmount(() => {
     stopPolling();
   });

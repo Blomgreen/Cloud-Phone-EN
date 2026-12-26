@@ -14,7 +14,7 @@ function readRawBody(req) {
     const declared = Number(req.headers["content-length"] ?? 0);
 
     if (declared > MAX_UPLOAD_BYTES) {
-      reject(Object.assign(new Error("文件超过 32 MB 上限"), { code: "payload_too_large", statusCode: 413 }));
+      reject(Object.assign(new Error("File exceeds the 32 MB limit"), { code: "payload_too_large", statusCode: 413 }));
       req.destroy();
       return;
     }
@@ -26,7 +26,7 @@ function readRawBody(req) {
       total += chunk.length;
 
       if (total > MAX_UPLOAD_BYTES) {
-        reject(Object.assign(new Error("文件超过 32 MB 上限"), { code: "payload_too_large", statusCode: 413 }));
+        reject(Object.assign(new Error("File exceeds the 32 MB limit"), { code: "payload_too_large", statusCode: 413 }));
         req.destroy();
         return;
       }
@@ -43,7 +43,7 @@ function sendInstallError(res, error) {
     success: false,
     version: APP_VERSION,
     error: error?.code ?? "scrcpy_server_install_failed",
-    message: error instanceof Error ? error.message : "scrcpy-server 安装失败",
+    message: error instanceof Error ? error.message : "scrcpy-server install failed",
   });
 }
 

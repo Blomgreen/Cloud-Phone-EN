@@ -29,14 +29,14 @@ const contentTypes = {
   ".woff2": "font/woff2",
 };
 
-// 统一出口的 CSP。放行项都对应真实用法，不列白名单会「静默降级」：
-// 1) media-src 的 blob: 与 img-src 的 data:/blob: 是投屏、录音回放、设备截图、
-//    二维码 data URI 的实际用法；script-src 的 'wasm-unsafe-eval' 留给需要实例化
-//    wasm 的编解码/终端组件，去掉它会直接白屏或功能失效。
-// 2) 字体已改系统栈（T-412，见 index.html + main.css --font-sans），不再有外链字体
-//    请求，因此 style-src / font-src 都不再放行外网字体域；font-src 保留 data:
-//    是因为图标与兜底字体仍可能内联。
-// frame-ancestors 'none' 与 X-Frame-Options: DENY 双写，兼容老浏览器。
+// CSP at the single egress point. Every allowlisted directive maps to real usage; omitting it causes silent degradation:
+// 1) media-src blob: and img-src data:/blob: serve casting, recording playback, device screenshots,
+//    and QR data URIs; script-src 'wasm-unsafe-eval' is for codec/terminal components that instantiate
+//    wasm — removing it causes a white screen or broken features.
+// 2) Fonts now use the system stack (T-412, see index.html + main.css --font-sans), so there are no
+//    external font requests; style-src / font-src no longer allow external font domains. font-src keeps data:
+//    because icons and fallback fonts may still be inlined.
+// frame-ancestors 'none' and X-Frame-Options: DENY are both set for old-browser compatibility.
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
@@ -49,7 +49,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
 ].join("; ");
 
-// 静态响应与代理响应共用同一份表，避免两处各写一遍后逐渐漂移
+// Static and proxied responses share one header table so the two copies cannot drift apart
 const securityHeaders = {
   "Content-Security-Policy": contentSecurityPolicy,
   "X-Frame-Options": "DENY",
@@ -59,7 +59,7 @@ const securityHeaders = {
   "Cross-Origin-Opener-Policy": "same-origin",
 };
 
-// HSTS 只在真的走 https 时下发：http 端口下发 HSTS 会把用户浏览器锁到不存在的 https 上
+// HSTS is only sent over real https: on the http port it would lock the browser onto a nonexistent https
 if (frontendHttps) {
   securityHeaders["Strict-Transport-Security"] = "max-age=31536000";
 }
@@ -115,8 +115,8 @@ async function serveStaticFile(pathname, res) {
   try {
     const normalizedPath = path.resolve(distRootPath, `.${requestPath}`);
 
-    // 用 path.relative 判断归属：startsWith 会把 dist-backup 这类兄弟目录也算成
-    // dist 内部路径，等于给目录穿越开口子
+    // Use path.relative for membership: startsWith would also count sibling directories like dist-backup
+    // as inside dist, opening a directory-traversal hole
     if (!isInsideDist(normalizedPath)) {
       sendText(res, 403, "Forbidden");
       return;
@@ -145,7 +145,7 @@ function isInsideDist(candidatePath) {
   const relativePath = path.relative(distRootPath, candidatePath);
 
   if (!relativePath) {
-    // 请求恰好等于 dist 根目录本身，不是可服务的文件
+    // The request equals the dist root itself, which is not a servable file
     return false;
   }
 
@@ -161,9 +161,9 @@ function isLoopbackHost(hostname) {
 }
 
 /**
- * 后端自己也上 TLS（BACKEND_TLS=1）时，反代必须改用 https 客户端。
- * 环回地址默认接受自签证书（这本机链路），远端后端仍强制校验，
- * 真要放开需显式 BACKEND_TLS_INSECURE=1。
+ * When the backend itself uses TLS (BACKEND_TLS=1), the reverse proxy must switch to an https client.
+ * Loopback addresses accept self-signed certificates by default (local link); remote backends are still verified,
+ * and loosening that requires explicit BACKEND_TLS_INSECURE=1.
  */
 export function buildBackendClientOptions(backendUrl) {
   if (backendUrl.protocol !== "https:") {
@@ -179,7 +179,7 @@ async function proxyToBackend(clientReq, clientRes, requestUrl) {
   const backendClient = backendUrl.protocol === "https:" ? https : http;
   const headers = { ...clientReq.headers, host: backendUrl.host };
 
-  // 反代补头：后端据此判断「前端是否 HTTPS」，决定给 Cookie 加 Secure
+  // Proxy-added header: the backend uses it to tell whether the frontend is HTTPS and decide on the Cookie Secure flag
   headers["x-forwarded-proto"] = frontendHttps ? "https" : "http";
 
   const clientAddress = resolveClientAddress(clientReq);
@@ -196,7 +196,7 @@ async function proxyToBackend(clientReq, clientRes, requestUrl) {
       ...buildBackendClientOptions(backendUrl),
     },
     (proxyRes) => {
-      // 后端响应头先铺底，再由本服务的统一安全头覆盖，保证策略只有一份来源
+      // Backend response headers are laid down first, then overridden by this service's unified security headers, keeping one policy source
       clientRes.writeHead(
         proxyRes.statusCode ?? 502,
         mergeWithSecurityHeaders(proxyRes.headers),
@@ -212,8 +212,8 @@ async function proxyToBackend(clientReq, clientRes, requestUrl) {
   clientReq.pipe(proxyReq);
 }
 
-// 前端是 TLS 终点，客户端自带的 X-Forwarded-For 不可信（可伪造身份绕过限流），
-// 所以一律用 socket 对端地址覆盖；去掉 IPv4-mapped 前缀，与后端 getClientIp 对齐
+// The frontend is the TLS endpoint, so the client's own X-Forwarded-For is untrustworthy (spoofable identities could bypass rate limits);
+// it is always overwritten with the socket peer address; the IPv4-mapped prefix is stripped to match backend getClientIp
 function resolveClientAddress(clientReq) {
   const remoteAddress = String(clientReq.socket?.remoteAddress ?? "").trim();
 
@@ -224,8 +224,8 @@ function resolveClientAddress(clientReq) {
   return remoteAddress.startsWith("::ffff:") ? remoteAddress.slice(7) : remoteAddress;
 }
 
-// 代理响应常见同名但大小写不同的安全头，Node 会当成两个头一起下发，浏览器对
-// 多条 CSP 取交集；这里统一按小写去重，确保最终只有本服务这一份策略
+// Proxied responses often carry same-name security headers with different casing; Node sends both, and browsers
+// intersect multiple CSPs; here they are deduplicated by lowercase name so only this service's policy remains
 function mergeWithSecurityHeaders(sourceHeaders = {}) {
   const securityKeys = new Set(Object.keys(securityHeaders).map((key) => key.toLowerCase()));
   const merged = {};

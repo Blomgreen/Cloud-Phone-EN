@@ -1,16 +1,16 @@
 import { requestJson } from "./api.js";
 
 /**
- * 设备控制权租约（control lease）HTTP 封装。
+ * HTTP wrapper for device control leases.
  *
- * 后端语义（见 backend/node/src/routes/device-control-routes.js）：
- * - GET  /api/devices/:serial/control            读当前快照，永远 200
- * - POST /api/devices/:serial/control/acquire    申请；被他人持有时 409 + holder
- * - POST /api/devices/:serial/control/release    释放（非持有者 409）
- * - POST /api/devices/:serial/control/heartbeat  续期（非持有者 409）
+ * Backend semantics (see backend/node/src/routes/device-control-routes.js):
+ * - GET  /api/devices/:serial/control            read the current snapshot; always 200
+ * - POST /api/devices/:serial/control/acquire    acquire; 409 + holder when someone else holds it
+ * - POST /api/devices/:serial/control/release    release (409 for a non-holder)
+ * - POST /api/devices/:serial/control/heartbeat  renew (409 for a non-holder)
  *
- * 为什么全部走 allowFailure：409 是正常业务分支（「别人正在控制」），不是异常。
- * 交给 requestJson 抛错会把 holder 信息丢掉，UI 就只能显示一句「请求失败」。
+ * Why everything uses allowFailure: 409 is a normal business branch ("someone else is controlling"), not an exception.
+ * Letting requestJson throw would discard the holder info, leaving the UI with nothing but "request failed".
  */
 
 const CONTROL_PATH = "/api/devices";
@@ -20,7 +20,7 @@ function controlUrl(serial, action = "") {
   return action ? `${base}/${action}` : base;
 }
 
-/** 把后端返回的 control 快照归一化，避免 UI 到处写 `?? false`。 */
+/** Normalize the control snapshot returned by the backend so the UI does not sprinkle `?? false` everywhere. */
 export function normalizeControlSnapshot(control) {
   if (!control || typeof control !== "object") {
     return null;
@@ -76,8 +76,8 @@ export async function fetchDeviceControl(serial, options = {}) {
 }
 
 /**
- * 一次拿到所有被占用设备的租约（画廊角标用）。
- * 后端没有租约的设备不会出现在 items 里，调用方需要把「缺失」当作空闲。
+ * Fetch leases for all occupied devices in one call (for gallery badges).
+ * Devices without a lease do not appear in items; callers must treat "missing" as idle.
  */
 export async function fetchDeviceControlList(options = {}) {
   const payload = await requestJson("/api/devices/control", {
@@ -103,8 +103,8 @@ export async function fetchDeviceControlList(options = {}) {
 }
 
 async function postControl(serial, action, body, options = {}) {
-  // body 统一带一个对象：空体会让 fetch 不设 X-Encrypted-Request，
-  // 后端读不到 body 就只能当「无参数」处理，label / force 会被静默丢弃。
+  // The body is always an object: an empty body makes fetch skip X-Encrypted-Request,
+  // and with no body to read the backend treats it as "no parameters", silently dropping label / force.
   const payload = await requestJson(controlUrl(serial, action), {
     method: "POST",
     body: body ?? {},
@@ -128,11 +128,11 @@ export function heartbeatDeviceControl(serial) {
 }
 
 /**
- * 关闭标签页时尽力释放租约。
+ * Best-effort lease release when the tab closes.
  *
- * 为什么用 sendBeacon：页面卸载阶段 requestJson 的 async 加密链跑不完，
- * 浏览器会直接丢掉请求。beacon 不保证送达，所以它只是「尽力而为」，
- * 真正的兜底是后端 45 秒 TTL + 心跳停发。
+ * Why sendBeacon: during page teardown the async encryption chain of requestJson cannot finish
+ * and the browser drops the request. Beacons are not guaranteed to arrive, so this is "best-effort";
+ * the real fallback is the backend's 45-second TTL plus heartbeats stopping.
  */
 export function releaseDeviceControlOnUnload(serial) {
   if (!serial || typeof navigator === "undefined" || !navigator.sendBeacon) {

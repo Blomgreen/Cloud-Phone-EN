@@ -1,8 +1,8 @@
 <script setup>
 /**
- * 添加设备弹窗的「选择平台」页（T-430 从 AddDeviceModal 抽出）。
- * 只负责把平台卡片画出来，选哪种连接方式用事件抛给父组件决定下一步；
- * 未实现的 mode 保留「即将支持」徽标（与拆分前一致）。
+ * The "Choose platform" page of the Add Device dialog (extracted from AddDeviceModal in T-430).
+ * It only renders the platform cards; the chosen connection method is emitted to the parent, which decides the next step;
+ * unimplemented modes keep the "Coming soon" badge (same as before the split).
  */
 import { Icon } from "@iconify/vue";
 import { useI18n } from "vue-i18n";

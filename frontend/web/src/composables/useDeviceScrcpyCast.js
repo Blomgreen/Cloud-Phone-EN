@@ -1,18 +1,18 @@
 /**
- * 设备投屏（scrcpy over WebSocket）的前端编排入口。
+ * Frontend orchestration entry point for device casting (scrcpy over WebSocket).
  *
- * T-433 从这里拆出了 6 个模块（composables/scrcpy-cast/）：
- *   cast-context.js           共享状态容器（一次会话只有一份）
- *   cast-startup-log.js       启动日志 + 后端日志轮询
- *   cast-socket.js            socket 句柄 / sendControl / START_APP / 收尾
- *   cast-frame-state.js       首帧就绪与画面尺寸
- *   cast-stream-connection.js WebSocket 连接与「谁先到就软就绪」的仲裁
- *   cast-control-channel.js   各种控制帧封装
- *   cast-session.js           beginCast / stopCast / 旋转 / 录音联动
+ * T-433 extracted 6 modules from here (composables/scrcpy-cast/):
+ *   cast-context.js           shared state container (one per session)
+ *   cast-startup-log.js       startup logs + backend log polling
+ *   cast-socket.js            socket handle / sendControl / START_APP / cleanup
+ *   cast-frame-state.js       first-frame readiness and frame size
+ *   cast-stream-connection.js WebSocket connection and "soft-ready on whichever arrives first" arbitration
+ *   cast-control-channel.js   wrappers for the various control frames
+ *   cast-session.js           beginCast / stopCast / rotation / recording linkage
  *
- * 为什么保留这一层而不是让调用方直接拼装：对外返回值（33 个字段）是
- * DeviceCastViewport / DeviceWorkspace 依赖的稳定契约，组装顺序也决定了
- * 依赖方向（socket → frameState → control → transport → session），改动集中在这里。
+ * Why keep this layer instead of letting callers assemble directly: the returned object (33 fields) is
+ * the stable contract DeviceCastViewport / DeviceWorkspace depend on, and the assembly order determines
+ * the dependency direction (socket → frameState → control → transport → session); changes are concentrated here.
  */
 import { createCastContext } from "./scrcpy-cast/cast-context.js";
 import { createCastControlChannel } from "./scrcpy-cast/cast-control-channel.js";

@@ -1,15 +1,15 @@
 import { logDebug, logError, logInfo, logWarn } from "./app-event-logger.js";
 
 function inferStreamLogLevel(message) {
-  if (/失败|错误|error|超时|timeout/i.test(message)) {
+  if (/失败|错误|error|超时|timeout|fail/i.test(message)) {
     return "error";
   }
 
-  if (/警告|warn|未就绪|不支持/i.test(message)) {
+  if (/警告|warn|未就绪|不支持|not ready|not support|unsupported/i.test(message)) {
     return "warn";
   }
 
-  if (/首帧|已连接|成功|完成|已渲染|已响应|尺寸/i.test(message)) {
+  if (/首帧|已连接|成功|完成|已渲染|已响应|尺寸|first frame|connected|success|complete|rendered|responded|size/i.test(message)) {
     return "info";
   }
 

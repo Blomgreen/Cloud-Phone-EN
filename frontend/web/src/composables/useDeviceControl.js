@@ -10,14 +10,14 @@ import {
 } from "../utils/device-control-api.js";
 import { logInfo, logWarn } from "../utils/app-event-logger.js";
 
-/** 后端 TTL 45 秒，20 秒续期：留一次丢包的余量，又不至于把设备锁死太久。 */
+/** Backend TTL is 45 seconds with renewal every 20 seconds: leaves room for one dropped packet without locking the device out for too long. */
 export const HEARTBEAT_INTERVAL_MS = 20_000;
-/** 画廊角标只需要跟得上「别人开始/结束控制」，比租约粒度再快没意义。 */
+/** The gallery badge only needs to keep up with "someone else starting/stopping control"; faster than the lease granularity is pointless. */
 export const POLL_INTERVAL_MS = 20_000;
 const MAX_POLL_SERIALS = 24;
 
-// 全应用共享的控制权快照（serial -> 快照）。画廊角标与工作区工具栏互斥渲染却描述同一份
-// 租约，共享后抢占成功的瞬间画廊角标就跟着变。
+// App-wide control-lease snapshot (serial -> snapshot). The gallery badge and the workspace toolbar render
+// exclusively but describe the same lease; sharing it updates the badge the moment a takeover succeeds.
 const leases = reactive({});
 const enforced = ref(false);
 const inflight = new Set();
@@ -36,18 +36,18 @@ function forgetSerial(serial) {
   if (serial) delete leases[serial];
 }
 
-/** 控制权事件统一走设备分类日志，调用点省掉四行 options 对象。 */
+/** Control events all go through the device-category log, sparing call sites four lines of options objects. */
 function leaseLog(level, event, message, serial, details) {
   const write = level === "warn" ? logWarn : logInfo;
   write("device", event, message, { deviceSerial: serial, details });
 }
 
 /**
- * 刷新画廊的控制权角标。
+ * Refresh the gallery control-lease badges.
  *
- * 优先用一次性的列表接口：24 台设备逐个探测会变成 24 个加密请求，而画廊每 20 秒
- * 就要刷新一轮。列表接口不可用时（老后端 / 网络异常）再退回逐台串行探测，
- * 保证角标不会因为一次失败就整页空白。
+ * Prefer the one-shot list endpoint: probing 24 devices one by one would mean 24 encrypted requests, and the
+ * gallery refreshes every 20 seconds. Fall back to serial per-device probes when the list endpoint is
+ * unavailable (old backend / network errors), so one failure cannot blank every badge.
  */
 async function refreshSerials(serials) {
   const unique = [...new Set((serials ?? []).filter(Boolean))].slice(0, MAX_POLL_SERIALS);
@@ -68,7 +68,7 @@ async function refreshSerials(serials) {
         applySnapshot(item.serial, item.control, list.enforced);
       }
 
-      // 列表里没有的 = 当前空闲：清掉旧快照，否则角标会一直停在「控制中」
+      // Missing from the list = currently idle: clear the stale snapshot, otherwise the badge stays stuck on "controlled"
       for (const serial of unique) {
         if (!covered.has(serial)) applySnapshot(serial, null, list.enforced);
       }
@@ -76,9 +76,9 @@ async function refreshSerials(serials) {
       return;
     }
 
-    leaseLog("warn", "control.list.failed", "控制权列表不可用，退回逐台探测", "", { code: list.code });
+    leaseLog("warn", "control.list.failed", "Control lease list unavailable; falling back to per-device probes", "", { code: list.code });
   } catch (error) {
-    leaseLog("warn", "control.list.error", "控制权列表请求异常，退回逐台探测", "", {
+    leaseLog("warn", "control.list.error", "Control lease list request error; falling back to per-device probes", "", {
       error: error instanceof Error ? error.message : String(error),
     });
   }
@@ -90,8 +90,8 @@ async function refreshSerials(serials) {
       const result = await fetchDeviceControl(serial);
       if (result.ok) applySnapshot(serial, result.control, result.enforced);
     } catch (error) {
-      // 单台探测失败不该把整页打成错误态：保留旧快照，只留一条 warn
-      leaseLog("warn", "control.poll.failed", "控制权探测失败：" + serial, serial, {
+      // One failed probe should not put the whole page into an error state: keep the stale snapshot and log a single warn
+      leaseLog("warn", "control.poll.failed", "Control probe failed: " + serial, serial, {
         error: error instanceof Error ? error.message : String(error),
       });
     } finally {
@@ -106,7 +106,7 @@ export function useControlLeaseRegistry() {
 
 const BROWSER_PATTERNS = [[/Edg\//, "Edge"], [/Firefox\//, "Firefox"], [/Chrome\//, "Chrome"], [/Safari\//, "Safari"]];
 
-/** 会话之间互相认出的可读标识：设备名 · 浏览器（后端只保留 48 字符）。 */
+/** Readable identity for sessions to recognize each other: device name · browser (the backend keeps only 48 characters). */
 export function buildControlLabel(deviceName) {
   const ua = typeof navigator === "undefined" ? "" : String(navigator.userAgent ?? "");
   const browser = BROWSER_PATTERNS.find(([pattern]) => pattern.test(ua));
@@ -115,7 +115,7 @@ export function buildControlLabel(deviceName) {
 }
 
 /**
- * 工作区控制权生命周期：进入即申请、20 秒心跳、离开即释放；409 不算异常。
+ * Workspace control-lease lifecycle: acquire on entry, heartbeat every 20 seconds, release on exit; 409 is not an error.
  * @param {{ getSerial?: () => string, getLabel?: () => string }} options
  */
 export function useDeviceControl(options = {}) {
@@ -141,7 +141,7 @@ export function useDeviceControl(options = {}) {
     }
   }
 
-  // 成功写快照；失败（含 409）把 holder 顶进快照，返回 false 让调用方停心跳。
+  // On success write the snapshot; on failure (including 409) push the holder into the snapshot and return false so the caller stops heartbeating.
   function commit(result, target) {
     enforcedFlag.value = result.enforced;
     if (result.ok) {
@@ -168,14 +168,14 @@ export function useDeviceControl(options = {}) {
       return;
     }
     try {
-      // 续期走独立接口：409 才能区分「被抢占」还是「网络抖了一下」
+      // Renewal uses a separate endpoint so 409 can distinguish "taken over" from "a network blip"
       if (!commit(await heartbeatDeviceControl(target), target)) {
         stopHeartbeat();
-        leaseLog("warn", "control.heartbeat.lost", "控制权已丢失（被其他会话抢占）", target);
+        leaseLog("warn", "control.heartbeat.lost", "Control lease lost (taken over by another session)", target);
       }
     } catch (err) {
-      // 单次网络失败不清控制权，下一拍再试；真被抢占时后端会连续 409
-      leaseLog("warn", "control.heartbeat.failed", "控制权心跳失败", target, {
+      // A single network failure does not clear the lease; retry on the next tick. When truly taken over, the backend returns 409 repeatedly
+      leaseLog("warn", "control.heartbeat.failed", "Control lease heartbeat failed", target, {
         error: err instanceof Error ? err.message : String(err),
       });
     }
@@ -197,7 +197,7 @@ export function useDeviceControl(options = {}) {
         leaseLog(
           "info",
           force ? "control.acquire.force" : "control.acquire",
-          force ? "强制取得控制权" : "取得控制权",
+          force ? "Forcibly acquired control" : "Acquired control",
           target,
           { label: label.value, enforced: result.enforced },
         );
@@ -208,11 +208,11 @@ export function useDeviceControl(options = {}) {
       error.value = result.message;
 
       if (result.code === "control_lease_held") {
-        leaseLog("info", "control.acquire.blocked", "控制权被占用", target, {
+        leaseLog("info", "control.acquire.blocked", "Control lease held by another session", target, {
           holder: result.holder?.label ?? "",
         });
       } else {
-        leaseLog("warn", "control.acquire.failed", "取得控制权失败", target, {
+        leaseLog("warn", "control.acquire.failed", "Failed to acquire control", target, {
           code: result.code,
           message: result.message,
         });
@@ -220,7 +220,7 @@ export function useDeviceControl(options = {}) {
       return false;
     } catch (err) {
       error.value = err instanceof Error ? err.message : String(err);
-      leaseLog("warn", "control.acquire.error", "取得控制权异常", target, { error: error.value });
+      leaseLog("warn", "control.acquire.error", "Control acquire error", target, { error: error.value });
       return false;
     } finally {
       busy.value = false;
@@ -243,14 +243,14 @@ export function useDeviceControl(options = {}) {
       if (result.ok) {
         control.value = result.control;
         applySnapshot(target, result.control, result.enforced);
-        leaseLog("info", "control.release", "释放控制权", target);
+        leaseLog("info", "control.release", "Released control", target);
       } else if (result.holder) {
-        // 释放被拒通常说明我们本来就不是持有者（已被抢占），刷快照即可
+        // A rejected release usually means we were never the holder (already taken over); just refresh the snapshot
         control.value = { held: true, mine: false, holder: result.holder, expiresAt: 0, ttlMs: 0 };
         applySnapshot(target, control.value, result.enforced);
       }
     } catch (err) {
-      leaseLog("warn", "control.release.failed", "释放控制权失败", target, {
+      leaseLog("warn", "control.release.failed", "Failed to release control", target, {
         error: err instanceof Error ? err.message : String(err),
       });
     } finally {
@@ -268,14 +268,14 @@ export function useDeviceControl(options = {}) {
       commit(result, target);
       if (mine.value) startHeartbeat();
     } catch (err) {
-      leaseLog("warn", "control.refresh.failed", "刷新控制权状态失败", target, {
+      leaseLog("warn", "control.refresh.failed", "Failed to refresh control status", target, {
         error: err instanceof Error ? err.message : String(err),
       });
     }
   }
 
-  // 后台标签页的定时器会被节流到 1 分钟以上，可能让 45 秒 TTL 先过期；
-  // 回到前台立刻重走「刷新 + 抢回」，避免界面停在已经失效的「我正在控制」。
+  // Timers in background tabs get throttled to over a minute, which can let the 45-second TTL expire first;
+  // on returning to the foreground immediately redo "refresh + reclaim" so the UI does not stay on a stale "I am controlling".
   function handleResume() {
     if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
     void enter();
@@ -293,7 +293,7 @@ export function useDeviceControl(options = {}) {
     if (!target) return;
     activeSerial = target;
     await refresh();
-    // 已持有就不重复申请（切设备再切回来会命中），否则申请一次
+    // If already held, do not acquire again (switching away and back hits this); otherwise send one acquire
     if (!mine.value) await acquire({ silent: true });
   }
 

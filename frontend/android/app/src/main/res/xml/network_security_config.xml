@@ -1,22 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  T-414：只信任系统 CA；明文保留（原因见下）。
+  T-414: trust system CAs only; cleartext stays on (reasons below).
 
-  为什么这样配：
-  默认部署仍是局域网 http 自建后端，明文字段关掉等于让 release 包连不上任何设备。
-  现在后端可用 BACKEND_TLS=1 提供 https（见 src/utils/backend-tls.js），客户端也支持在
-  地址框填 "https://<host>" 走 https/wss（见 ServerUrl.java）；那种部署下把
-  cleartextTrafficPermitted 改回 false 即可，默认值保留 true 只为兼容旧部署。
-  能收敛又不破坏可用性的是「不信任用户证书」：以前装一张自签 CA 就能长期中间人抓走登录
-  凭据与会话 Cookie，现在只认系统 CA，普通用户装不进系统 CA，这条路走不通。
-  需要抓包时用 debug 变体：src/debug/res/xml/network_security_config.xml 是同名资源覆盖，
-  额外信任 user CA。
-  后端支持 https 后，把 cleartextTrafficPermitted 改回 false 并改客户端 scheme。
+  Why it is configured this way:
+  The default deployment is still a LAN http self-hosted backend; turning the cleartext flag off
+  would leave the release build unable to reach any device.
+  The backend can now serve https via BACKEND_TLS=1 (see src/utils/backend-tls.js), and the
+  client also supports typing "https://<host>" in the address field to use https/wss (see
+  ServerUrl.java); in that deployment, set cleartextTrafficPermitted back to false. The default
+  stays true only for compatibility with older deployments.
+  What tightens things without breaking usability is "not trusting user certificates": previously
+  installing one self-signed CA allowed long-term man-in-the-middle capture of login credentials
+  and session cookies; now only system CAs count, and ordinary users cannot install into the
+  system CA store, so that path is closed.
+  Use the debug variant when you need to sniff traffic:
+  src/debug/res/xml/network_security_config.xml is a same-name resource override that
+  additionally trusts user CAs.
+  Once the backend supports https, set cleartextTrafficPermitted back to false and change the
+  client scheme.
 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true">
-        <!-- 只信任系统 CA：用户自装的证书不参与本应用校验，避免「装个证书」
-             就能长期抓包 -->
+                <!-- Trust system CAs only: user-installed certificates do not participate in this
+             app's validation, closing the "install one cert and sniff forever" path -->
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>

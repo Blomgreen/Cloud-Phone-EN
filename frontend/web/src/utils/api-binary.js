@@ -35,7 +35,7 @@ export async function putEncryptedBinary(url, bytesOrBlob, extra = {}) {
  */
 export async function putRawFileBody(url, file) {
   if (typeof Blob === "undefined" || !(file instanceof Blob)) {
-    throw new Error("上传内容无效，请重新选择文件。");
+    throw new Error("Invalid upload content; please choose the file again.");
   }
 
   const response = await fetchWithLanFallback(url, {
@@ -51,14 +51,14 @@ export async function putRawFileBody(url, file) {
     result = await parseEncryptedFetchResponse(response);
   } catch (error) {
     if (error instanceof SyntaxError) {
-      throw new Error(`上传失败（HTTP ${response.status}）。`);
+      throw new Error(`Upload failed (HTTP ${response.status}).`);
     }
 
     throw error;
   }
 
   if (!response.ok || result?.success === false) {
-    throw new Error(result?.message ?? result?.error ?? `上传失败（HTTP ${response.status}）。`);
+    throw new Error(result?.message ?? result?.error ?? `Upload failed (HTTP ${response.status}).`);
   }
 
   return result;

@@ -1,13 +1,13 @@
 export const CAMERA_FACING_OPTIONS = [
-  { value: "", label: "自动（首个可用）" },
-  { value: "back", label: "后置" },
-  { value: "front", label: "前置" },
-  { value: "external", label: "外接" },
+  { value: "", label: "Auto (first available)" },
+  { value: "back", label: "Rear" },
+  { value: "front", label: "Front" },
+  { value: "external", label: "External" },
 ];
 
 export const CAMERA_AR_OPTIONS = [
-  { value: "", label: "自动（最大尺寸）" },
-  { value: "sensor", label: "传感器比例" },
+  { value: "", label: "Auto (largest size)" },
+  { value: "sensor", label: "Sensor aspect ratio" },
   { value: "16:9", label: "16:9" },
   { value: "4:3", label: "4:3" },
   { value: "1:1", label: "1:1" },

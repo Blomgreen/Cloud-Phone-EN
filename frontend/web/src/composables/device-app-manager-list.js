@@ -85,13 +85,13 @@ export function createDeviceAppListState(getSerial) {
           ? rows.map((row) => ({ ...row, label: row.packageName }))
           : rows;
       } catch (inner) {
-        listError.value = getErrorMessage(inner, "读取应用列表失败");
+        listError.value = getErrorMessage(inner, "Failed to load the app list");
         if (!apps.value.length) {
           apps.value = [];
         }
       }
       if (!apps.value.length) {
-        listError.value = getErrorMessage(error, "读取应用列表失败");
+        listError.value = getErrorMessage(error, "Failed to load the app list");
       }
     } finally {
       listLoading.value = false;
@@ -112,7 +112,7 @@ export function createDeviceAppListState(getSerial) {
     const namesOnly = Boolean(options.packageNamesOnly);
     const preferCache = options.preferCache !== false;
     if (!serial) {
-      listError.value = "设备序列号无效";
+      listError.value = "Invalid device serial";
       return { painted: false };
     }
     if (preferCache) {

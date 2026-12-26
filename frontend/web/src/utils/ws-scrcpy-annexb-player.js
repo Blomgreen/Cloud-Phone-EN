@@ -38,8 +38,8 @@ export class WsScrcpyAnnexBPlayer {
     this._ppsUnit = null;
     this._configAttempt = 0;
     this._configSeq = 0;
-    // 尺寸交给 CanvasFitLayout：canvas 是替换元素，object-fit 无效；width/height:100%
-    // 会非等比拉伸位图（画面变形、触摸点偏移）。详见 utils/canvas-fit.js。
+    // Sizing is left to CanvasFitLayout: canvas is a replaced element, object-fit has no effect; width/height:100%
+    // stretches the bitmap non-uniformly (distorted picture, offset touch points). See utils/canvas-fit.js.
     this.fitLayout = this.canvas ? new CanvasFitLayout(this.canvas) : null;
     this.keyframe = createKeyframeGuard({
       requestKeyframe: () => this.onNeedKeyframe?.(),
@@ -109,7 +109,7 @@ export class WsScrcpyAnnexBPlayer {
         this.canvas.width = frameWidth;
         this.canvas.height = frameHeight;
       }
-      // 位图尺寸确定后按视频宽高比重排，保证不变形、触摸坐标可换算
+      // Once the bitmap size is known, re-layout by the video aspect ratio so there is no distortion and touch coordinates map correctly
       this.fitLayout?.setVideoSize(frameWidth, frameHeight);
       if (
         this.videoFrameSize.width !== frameWidth ||
@@ -129,8 +129,8 @@ export class WsScrcpyAnnexBPlayer {
   }
 
   /**
-   * 上一档加速模式被拒（异步 error 回调）时降档重试一次。
-   * VideoDecoder 出错后 state 会变 closed，所以必须先重建解码器。
+   * When the previous acceleration mode is rejected (async error callback), step down one level and retry once.
+   * After a VideoDecoder error the state becomes closed, so the decoder must be rebuilt first.
    */
   #retryWithNextAccel() {
     if (this._configAttempt >= ACCEL_CANDIDATES.length - 1) {
@@ -161,7 +161,7 @@ export class WsScrcpyAnnexBPlayer {
       return;
     }
     if (!picked) {
-      this.lastError = `H.264 解码配置不受支持：${codec}`;
+      this.lastError = `H.264 decode configuration not supported: ${codec}`;
       return;
     }
     try {
@@ -292,7 +292,7 @@ export class WsScrcpyAnnexBPlayer {
     this.fitLayout = null;
   }
 
-  /** 画面实际矩形（CSS px，容器坐标系）：触摸/旋转换算应以此为准。 */
+  /** The actual picture rectangle (CSS px, container coordinates): touch/rotation mapping must use this. */
   get contentRect() {
     return this.fitLayout?.contentRect ?? null;
   }

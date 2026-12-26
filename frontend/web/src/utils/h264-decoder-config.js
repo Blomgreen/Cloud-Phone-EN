@@ -1,17 +1,17 @@
 /**
- * H.264 WebCodecs 配置档位选择。
+ * H.264 WebCodecs configuration profile selection.
  *
- * 为什么单独成文件：无硬件 H.264 的浏览器（headless Chromium、部分 Linux 桌面、
- * 旧版 Safari）对 `hardwareAcceleration: "prefer-hardware"` 会**异步**报
- * "Unsupported configuration. Check isConfigSupported() prior to calling configure()."。
- * 玩家侧只 catch 同步异常时，configure 失败后解码器永远停在无帧状态，
- * 画布保持默认 300x150（T-438 黑屏）。这里先探测再配置，逐档回退。
+ * Why a separate file: browsers without hardware H.264 (headless Chromium, some Linux desktops,
+ * older Safari) report **asynchronously** for `hardwareAcceleration: "prefer-hardware"`:
+ * "Unsupported configuration. Check isConfigSupported() prior to calling configure().".
+ * When the player side only catches synchronous exceptions, a failed configure leaves the decoder stuck frame-less forever;
+ * and the canvas stays at the default 300x150 (T-438 black screen). Probe first, then configure, falling back profile by profile.
  */
 
 export const ACCEL_CANDIDATES = ["prefer-hardware", "prefer-software", "no-preference"];
 
 /**
- * 从 startIndex 起找第一个 isConfigSupported() 通过的配置。
+ * From startIndex, find the first configuration that passes isConfigSupported().
  * @param {{ codec: string, optimizeForLatency?: boolean }} base
  * @param {number} startIndex
  * @returns {Promise<{ config: object, index: number } | null>}

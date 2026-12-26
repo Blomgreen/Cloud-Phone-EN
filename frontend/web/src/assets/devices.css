@@ -1,6 +1,6 @@
 .device-gallery {
   display: grid;
-  /* 上限 320px：原来 minmax(260px, 1fr) 在设备少时会把卡片拉到整行宽，右侧留大片空白 */
+  /* Cap at 320px: the old minmax(260px, 1fr) stretched cards to full row width when few devices were present, leaving large empty space on the right */
   grid-template-columns: repeat(auto-fill, minmax(240px, 320px));
   justify-content: center;
   gap: 1.15rem;
@@ -28,7 +28,7 @@
 
 .device-card--clickable:hover {
   border-color: var(--line-strong);
-  /* 悬停阴影从 --text 派生：深色主题下不会变成一块看不见的黑影 */
+  /* Hover shadow derived from --text: stays visible instead of becoming an invisible black blob in dark theme */
   box-shadow: 0 18px 34px color-mix(in srgb, var(--text) 18%, transparent);
   transform: translateY(-1px);
 }
@@ -44,14 +44,14 @@
 
 .device-card__preview {
   position: relative;
-  /* 统一 13rem 高：竖屏截图不会被拉成 3/4 的高盒子，横屏截图也不会把卡片撑高，
-     同一行卡片高度一致，画廊不会出现一条高一条矮 */
+  /* Unified 13rem height: portrait screenshots are not stretched into 3/4 tall boxes, landscape screenshots do not inflate the card,
+        and cards in the same row keep identical heights so the gallery never shows one tall and one short */
   height: 13rem;
   background: var(--bg-preview);
 }
 
-/* 离线设备没有画面可看，竖屏 3/4 只会留下一个巨大空白盒；
-   压缩成 16/10，让画廊里多台离线设备也能一屏排下 */
+/* Offline devices have no picture; a portrait 3/4 box would leave a huge empty rectangle,
+      so it is compressed to 16/10 and several offline devices fit on one screen */
 .device-card--offline .device-card__preview {
   height: 13rem;
   background-image: radial-gradient(
@@ -153,7 +153,7 @@
   font-size: 0.84rem;
   line-height: 1.35;
   word-break: break-word;
-  /* 产品名/序列号这类长值最多两行，超出省略，避免把一个字段撑成三行把格子顶歪 */
+  /* Long values like product name/serial are capped at two lines with ellipsis, so one field cannot stretch to three lines and skew the grid */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -194,7 +194,7 @@
   outline: none;
 }
 
-/* 菜单项去掉了 outline，用 focus-ring 补回可见焦点 */
+/* Menu items had their outline removed; the focus-ring restores visible focus */
 .device-gallery-menu button:focus-visible {
   box-shadow: var(--focus-ring);
 }

@@ -24,7 +24,7 @@ function proxyUpgradeRequest(clientReq, clientSocket, clientHead, backendOrigin,
   const backendUrl = new URL(backendOrigin);
   const isTls = backendUrl.protocol === "https:";
   const backendClient = isTls ? https : http;
-  // 与 server.mjs 的 HTTP 反代保持同一套信任策略：环回后端接受自签证书。
+  // Same trust policy as server.mjs's HTTP reverse proxy: loopback backends accept self-signed certificates.
   const insecure = process.env.BACKEND_TLS_INSECURE === "1" || isLoopbackHost(backendUrl.hostname);
   const proxyReq = backendClient.request({
     hostname: backendUrl.hostname,

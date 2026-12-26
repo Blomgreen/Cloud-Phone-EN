@@ -139,7 +139,7 @@ export async function resolveHarmonyAgentPathForAbi(deviceAbi, readMachine) {
     }
 
     throw new Error(
-      `未找到与设备架构 ${deviceAbi} 匹配的 uitest agent。请将对应 agent 放到 ${HARMONY_ASSETS_DIR}（x86_64 模拟器：uitest_agent_v1.1.9.x86_64_so）。`,
+      `No uitest agent matching device architecture ${deviceAbi} found. Place the matching agent in ${HARMONY_ASSETS_DIR} (x86_64 emulator: uitest_agent_v1.1.9.x86_64_so).`,
     );
   }
 

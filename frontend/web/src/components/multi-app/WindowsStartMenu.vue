@@ -148,8 +148,8 @@ function onToggleFullscreen(event) {
       <button
         type="button"
         class="win11-start-menu__power"
-        :title="isFullscreen ? '取消全屏 (Esc)' : '全屏'"
-        :aria-label="isFullscreen ? '取消全屏' : '全屏'"
+        :title="isFullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'"
+        :aria-label="isFullscreen ? 'Exit fullscreen' : 'Fullscreen'"
         @pointerdown="onToggleFullscreen"
         @click.prevent.stop
       >
@@ -158,7 +158,7 @@ function onToggleFullscreen(event) {
           :width="18"
           :height="18"
         />
-        <span>{{ isFullscreen ? "取消全屏" : "全屏" }}</span>
+        <span>{{ isFullscreen ? "Exit fullscreen" : "Fullscreen" }}</span>
       </button>
     </footer>
   </div>

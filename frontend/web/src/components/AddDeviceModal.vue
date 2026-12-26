@@ -40,8 +40,8 @@ const qrLoading = ref(false);
 
 const currentDevices = computed(() => props.devices ?? []);
 
-// USB 等待页只显示「开始等之后才出现」的设备：进入该步骤时记下基线序号，
-// 这样插上线的设备才会冒出来，而不是把画廊里已有的全列一遍。
+// The USB wait page shows only devices that appeared after waiting started: record the baseline
+// serials on entry, so a newly plugged-in device surfaces instead of listing everything already in the gallery.
 const trackedDevices = computed(() => {
   if (step.value !== "android-usb" && step.value !== "harmony-usb") {
     return [];
@@ -66,7 +66,7 @@ const trackedSummary = computed(() => {
   };
 });
 
-// 进入 USB 等待页时先记快照：只有「此后才出现」的设备算新插入
+// Snapshot the current devices when entering the USB wait page: only devices appearing afterwards count as new insertions
 function enterUsbStep(platform) {
   baselineSerials.value = new Set(
     (currentDevices.value ?? []).map((device) => device?.serial).filter(Boolean),
@@ -77,12 +77,12 @@ function enterUsbStep(platform) {
 const enterAndroidUsb = () => enterUsbStep("android");
 const enterHarmonyUsb = () => enterUsbStep("harmony");
 
-/** 平台页只抛步骤 id，具体进入动作（是否重置表单 / 是否建二维码会话）由父组件决定 */
+/** The platform page only emits a step id; the concrete entry action (reset form / create QR session) is decided by the parent */
 function handlePlatformSelect(nextStep) {
   ENTER_STEP[nextStep]?.();
 }
 
-// 结果对象与连接提示的拼装放在 add-device/pair-result-message.js（四条路径共用）
+// Result-object and connection-hint assembly lives in add-device/pair-result-message.js (shared by four paths)
 function setPairFailure(message) {
   pairResult.value = buildPairFailure(message, t);
 }
@@ -197,7 +197,7 @@ function backToPlatforms() {
   step.value = "platforms";
 }
 
-// 平台页抛的是步骤 id，这里维护 id → 进入动作的唯一映射
+// The platform page emits step ids; this maintains the single id -> entry-action mapping
 const ENTER_STEP = {
   "android-usb": enterAndroidUsb,
   "harmony-usb": enterHarmonyUsb,

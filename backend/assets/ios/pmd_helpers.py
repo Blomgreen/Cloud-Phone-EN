@@ -58,14 +58,14 @@ def list_usb_devices():
 
 def pick_device(devices, udid=None):
     if not devices:
-        raise RuntimeError("未检测到 USB 连接的 iPhone，请连接设备并信任此电脑。")
+        raise RuntimeError("No USB-connected iPhone detected; connect the device and trust this computer.")
 
     if udid:
         for device in devices:
             if device.get("UniqueDeviceID") == udid or device.get("Identifier") == udid:
                 return device
 
-        raise RuntimeError(f"未找到 UDID 为 {udid} 的设备。")
+        raise RuntimeError(f"No device with UDID {udid} found.")
 
     return devices[0]
 
@@ -134,7 +134,7 @@ def launch_wda(udid, bundle_id):
         except RuntimeError as error:
             last_error = error
 
-    raise RuntimeError(last_error.args[0] if last_error else "无法启动 WDA。")
+    raise RuntimeError(last_error.args[0] if last_error else "Could not start WDA.")
 
 
 def wait_for_wda(http_port, retries=30, delay=1.0):
@@ -152,4 +152,4 @@ def wait_for_wda(http_port, retries=30, delay=1.0):
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
             time.sleep(delay)
 
-    raise RuntimeError("WDA 已安装但 HTTP 服务未就绪，请确认开发者模式已开启并重试。")
+    raise RuntimeError("WDA is installed but the HTTP service is not ready; make sure Developer Mode is on and retry.")

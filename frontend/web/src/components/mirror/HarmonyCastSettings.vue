@@ -27,7 +27,7 @@ const nativeResolutionLabel = computed(() => {
     return `${size.width} × ${size.height}`;
   }
 
-  return "未知（投屏时将自动读取）";
+  return "Unknown (read automatically when casting)";
 });
 
 watch([scale, quality], () => {
@@ -44,10 +44,10 @@ defineExpose({ getSettings });
 <template>
   <div class="harmony-cast-settings">
     <NText depth="3" style="display: block; margin-bottom: 8px">
-      设备分辨率：{{ nativeResolutionLabel }}（默认按原生采集，scale=1）
+      Device resolution: {{ nativeResolutionLabel }} (captured natively by default, scale=1)
     </NText>
     <NForm size="small" :show-feedback="false">
-      <NFormItem label="画面缩放 (scale)" label-placement="top">
+      <NFormItem label="Video scale" label-placement="top">
         <NSlider
           v-model:value="scale"
           :min="0.2"
@@ -56,7 +56,7 @@ defineExpose({ getSettings });
           :disabled="casting"
         />
       </NFormItem>
-      <NFormItem label="JPEG 质量" label-placement="top">
+      <NFormItem label="JPEG quality" label-placement="top">
         <NSlider
           v-model:value="quality"
           :min="5"

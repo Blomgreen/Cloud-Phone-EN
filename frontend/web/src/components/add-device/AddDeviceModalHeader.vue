@@ -1,8 +1,8 @@
 <script setup>
 /**
- * 添加设备弹窗的头部（T-430 从 AddDeviceModal 抽出）。
- * 标题/副标题按当前步骤切换；未知步骤（platforms、harmony-usb、android-qr）走默认文案，
- * 与拆分前那串三元判断完全一致——这里的顺序就是原来的优先级。
+ * The header of the Add Device dialog (extracted from AddDeviceModal in T-430).
+ * Title/subtitle switch by current step; unknown steps (platforms, harmony-usb, android-qr) use the
+ * default copy, exactly matching the ternary chain before the split - the order here is the original priority.
  */
 import { useI18n } from "vue-i18n";
 

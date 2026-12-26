@@ -28,7 +28,7 @@ def _fetch_anisette():
     headers = payload.get("headers", payload)
 
     if not isinstance(headers, dict):
-        raise AppleSignError("Anisette 响应无效，请检查 CLOUD_PHONE_ANISETTE_URL。")
+        raise AppleSignError("Invalid Anisette response; check CLOUD_PHONE_ANISETTE_URL.")
 
     return headers
 
@@ -75,7 +75,7 @@ def login_apple_id(apple_id, password):
     protocol = response_block.get("sp", "s2k")
 
     if protocol not in ("s2k", "s2k_fo"):
-        raise AppleSignError(f"不支持的 SRP 协议: {protocol}")
+        raise AppleSignError(f"Unsupported SRP protocol: {protocol}")
 
     m1 = client.process_challenge(salt, b_bytes, iterations)
     complete_body = {
@@ -100,7 +100,7 @@ def login_apple_id(apple_id, password):
     status = complete_payload.get("Response", {}).get("Status", {})
 
     if status.get("ec") != 0:
-        raise AppleSignError(status.get("em", "Apple ID 登录失败"))
+        raise AppleSignError(status.get("em", "Apple ID sign-in failed"))
 
     return {"headers": headers, "username": username}
 
@@ -189,7 +189,7 @@ def _create_signing_assets(session, bundle_id, work_dir):
     teams = teams_payload.get("teams", [])
 
     if not teams:
-        raise AppleSignError("此 Apple ID 没有可用的开发团队。")
+        raise AppleSignError("This Apple ID has no available development team.")
 
     team = teams[0]
     team_id = team.get("teamId")
@@ -207,7 +207,7 @@ def _create_signing_assets(session, bundle_id, work_dir):
 
     cert_content = cert_payload.get("certContent")
     if not cert_content:
-        raise AppleSignError("Apple 未返回开发证书。")
+        raise AppleSignError("Apple did not return a development certificate.")
 
     cert_path = Path(work_dir) / "cert.pem"
     p12_path = Path(work_dir) / "dev.p12"
@@ -240,7 +240,7 @@ def _create_signing_assets(session, bundle_id, work_dir):
 
     profile_data = profile_payload.get("provisioningProfile")
     if not profile_data:
-        raise AppleSignError("无法下载 mobileprovision 描述文件。")
+        raise AppleSignError("Could not download the mobileprovision profile.")
 
     mobileprovision_path.write_bytes(base64.b64decode(profile_data))
 
@@ -293,35 +293,35 @@ def _run_zsign_wasm(node_path, sign_script_path, input_ipa, output_ipa, assets, 
 
     if completed.returncode != 0:
         detail = (completed.stderr or completed.stdout or "").strip()
-        raise AppleSignError(detail or "IPA 签名失败（zsign-wasm）")
+        raise AppleSignError(detail or "IPA signing failed (zsign-wasm)")
 
 
 def sign_ipa(apple_id, password, input_ipa, output_ipa, bundle_id, certs_dir, emit, *, node_path, sign_script_path):
-    emit("sign", "running", "正在登录 Apple ID…", 35)
+    emit("sign", "running", "Signing in to Apple ID…", 35)
 
     if not sign_script_path or not os.path.exists(sign_script_path):
-        raise AppleSignError("未找到 Node 签名脚本，请在后端目录执行 npm install。")
+        raise AppleSignError("Node signing script not found; run npm install in the backend directory.")
 
     if not shutil.which("openssl"):
-        raise AppleSignError("未找到 openssl，请安装 OpenSSL 并加入 PATH。")
+        raise AppleSignError("openssl not found; install OpenSSL and add it to PATH.")
 
     session = login_apple_id(apple_id, password)
-    emit("sign", "running", "Apple ID 验证成功，准备签名材料…", 42)
+    emit("sign", "running", "Apple ID verified; preparing signing material…", 42)
 
     cached = _load_cached_assets(certs_dir)
 
     if cached:
-        emit("sign", "running", "使用 backend/bin/wda/certs 缓存证书签名…", 50)
+        emit("sign", "running", "Signing with cached certificates from backend/bin/wda/certs…", 50)
         assets = cached
     else:
-        emit("sign", "running", "正在向 Apple 申请开发证书与描述文件…", 48)
+        emit("sign", "running", "Requesting a development certificate and profile from Apple…", 48)
         with tempfile.TemporaryDirectory(prefix="cloudphone-wda-sign-") as work_dir:
             assets = _create_signing_assets(session, bundle_id, work_dir)
-            emit("sign", "running", "正在签名 IPA…", 55)
+            emit("sign", "running", "Signing the IPA…", 55)
             _run_zsign_wasm(node_path, sign_script_path, input_ipa, output_ipa, assets, bundle_id)
-            emit("sign", "running", "签名完成", 60)
+            emit("sign", "running", "Signing complete", 60)
             return
 
-    emit("sign", "running", "正在签名 IPA…", 55)
+    emit("sign", "running", "Signing the IPA…", 55)
     _run_zsign_wasm(node_path, sign_script_path, input_ipa, output_ipa, assets, bundle_id)
-    emit("sign", "running", "签名完成", 60)
+    emit("sign", "running", "Signing complete", 60)

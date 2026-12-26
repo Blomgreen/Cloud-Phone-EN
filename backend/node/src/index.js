@@ -11,13 +11,13 @@ import { startControlLeaseSweeper } from "./services/device-control-lease.js";
 
 const { host, backendPort } = serverConfig;
 
-// BACKEND_TLS=1 时后端自己上 TLS：浏览器 https 页面直连后端、Cookie 才能带 Secure，
-// Android 客户端也才有条件关掉 usesCleartextTraffic。
+// With BACKEND_TLS=1 the backend serves TLS itself: browser https pages can talk to the backend directly so cookies can carry Secure,
+// and Android clients can finally disable usesCleartextTraffic.
 const tlsOptions = serverConfig.backendTls ? loadBackendTlsOptions() : null;
 const server = tlsOptions ? https.createServer(tlsOptions, createRequestHandler()) : createApp();
 const backendScheme = tlsOptions ? "https" : "http";
 setupDeviceWebSocket(server);
-// 控制权租约 45 秒过期：定时清理，避免浏览器崩掉后设备一直被占用
+// Control leases expire after 45 seconds: sweep them periodically so a crashed browser does not keep a device occupied forever
 startControlLeaseSweeper();
 
 // Slow-loris hardening: Node keeps sockets open indefinitely by default, so an

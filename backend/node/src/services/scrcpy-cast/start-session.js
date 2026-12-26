@@ -56,7 +56,7 @@ async function establishForwardWithRetry(session, socketName, isWsScrcpy) {
         forwardList,
         attempt,
       });
-      appendCastStartupLog(session, `adb：forward 隧道完成 (local:${port})`);
+      appendCastStartupLog(session, `adb: forward tunnel ready (local:${port})`);
       return;
     } catch (error) {
       lastError = error;
@@ -72,7 +72,7 @@ async function establishForwardWithRetry(session, socketName, isWsScrcpy) {
       });
       appendCastStartupLog(
         session,
-        `adb：端口 ${port} 不可用 (10013/权限)，改用 ${nextPort}`,
+        `adb: port ${port} unavailable (10013/permission), switching to ${nextPort}`,
       );
       session.localPort = nextPort;
     }
@@ -140,7 +140,7 @@ export async function startScrcpyCast(serial, options = {}) {
     });
     appendCastStartupLog(
       existing,
-      `后端：scrcpy-server jar 已更新 (${existing.jarSha256_12} → ${jarInfo.jarSha256_12})，强制重建会话`,
+      `backend: scrcpy-server jar updated (${existing.jarSha256_12} → ${jarInfo.jarSha256_12}), forcing a session rebuild`,
     );
     await stopScrcpyCast(serial, { force: true });
     existing = null;
@@ -150,7 +150,7 @@ export async function startScrcpyCast(serial, options = {}) {
     logCastInfo(serial, "cast.start.wait_inflight", {
       localPort: existing.localPort,
     });
-    appendCastStartupLog(existing, "后端：等待进行中的 cast/start 完成以便复用");
+    appendCastStartupLog(existing, "backend: waiting for the in-flight cast/start to finish so it can be reused");
     const ready = await waitForCastSessionReady(existing, serial);
     existing = getCastSession(serial);
     if (ready && existing) {
@@ -187,7 +187,7 @@ export async function startScrcpyCast(serial, options = {}) {
         localPort: existing.localPort,
         consumerCount: consumers,
       });
-      throw new Error("投屏会话正忙，无法为新窗口创建虚拟屏，请重试。");
+      throw new Error("The cast session is busy; a virtual display cannot be created for a new window. Please retry.");
     }
 
     logCastWarn(serial, "cast.start.replace_existing", {
@@ -242,15 +242,15 @@ export async function startScrcpyCast(serial, options = {}) {
     startupLogs: [],
   };
 
-  appendCastStartupLog(session, "后端：开始 cast/start 会话");
-  appendCastStartupLog(session, `后端：scrcpy-server 就绪 (${SCRCPY_SERVER_VERSION})`);
+  appendCastStartupLog(session, "backend: starting cast/start session");
+  appendCastStartupLog(session, `backend: scrcpy-server ready (${SCRCPY_SERVER_VERSION})`);
 
   setCastSession(serial, session);
 
   try {
     await runWithAdbLock(async () => {
       logCastInfo(serial, "adb.tunnels.clear", {});
-      appendCastStartupLog(session, "adb：清理旧 forward 隧道");
+      appendCastStartupLog(session, "adb: clearing old forward tunnels");
       await clearDeviceTunnels(serial);
 
       logCastInfo(serial, "adb.push.begin", {
@@ -259,20 +259,20 @@ export async function startScrcpyCast(serial, options = {}) {
       });
       appendCastStartupLog(
         session,
-        `adb：push scrcpy-server.jar 开始 (${path.basename(path.dirname(jarPath))}/${path.basename(jarPath)} ${jarInfo.jarBytes ?? "?"}B sha=${jarInfo.jarSha256_12 ?? "?"})`,
+        `adb: pushing scrcpy-server.jar (${path.basename(path.dirname(jarPath))}/${path.basename(jarPath)} ${jarInfo.jarBytes ?? "?"}B sha=${jarInfo.jarSha256_12 ?? "?"})`,
       );
       await adbPush(serial, jarPath, getRemoteJarPath());
       logCastInfo(serial, "adb.push.done", { remote: getRemoteJarPath() });
-      appendCastStartupLog(session, "adb：push scrcpy-server.jar 完成");
+      appendCastStartupLog(session, "adb: scrcpy-server.jar pushed");
 
       logCastInfo(serial, "adb.forward.begin", { localPort: session.localPort, socketName });
-      appendCastStartupLog(session, "adb：建立 forward 隧道开始");
+      appendCastStartupLog(session, "adb: establishing forward tunnel");
       await establishForwardWithRetry(session, socketName, isWsScrcpy);
     }, { lockKey: serial });
 
     if (isWsScrcpy) {
       const { ensureServerShell } = await import("./shell-launcher.js");
-      appendCastStartupLog(session, "后端：预启动 scrcpy-server shell");
+      appendCastStartupLog(session, "backend: pre-starting the scrcpy-server shell");
       await ensureServerShell(session, serverOptions);
     }
   } catch (error) {
@@ -291,7 +291,7 @@ export async function startScrcpyCast(serial, options = {}) {
     tunnel: CAST_TUNNEL_FORWARD,
     message: "Forward tunnel ready; scrcpy framed stream starts when WebSocket connects",
   });
-  appendCastStartupLog(session, "后端：cast/start 完成，等待 WebSocket 连接");
+  appendCastStartupLog(session, "backend: cast/start complete, waiting for WebSocket connection");
 
   return buildCastStartPayload(session, options);
 }
@@ -314,7 +314,7 @@ export async function ensureCastVideoPipe(sessionKey) {
       deviceWsPort: session.deviceWsPort ?? 8886,
       serverExited: session.serverExited ?? false,
     });
-    appendCastStartupLog(session, "后端：准备 WebSocket 视频管道");
+    appendCastStartupLog(session, "backend: preparing the WebSocket video pipe");
     await ensureServerShell(session, session.castOptions ?? {});
 
     if (session.serverExited) {
@@ -339,7 +339,7 @@ export async function ensureCastVideoPipe(sessionKey) {
       shellPid: session.shellProcess?.pid ?? null,
       serverExited: session.serverExited ?? false,
     });
-    appendCastStartupLog(session, "后端：WebSocket 视频管道就绪");
+    appendCastStartupLog(session, "backend: WebSocket video pipe ready");
     return session;
   }
 

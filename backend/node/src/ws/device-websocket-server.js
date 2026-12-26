@@ -95,7 +95,7 @@ export function setupDeviceWebSocket(server) {
       return;
     }
 
-    // 管理员会话优先，其次只读分享令牌（viewer）；两者都没有才是 401
+    // Admin session first, then the read-only share token (viewer); 401 only when neither exists
     const principal = await resolveWebSocketPrincipal(request);
 
     if (!principal) {
@@ -108,7 +108,7 @@ export function setupDeviceWebSocket(server) {
       return;
     }
 
-    // 控制权租约要用「这条连接属于哪个会话」来判断；viewer 没有会话 token（分享凭据永远不持租约）
+    // The control lease needs to know which session this connection belongs to; viewers have no session token (share credentials never hold a lease)
     const role = principal.role;
     const sessionToken = principal.sessionToken ?? null;
 
@@ -127,14 +127,14 @@ export function setupDeviceWebSocket(server) {
 
     wss.handleUpgrade(request, socket, head, (ws) => {
       ws.once("close", release);
-      // 用 gauge 记「当前占着几个并发槽位」：上面 acquire*Slot 的上限告急要能提前看见；
-      // kind 只取 video/control/terminal 三个固定值，序列数因此有界
+      // Track how many concurrent slots are occupied with a gauge so the acquire*Slot limits above can be seen approaching exhaustion;
+      // kind is only ever video/control/terminal, so the series count is bounded
       wsConnections.inc({ kind: channel });
       ws.once("close", () => wsConnections.dec({ kind: channel }));
 
       if (terminalRoute) {
-        // strict 下非持有者不许开 shell：升级后立刻带原因关闭，避免先起 adb shell 再断
-        // viewer 无论租约状态都不得开 shell：终端等于设备上的任意命令执行
+        // Under strict, non-holders may not open a shell: close immediately with a reason after the upgrade, instead of starting adb shell and cutting it.
+        // Viewers may never open a shell regardless of lease state: a terminal is arbitrary command execution on the device
         const denial = describeTerminalDenial(terminalRoute.serial, sessionToken, { role });
 
         if (denial) {
@@ -144,10 +144,10 @@ export function setupDeviceWebSocket(server) {
           });
 
           try {
-            // reason 必须 ≤123 字节，否则 ws 抛 RangeError 且连接留在打开状态
+            // reason must be <=123 bytes, otherwise ws throws RangeError and the connection stays open
             ws.close(CONTROL_DENIED_CLOSE_CODE, clampCloseReason(denial.message));
           } catch (error) {
-            console.warn("[ws] 终端拒绝关闭失败，改用强制终止：", error?.message ?? error);
+            console.warn("[ws] Terminal denial close failed, forcing termination: ", error?.message ?? error);
             ws.terminate();
           }
 
@@ -158,8 +158,8 @@ export function setupDeviceWebSocket(server) {
         return;
       }
 
-      // 控制帧闸门必须在任何 message 监听器之前装好（管理员+advisory 下不打补丁）
-      // viewer 照常收画面，但控制帧一律丢弃；管理员走 T-421 的租约判定
+      // The control-frame gate must be installed before any message listener (admin+advisory installs no patch).
+      // Viewers still receive video but all control frames are dropped; admins go through the T-421 lease check
       installCastControlFrameGate(ws, { serial: castRoute.serial, sessionToken, role });
 
       if (castRoute.channel === "control") {

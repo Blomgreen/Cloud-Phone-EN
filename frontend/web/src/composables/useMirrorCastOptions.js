@@ -17,7 +17,7 @@ export function useMirrorCastOptions(getSerial) {
   const deviceAudioEncoders = ref([]);
   const audioCodeOptions = computed(() => buildAudioCodeOptions(deviceAudioEncoders.value));
   const audioSources = ref([...FALLBACK_AUDIO_SOURCES]);
-  const displays = ref([{ value: "0", label: "默认屏幕 (0)" }]);
+  const displays = ref([{ value: "0", label: "Default screen (0)" }]);
   const apps = ref([]);
 
   let loadGeneration = 0;
@@ -56,10 +56,10 @@ export function useMirrorCastOptions(getSerial) {
       }
 
       if (requestError instanceof Error && requestError.name === "AbortError") {
-        encodersError.value = "加载编码器列表超时（25 秒），请确认设备已连接并重试。";
+        encodersError.value = "Loading the encoder list timed out (25 seconds). Make sure the device is connected and retry.";
       } else {
         encodersError.value =
-          requestError instanceof Error ? requestError.message : "加载编码器列表失败。";
+          requestError instanceof Error ? requestError.message : "Failed to load the encoder list.";
       }
 
       videoEncoders.value = [...FALLBACK_VIDEO_ENCODERS];
@@ -100,7 +100,7 @@ export function useMirrorCastOptions(getSerial) {
         : [...MIRROR_AUDIO_SOURCES];
       displays.value = result.displays?.length
         ? result.displays
-        : [{ value: "0", label: "默认屏幕 (0)" }];
+        : [{ value: "0", label: "Default screen (0)" }];
       apps.value = result.apps ?? [];
     } catch (requestError) {
       if (generation !== loadGeneration) {
@@ -108,7 +108,7 @@ export function useMirrorCastOptions(getSerial) {
       }
 
       error.value =
-        requestError instanceof Error ? requestError.message : "加载设备选项失败。";
+        requestError instanceof Error ? requestError.message : "Failed to load device options.";
     } finally {
       if (generation === loadGeneration) {
         loading.value = false;

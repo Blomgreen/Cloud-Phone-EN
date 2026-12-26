@@ -5,19 +5,19 @@ import path from "node:path";
 import { runAdb } from "./adb-command.js";
 import { runWithAdbLock } from "./adb-lock.js";
 
-/** Android 包名字符集：字母、数字、下划线，至少一段点号分隔。 */
+/** Android package-name character set: letters, digits, underscores, at least one dot-separated segment. */
 const PACKAGE_NAME_PATTERN = /^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$/;
 const MAX_PACKAGE_NAME_LENGTH = 255;
 
 /**
- * 校验包名后再拼进 adb shell 参数。
+ * Validate the package name before splicing it into adb shell arguments.
  *
- * 为什么直接白名单而不是 shellQuote：`adb shell` 会把后续参数重新拼成一个 shell 命令串，
- * 引号转义在不同 adb 版本的拼接方式下并不稳定（`;`、`$(...)`、反引号都可能逃逸）。
- * 包名本身有严格格式，白名单拒绝一切特殊字符，比事后转义可靠。
+ * Why a whitelist instead of shellQuote: `adb shell`  re-joins its arguments into one shell command string, and
+ * quote escaping is unreliable across adb versions (`;`, `$(...)`, and backticks can all escape).
+ * Package names have a strict format anyway, so a whitelist rejecting every special character is more reliable than escaping after the fact.
  *
  * @param {string} packageName
- * @returns {string} 规范化后的包名
+ * @returns {string} The normalized package name
  */
 function requireValidPackageName(packageName) {
   const pkg = String(packageName ?? "").trim();
@@ -25,7 +25,7 @@ function requireValidPackageName(packageName) {
     !pkg || pkg.length > MAX_PACKAGE_NAME_LENGTH || !PACKAGE_NAME_PATTERN.test(pkg);
 
   if (invalid) {
-    const err = new Error("包名格式非法。");
+    const err = new Error("Invalid package name format.");
     err.code = "invalid_package";
     err.statusCode = 400;
     throw err;
@@ -64,7 +64,7 @@ export async function resolvePrimaryApkPath(serial, packageName) {
     return paths[0];
   }
 
-  const err = new Error("无法解析应用 APK 路径。");
+  const err = new Error("Unable to resolve the app’s APK path.");
   err.code = "apk_path_missing";
   throw err;
 }
@@ -83,7 +83,7 @@ export async function uninstallPackage(serial, packageName) {
     const out = `${stdout}\n${stderr}`.trim();
 
     if (!/Success/i.test(out)) {
-      const err = new Error(out || "卸载失败。");
+      const err = new Error(out || "Uninstall failed.");
       err.code = "uninstall_failed";
       throw err;
     }
@@ -101,7 +101,7 @@ export async function uninstallPackage(serial, packageName) {
  * @param {string} packageName
  */
 export async function forceStopPackage(serial, packageName) {
-  // 包名白名单校验（原先只判空，`;` / `$()` 等可直接进入 adb shell）。
+  // Package-name whitelist validation (previously only an emptiness check, so `;` / `$()`  etc. could reach adb shell directly).
   const pkg = requireValidPackageName(packageName);
 
   return runWithAdbLock(async () => {
@@ -163,7 +163,7 @@ export async function installLocalApk(serial, localApkPath) {
     const out = `${stdout}\n${stderr}`.trim();
 
     if (!/Success/i.test(out)) {
-      const err = new Error(out || "安装失败。");
+      const err = new Error(out || "Install failed.");
       err.code = "install_failed";
       throw err;
     }

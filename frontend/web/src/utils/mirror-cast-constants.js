@@ -5,19 +5,19 @@ export const MIRROR_CAPTURE_ORIENTATIONS = [
   { value: "90", label: "90°" },
   { value: "180", label: "180°" },
   { value: "270", label: "270°" },
-  { value: "flip0", label: "0° 翻转" },
-  { value: "flip90", label: "90° 翻转" },
-  { value: "flip180", label: "180° 翻转" },
-  { value: "flip270", label: "270° 翻转" },
+  { value: "flip0", label: "0° flip" },
+  { value: "flip90", label: "90° flip" },
+  { value: "flip180", label: "180° flip" },
+  { value: "flip270", label: "270° flip" },
 ];
 
 export const MIRROR_RESOLUTIONS = [
-  { value: "original", label: "原画（设备原生）", maxSize: 0 },
-  { value: "4k", label: "4K（长边 2160）", maxSize: 2160 },
-  { value: "1440p", label: "1440p（长边 1440）", maxSize: 1440 },
-  { value: "1080p", label: "1080p（长边 1920）", maxSize: 1920 },
-  { value: "720p", label: "720p（长边 1280）", maxSize: 1280 },
-  { value: "540p", label: "540p（长边 960）", maxSize: 960 },
+  { value: "original", label: "Original (device native)", maxSize: 0 },
+  { value: "4k", label: "4K (long side 2160)", maxSize: 2160 },
+  { value: "1440p", label: "1440p (long side 1440)", maxSize: 1440 },
+  { value: "1080p", label: "1080p (long side 1920)", maxSize: 1920 },
+  { value: "720p", label: "720p (long side 1280)", maxSize: 1280 },
+  { value: "540p", label: "540p (long side 960)", maxSize: 960 },
 ];
 
 export {

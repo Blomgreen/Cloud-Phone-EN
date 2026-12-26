@@ -61,7 +61,7 @@ export function checkLoginAllowed(clientKey) {
 
 /** Record a wrong password; extends the per-IP lock exponentially. */
 export function recordLoginFailure(clientKey) {
-  // reason 只分三类（密码错 / 单 IP 锁 / 全局锁），标签因此不会随攻击者膨胀
+  // reason has only three values (wrong password / per-IP lock / global lock), so labels cannot inflate with attackers
   loginFailuresTotal.inc({ reason: "bad_password" });
   const now = Date.now();
   pruneGlobal(now);

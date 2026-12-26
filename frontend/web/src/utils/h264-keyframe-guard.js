@@ -1,8 +1,8 @@
 /**
- * 关键帧等待守卫：记录「当前必须等 IDR」的状态，并在迟迟拿不到 IDR 时
- * 节流地向宿主要一次关键帧（避免每次丢帧都打断编码器）。
+ * Keyframe wait guard: tracks the "must wait for an IDR now" state and, when the IDR is slow to arrive,
+ * throttles keyframe requests to the host (avoiding interrupting the encoder on every dropped frame).
  *
- * 从 ws-scrcpy-annexb-player.js 抽出（T-438），保持原有 2s 节流与定时器语义。
+ * Extracted from ws-scrcpy-annexb-player.js (T-438), preserving the original 2s throttle and timer semantics.
  */
 export function createKeyframeGuard({ requestKeyframe, now = () => performance.now() }) {
   let waitTimer = 0;

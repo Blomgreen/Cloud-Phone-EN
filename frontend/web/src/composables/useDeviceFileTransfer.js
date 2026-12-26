@@ -25,7 +25,7 @@ export function useDeviceFileTransfer(serialRef, currentPathRef, hooks = {}) {
       const devicePath = joinDevicePath(currentPathRef.value, entry.name);
       await downloadDeviceFile(serialRef.value, devicePath, entry.name);
     } catch (error) {
-      hooks.setError?.(getErrorMessage(error, "下载失败"));
+      hooks.setError?.(getErrorMessage(error, "Download failed"));
     } finally {
       transferBusy.value = false;
     }
@@ -56,7 +56,7 @@ export function useDeviceFileTransfer(serialRef, currentPathRef, hooks = {}) {
       await uploadDeviceFile(serialRef.value, devicePath, file);
       hooks.onDone?.();
     } catch (error) {
-      hooks.setError?.(getErrorMessage(error, "上传失败"));
+      hooks.setError?.(getErrorMessage(error, "Upload failed"));
     } finally {
       transferBusy.value = false;
     }

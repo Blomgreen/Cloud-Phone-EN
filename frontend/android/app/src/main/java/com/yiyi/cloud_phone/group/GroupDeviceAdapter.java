@@ -145,8 +145,8 @@ class GroupDeviceAdapter extends RecyclerView.Adapter<GroupDeviceAdapter.ViewHol
         if (raw == null || raw.isEmpty()) {
             return fallback;
         }
-        if (raw.contains("10013") || raw.contains("cannot bind") || raw.contains("访问权限")) {
-            return "本地端口被系统占用，请重试";
+        if (raw.contains("10013") || raw.contains("cannot bind") || raw.contains("access permissions") || raw.contains("EACCES") || raw.contains("访问权限")) {
+            return "Local port is occupied by the system; please retry";
         }
         String trimmed = raw.replace('\n', ' ').trim();
         return trimmed.length() > 48 ? trimmed.substring(0, 45) + "…" : trimmed;

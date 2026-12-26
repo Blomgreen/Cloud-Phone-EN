@@ -1,8 +1,8 @@
 <script setup>
 /**
- * 群控设备网格（T-430 从 GroupControlPanel 抽出）。
- * 只负责把每台设备渲染成一个投屏槽位并把勾选/控制中继事件抛回父组件，
- * 勾选集合、批量模式角色都由父组件算好后下发，组件内部不持有状态。
+ * The group-control device grid (extracted from GroupControlPanel in T-430).
+ * It only renders each device as a cast slot and relays selection/control events back to the parent;
+ * the selection set and batch-mode roles are computed by the parent and passed down - the component holds no state.
  */
 import GroupControlCastSlot from "../GroupControlCastSlot.vue";
 

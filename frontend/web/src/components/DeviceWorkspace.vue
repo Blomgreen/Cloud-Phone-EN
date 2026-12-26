@@ -45,7 +45,7 @@ const emit = defineEmits(["close"]);
 
 const feedback = useAppFeedback();
 const { t } = useI18n();
-// 只读分享访问：画面能看、截图能存，其余写入口一律置灰
+// Read-only share access: the video is viewable and screenshots can be saved; every other write entry point is disabled
 const { readOnly } = useAccessRole();
 
 const isCasting = ref(false);
@@ -111,21 +111,21 @@ const {
   onOpenFiles: () => {
     filesExplorerPath.value = null;
     filesExplorerOpen.value = true;
-    logInfo("ui", "modal.files.open", "打开文件管理器", {
+    logInfo("ui", "modal.files.open", "Open file manager", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
   },
   onOpenApps: () => {
     appsManagerOpen.value = true;
-    logInfo("ui", "modal.apps.open", "打开应用管理器", {
+    logInfo("ui", "modal.apps.open", "Open app manager", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
   },
   onOpenTerminal: () => {
     terminalOpen.value = true;
-    logInfo("ui", "modal.terminal.open", "打开终端", {
+    logInfo("ui", "modal.terminal.open", "Open terminal", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
@@ -140,13 +140,15 @@ watch(castHint, (message) => {
   feedback.error(message);
 });
 
-// 控制权租约（T-422）放在 DeviceControlLeaseButton 里自治：这里只接收「是否只读」
-// 与持有者名字，用于把向设备发控制消息的按键置灰并给出 title。
+// The control lease (T-422) is self-managed inside DeviceControlLeaseButton: this component
+// only receives whether it is read-only and the holder name, used to disable buttons that send
+// control messages to the device and provide their title text.
 const controlReadonly = ref(false);
 const controlHolderName = ref("");
 
-// 只读时置灰的是「真的往设备发控制消息」的那几个键：导航/音量/旋转。
-// 截屏、录屏、文件、应用、终端仍可用——看画面和翻文件不该被别人的租约挡住。
+// When read-only, the disabled buttons are the ones that actually send control messages to the
+// device: navigation/volume/rotate. Screenshot, screen recording, files, apps and terminal stay
+// available - watching the screen and browsing files should not be blocked by someone else's lease.
 const CONTROL_MESSAGE_ACTION_IDS = new Set([
   "recents",
   "home",
@@ -157,8 +159,9 @@ const CONTROL_MESSAGE_ACTION_IDS = new Set([
   "volume",
 ]);
 
-// viewer 除了「往设备发指令」，还拿不到安装/上传/终端入口：
-// 这些弹窗里的每个动作都是写操作，服务端会 403，不如在入口处就说清楚
+// Viewers get no install/upload/terminal entry points on top of sending device commands:
+// every action in these dialogs is a write operation that the server will reject with 403,
+// so it is better to make that clear right at the entry point
 const VIEWER_BLOCKED_ACTION_IDS = new Set([...CONTROL_MESSAGE_ACTION_IDS, "files", "apps", "terminal"]);
 
 function handleControlReadonlyChange(value) {
@@ -212,14 +215,14 @@ async function startCast(options) {
   castHint.value = "";
 
   if (!props.device?.serial) {
-    castHint.value = "设备序列号无效。";
-    logWarn("cast", "cast.start.invalid", "开始投屏失败：设备序列号无效");
+    castHint.value = "Invalid device serial number.";
+    logWarn("cast", "cast.start.invalid", "Failed to start casting: invalid device serial number");
     return;
   }
 
   if (!props.device.connected) {
-    castHint.value = "设备未在线，无法开始投屏。";
-    logWarn("cast", "cast.start.offline", "开始投屏失败：设备未在线", {
+    castHint.value = "Device is not online; cannot start casting.";
+    logWarn("cast", "cast.start.offline", "Failed to start casting: device is not online", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
@@ -232,8 +235,8 @@ async function startCast(options) {
   const audioOnly = !isJpegCast && !isCameraCast && options?.mirror?.video?.disabled === true;
 
   if (isCameraCast && Number(props.device.sdkVersion) > 0 && Number(props.device.sdkVersion) < 31) {
-    castHint.value = "摄像头投屏需要 Android 12（API 31）及以上。";
-    logWarn("cast", "cast.start.unsupported", "开始投屏失败：摄像头模式需要 Android 12+", {
+    castHint.value = "Camera casting requires Android 12 (API 31) or above.";
+    logWarn("cast", "cast.start.unsupported", "Failed to start casting: camera mode requires Android 12+", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
       details: { sdkVersion: props.device.sdkVersion },
@@ -244,13 +247,13 @@ async function startCast(options) {
   if (!isJpegCast) {
     if (audioOnly) {
       if (!WsScrcpyAudioCanvas.isSupported()) {
-        castHint.value = "当前浏览器不支持 Web Audio，无法使用仅音频模式。";
-        logWarn("cast", "cast.start.unsupported", "开始投屏失败：浏览器不支持 Web Audio");
+        castHint.value = "This browser does not support Web Audio; audio-only mode is unavailable.";
+        logWarn("cast", "cast.start.unsupported", "Failed to start casting: browser does not support Web Audio");
         return;
       }
     } else if (!WsScrcpyAnnexBPlayer.isSupported()) {
-      castHint.value = "当前浏览器不支持 WebCodecs，请使用 Chrome 或 Edge。";
-      logWarn("cast", "cast.start.unsupported", "开始投屏失败：浏览器不支持 WebCodecs");
+      castHint.value = "This browser does not support WebCodecs; please use Chrome or Edge.";
+      logWarn("cast", "cast.start.unsupported", "Failed to start casting: browser does not support WebCodecs");
       return;
     }
   }
@@ -259,7 +262,7 @@ async function startCast(options) {
     castOptions.value = options;
   }
 
-  logInfo("cast", "cast.start.request", "点击开始投屏", {
+  logInfo("cast", "cast.start.request", "Start casting clicked", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: {
@@ -283,9 +286,9 @@ async function startCast(options) {
     );
 
     if (castPayload?.error === "scrcpy_server_missing") {
-      castHint.value = castPayload.message ?? "设备端 scrcpy-server 未安装";
+      castHint.value = castPayload.message ?? "scrcpy-server is not installed on the device";
       openScrcpyServerSetup({
-        reason: "投屏启动时未找到设备端 scrcpy-server",
+        reason: "scrcpy-server was not found on the device when starting the cast",
         detail: castPayload.install ?? null,
       });
       castBusy.value = false;
@@ -304,11 +307,11 @@ async function startCast(options) {
     const viewport = castViewportRef.value;
 
     if (!viewport?.beginCast) {
-      throw new Error("投屏画面组件未就绪，请刷新页面后重试。");
+      throw new Error("The cast viewport component is not ready; please refresh the page and try again.");
     }
 
     await viewport.beginCast(castPayload);
-    logInfo("cast", "cast.start.success", "投屏已启动", {
+    logInfo("cast", "cast.start.success", "Cast started", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
       details: {
@@ -326,12 +329,12 @@ async function startCast(options) {
       isJpegDevice ||
       castPayload?.castProtocol === "harmony-jpeg" ||
       castPayload?.castProtocol === "ios-mjpeg";
-    castHint.value = getErrorMessage(error, "投屏启动失败");
-    logError("cast", "cast.start.failed", `投屏启动失败：${castHint.value}`, {
+    castHint.value = getErrorMessage(error, "Failed to start casting");
+    logError("cast", "cast.start.failed", `Failed to start casting: ${castHint.value}`, {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
       details: {
-        error: getErrorMessage(error, "投屏启动失败"),
+        error: getErrorMessage(error, "Failed to start casting"),
       },
     });
     isCasting.value = false;
@@ -360,7 +363,7 @@ function updateCastOptions(options) {
   const previous = castOptions.value;
   castOptions.value = options;
 
-  logDebug("cast", "cast.options.update", "投屏参数已更新", {
+  logDebug("cast", "cast.options.update", "Cast options updated", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: {
@@ -374,7 +377,7 @@ async function stopCast() {
   castHint.value = "";
   castBusy.value = true;
 
-  logInfo("cast", "cast.stop.request", "请求停止投屏", {
+  logInfo("cast", "cast.stop.request", "Requesting cast stop", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
   });
@@ -386,15 +389,15 @@ async function stopCast() {
       await stopDeviceCast(props.device.serial);
     }
   } catch (error) {
-    castHint.value = getErrorMessage(error, "停止投屏失败");
-    logError("cast", "cast.stop.failed", `停止投屏失败：${castHint.value}`, {
+    castHint.value = getErrorMessage(error, "Failed to stop casting");
+    logError("cast", "cast.stop.failed", `Failed to stop casting: ${castHint.value}`, {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
   } finally {
     isCasting.value = false;
     castBusy.value = false;
-    logInfo("cast", "cast.stop.done", "投屏已停止", {
+    logInfo("cast", "cast.stop.done", "Cast stopped", {
       deviceSerial: props.device.serial,
       deviceName: props.device.displayName ?? props.device.serial,
     });
@@ -418,7 +421,7 @@ function handleCastFailed() {
     }
   }
 
-  logError("stream", "cast.stream.failed", `串流失败：${message || "未知错误"}`, {
+  logError("stream", "cast.stream.failed", `Stream failed: ${message || "unknown error"}`, {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: { message },
@@ -440,7 +443,7 @@ function handleCastFailed() {
 }
 
 async function handleClose() {
-  logInfo("navigation", "workspace.back", "点击返回设备列表", {
+  logInfo("navigation", "workspace.back", "Back to device list clicked", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: { casting: isCasting.value },
@@ -514,7 +517,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updateMobileLayoutState);
   window.removeEventListener("resize", updateFullscreenLayoutMode);
   window.removeEventListener("orientationchange", updateFullscreenLayoutMode);
-  logInfo("navigation", "workspace.unmount", "设备工作区页面卸载", {
+  logInfo("navigation", "workspace.unmount", "Device workspace unmounted", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
     details: { casting: isCasting.value },
@@ -525,7 +528,7 @@ onBeforeUnmount(() => {
 function handleFilesExplorerClose() {
   filesExplorerOpen.value = false;
   filesExplorerPath.value = null;
-  logInfo("ui", "modal.files.close", "关闭文件管理器", {
+  logInfo("ui", "modal.files.close", "Close file manager", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
   });
@@ -539,7 +542,7 @@ function handleOpenAppDataInFiles(devicePath) {
 
 async function handleViewportFullscreenChange(isFullscreen) {
   isViewportFullscreen.value = isFullscreen;
-  logInfo("ui", isFullscreen ? "viewport.fullscreen.enter" : "viewport.fullscreen.exit", isFullscreen ? "进入全屏" : "退出全屏", {
+  logInfo("ui", isFullscreen ? "viewport.fullscreen.enter" : "viewport.fullscreen.exit", isFullscreen ? "Enter fullscreen" : "Exit fullscreen", {
     deviceSerial: props.device.serial,
     deviceName: props.device.displayName ?? props.device.serial,
   });
@@ -569,7 +572,7 @@ async function handleViewportFullscreenChange(isFullscreen) {
       <div class="device-workspace__intro">
         <button type="button" class="device-workspace__back" @click="handleClose">
           <AppIcon name="arrow-left" />
-          <span>返回设备列表</span>
+          <span>Back to device list</span>
         </button>
         <div class="device-workspace__meta">
           <h2>{{ device.displayName }}</h2>
@@ -628,7 +631,7 @@ async function handleViewportFullscreenChange(isFullscreen) {
           class="device-workspace__mobile-cast-toggle"
           @click="toggleMobileCastOptions"
         >
-          {{ mobileCastOptionsOpen ? "收起投屏选项" : "打开投屏选项" }}
+          {{ mobileCastOptionsOpen ? "Collapse cast options" : "Open cast options" }}
         </button>
         <button
           v-if="!mobileCastOptionsOpen"
@@ -637,7 +640,7 @@ async function handleViewportFullscreenChange(isFullscreen) {
           :disabled="!isCasting || castBusy"
           @click="stopCast"
         >
-          取消投屏
+          Stop casting
         </button>
       </div>
       <DeviceWorkspaceLeftPanel

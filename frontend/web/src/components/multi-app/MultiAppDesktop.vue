@@ -235,7 +235,7 @@ watch(
   <div class="multi-app-desktop">
     <div class="multi-app-desktop__wallpaper" aria-hidden="true" />
 
-    <div ref="desktopRef" class="multi-app-desktop__canvas" aria-label="Windows 桌面">
+    <div ref="desktopRef" class="multi-app-desktop__canvas" aria-label="Windows desktop">
       <MultiAppWindow
         v-for="win in windows"
         v-show="!win.closing"
@@ -281,7 +281,7 @@ watch(
       :consent-open="consentDialogOpen"
       :busy="showProgressUi"
       :progress-percent="progressPercent"
-      :progress-label="phase === 'ensuring' ? '正在连接 Icon Helper…' : '正在提取应用图标…'"
+      :progress-label="phase === 'ensuring' ? 'Connecting Icon Helper…' : 'Extracting app icons…'"
       :current-package="progress.current"
       :denied-hint="false"
       @allow="answerConsent(true)"

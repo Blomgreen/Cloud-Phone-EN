@@ -23,12 +23,12 @@ public final class WorkspaceHeaderMenu {
 
     public static String shortModeLabel(CastMode mode) {
         if (mode == CastMode.MULTI_APP) {
-            return "多应用";
+            return "Multi-app";
         }
         if (mode == CastMode.CAMERA) {
-            return "摄像头";
+            return "Camera";
         }
-        return "镜像";
+        return "Mirror";
     }
 
     public static void showCastModes(

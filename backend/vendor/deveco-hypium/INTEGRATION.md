@@ -1,27 +1,27 @@
-# DevEco Testing Hypium 6.1.0.210（参考文档）
+# DevEco Testing Hypium 6.1.0.210 (reference documentation)
 
-本目录存放从 `devecotesting-hypium-6.1.0.210` 提取的 API 文档，供 Cloud-Phone 鸿蒙投屏/自动化集成对照。
+This directory holds the API documentation extracted from `devecotesting-hypium-6.1.0.210`, for reference while integrating Cloud-Phone's HarmonyOS cast/automation.
 
-## 目录
+## Contents
 
-| 路径 | 说明 |
+| Path | Description |
 |------|------|
-| `hypium-6.1.0.210/readme.md` | pip 安装顺序（xdevice → hypium） |
-| `hypium-6.1.0.210/CHANGELOG.txt` | 版本变更；5.0.3.100 注明 uitest agent 与投屏插件冲突 |
+| `hypium-6.1.0.210/readme.md` | pip installation order (xdevice -> hypium) |
+| `hypium-6.1.0.210/CHANGELOG.txt` | Version history; 5.0.3.100 notes the uitest agent conflict with the cast plugin |
 | `hypium-6.1.0.210/doc/hypium_api_6.1.0.210.md` | Python UiDriver API |
 | `hypium-driver-js-6.1.0210/api_reference.md` | Node hypium-driver API |
 
-## Cloud-Phone 鸿蒙投屏实现要点
+## Key points of the Cloud-Phone HarmonyOS cast implementation
 
-- **连接工具**：HDC（非 ADB），默认服务端口 8710
-- **设备 Agent**：`agent.so` + `uitest start-daemon singleness`
-- **端口转发**：`hdc fport tcp:<local> tcp:8012`
-- **实时画面**：uitest `Captures.startCaptureScreen` → JPEG 流（非 H.264）
-- **触控**：Hypium RPC `Gestures.touchDown` / `touchMove` / `touchUp`（ECHO/hdckit 实时拖动）；`Driver.click` / `Driver.swipe` 仍可用于单次操作
+- **Connection tool**: HDC (not ADB), default service port 8710
+- **Device agent**: `agent.so` + `uitest start-daemon singleness`
+- **Port forwarding**: `hdc fport tcp:<local> tcp:8012`
+- **Live screen**: uitest `Captures.startCaptureScreen` -> JPEG stream (not H.264)
+- **Touch**: Hypium RPC `Gestures.touchDown` / `touchMove` / `touchUp` (ECHO/hdckit real-time drag); `Driver.click` / `Driver.swipe` remain available for single-shot actions
 
-运行时资源：
+Runtime resources:
 
-- `backend/bin/hdc/<platform>/` — HDC 可执行文件
-- `backend/assets/harmony/uitest_agent_v1.1.0.so` — uitest agent（可从 hmdriver2 或 DevEco SDK 获取）
+- `backend/bin/hdc/<platform>/` - HDC executables
+- `backend/assets/harmony/uitest_agent_v1.1.0.so` - uitest agent (obtainable from hmdriver2 or the DevEco SDK)
 
-实现代码：`backend/node/src/services/hdc/`、`harmony-cast/`、`harmony-device.js`
+Implementation code: `backend/node/src/services/hdc/`, `harmony-cast/`, `harmony-device.js`

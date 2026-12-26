@@ -15,15 +15,15 @@ final class MultiAppVdErrorHelper {
 
     static String formatUserMessage(String detail) {
         String base =
-                "当前设备系统不允许创建虚拟显示（常见于 Android 15 / 部分华为等机型缺少 ADD_TRUSTED_DISPLAY 权限）。"
-                        + "多应用独立窗口依赖虚拟屏，因此无法在此设备上使用。";
+                "The device system does not allow creating a virtual display (common on Android 15 and some Huawei models missing the ADD_TRUSTED_DISPLAY permission)."
+                        + "Multi-app independent windows rely on a virtual display, so they cannot be used on this device.";
         String trimmed = detail == null ? "" : detail.trim();
         if (trimmed.isEmpty()) {
             return base;
         }
-        if (trimmed.contains("当前设备系统不允许创建虚拟显示")) {
+        if (trimmed.contains("does not allow creating a virtual display")) {
             return trimmed;
         }
-        return base + "\n\n技术详情：" + trimmed;
+        return base + "\n\nTechnical details: " + trimmed;
     }
 }

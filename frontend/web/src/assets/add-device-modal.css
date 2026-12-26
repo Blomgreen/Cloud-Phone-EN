@@ -1,13 +1,13 @@
 /*
- * 添加设备弹窗样式入口。
+ * Add-device modal style entry.
  *
- * 为什么拆成多个 @import 分片：本文件原本 997 行，超过 AGENTS「单文件 ≤300 行」的硬上限；
- * 拆分严格按【连续行区间】切，没有改写任何一行规则，按顺序拼接后与原文件逐字节一致
- * （自证：cat 5 个分片 → diff 原文件为空）。
+ * Why this is split into multiple @import shards: this file was originally 997 lines, over the AGENTS hard limit of ≤300 lines per file;
+ * the split cuts strictly by contiguous line ranges, rewriting no rule; concatenating the shards in order is byte-identical to the original
+ * (self-proof: cat the 5 shards → diff against the original is empty).
  *
- * 为什么固定这个顺序：分片顺序 = 原文件行顺序。CSS 中后出现的同权重规则会覆盖先出现的，
- * 打乱顺序可能改变层叠结果，所以入口的 import 顺序必须与行区间一致（01→05）。
- * 分片内部不再 import 任何东西，避免两层 @import 干扰 Vite 的 CSS 依赖图与构建顺序。
+ * Why the order is fixed: shard order = original file line order. In CSS, later same-specificity rules override earlier ones,
+ * so scrambling the order can change the cascade; the entry's import order must match the line ranges (01→05).
+ * The shards import nothing themselves, avoiding two-level @imports that would interfere with Vite's CSS dependency graph and build order.
  */
 @import "./add-device-modal/01-modal-and-platform-cards.css";
 @import "./add-device-modal/02-usb-step.css";

@@ -25,13 +25,13 @@ const { status, errorMessage, hostRef, reconnect } = useDeviceTerminal({
 const statusLabel = computed(() => {
   switch (status.value) {
     case "connecting":
-      return "正在连接…";
+      return "Connecting…";
     case "connected":
-      return "已连接";
+      return "Connected";
     case "closed":
-      return "已断开";
+      return "Disconnected";
     case "error":
-      return "连接失败";
+      return "Connection failed";
     default:
       return "";
   }
@@ -60,14 +60,14 @@ function handleBackdropClick(event) {
         class="device-terminal"
         role="dialog"
         aria-modal="true"
-        aria-label="设备终端"
+        aria-label="Device terminal"
         @click.stop
       >
         <header class="device-terminal__header">
           <div class="device-terminal__title">
             <AppIcon name="terminal" />
             <div>
-              <h3>终端</h3>
+              <h3>Terminal</h3>
               <p>{{ device.displayName }} · {{ device.serial }}</p>
             </div>
           </div>
@@ -78,13 +78,13 @@ function handleBackdropClick(event) {
             <button
               type="button"
               class="device-terminal__btn"
-              title="重新连接"
+              title="Reconnect"
               :disabled="status === 'connecting'"
               @click="reconnect"
             >
-              重连
+              Reconnect
             </button>
-            <button type="button" class="device-files__close" title="关闭" @click="handleClose">
+            <button type="button" class="device-files__close" title="Close" @click="handleClose">
               ×
             </button>
           </div>
@@ -92,10 +92,10 @@ function handleBackdropClick(event) {
 
         <p v-if="errorMessage" class="device-terminal__error">{{ errorMessage }}</p>
 
-        <div ref="hostRef" class="device-terminal__screen" aria-label="ADB Shell 终端" />
+        <div ref="hostRef" class="device-terminal__screen" aria-label="ADB shell terminal" />
 
         <footer class="device-terminal__footer">
-          <span>支持 Tab、方向键与 ANSI 彩色输出（xterm.js + adb shell -tt）</span>
+          <span>Supports Tab, arrow keys and ANSI color output (xterm.js + adb shell -tt)</span>
         </footer>
       </section>
     </div>

@@ -6,7 +6,7 @@ function requireWebCryptoSubtle() {
   }
 
   throw new Error(
-    "当前访问环境不支持 Web Crypto（crypto.subtle）。请使用 localhost 或 HTTPS 访问。",
+    "This environment does not support Web Crypto (crypto.subtle). Use localhost or HTTPS.",
   );
 }
 

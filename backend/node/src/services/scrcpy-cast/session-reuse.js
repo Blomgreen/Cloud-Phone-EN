@@ -100,6 +100,6 @@ export function tryReuseCastSession(existing, serial, options) {
     localPort: existing.localPort,
     consumerCount: existing.consumerCount,
   });
-  appendCastStartupLog(existing, `后端：复用已有 scrcpy 会话 (consumers=${existing.consumerCount})`);
+  appendCastStartupLog(existing, `backend: reusing the existing scrcpy session (consumers=${existing.consumerCount})`);
   return buildCastStartPayload(existing, options);
 }

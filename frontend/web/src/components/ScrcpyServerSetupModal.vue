@@ -12,10 +12,10 @@ const copied = ref(false);
 
 const statusText = computed(() => {
   if (loading.value) {
-    return "读取中";
+    return "Reading";
   }
 
-  return ready.value ? "已安装" : "未安装";
+  return ready.value ? "Installed" : "Not installed";
 });
 
 function pickFile() {
@@ -48,40 +48,40 @@ async function copyPath() {
     class="scrcpy-setup"
     role="dialog"
     aria-modal="true"
-    aria-label="安装设备端 scrcpy-server"
+    aria-label="Install on-device scrcpy-server"
   >
     <div class="scrcpy-setup__card">
       <header class="scrcpy-setup__header">
         <div>
-          <h3 class="scrcpy-setup__title">安装设备端 scrcpy-server</h3>
+          <h3 class="scrcpy-setup__title">Install on-device scrcpy-server</h3>
           <p class="scrcpy-setup__sub">
-            仓库不附带这个 jar，投屏前需要安装一次，之后所有设备共用。
+            This jar is not included in the repo; install it once before casting and all devices share it afterwards.
           </p>
         </div>
-        <button type="button" class="scrcpy-setup__close" title="关闭" @click="close">×</button>
+        <button type="button" class="scrcpy-setup__close" title="Close" @click="close">×</button>
       </header>
 
       <p class="scrcpy-setup__status">
-        状态：<strong>{{ statusText }}</strong>
-        <span v-if="ready && server?.size">，{{ server.size }} 字节</span>
+        Status: <strong>{{ statusText }}</strong>
+        <span v-if="ready && server?.size">, {{ server.size }} bytes</span>
         <span v-if="scrcpyServerSetup.reason">（{{ scrcpyServerSetup.reason }}）</span>
         <button type="button" class="scrcpy-setup__refresh" :disabled="loading" @click="refresh">
-          刷新
+          Refresh
         </button>
       </p>
 
       <section class="scrcpy-setup__option">
-        <h4>1. 上传已下载的 jar</h4>
-        <p>选择本地 scrcpy-server-android-5.0.1.jar。</p>
+        <h4>1. Upload the downloaded jar</h4>
+        <p>Select the local scrcpy-server-android-5.0.1.jar.</p>
         <input ref="fileInput" type="file" accept=".jar,.apk" class="scrcpy-setup__file" @change="onFileChange" />
         <button type="button" class="scrcpy-setup__button" :disabled="Boolean(busy)" @click="pickFile">
-          选择文件
+          Select file
         </button>
       </section>
 
       <section class="scrcpy-setup__option">
-        <h4>2. 从网络下载</h4>
-        <p>GitHub 直连失败时用 gh-proxy.com 加速。</p>
+        <h4>2. Download from the network</h4>
+        <p>Use gh-proxy.com as a mirror when GitHub is unreachable.</p>
         <div class="scrcpy-setup__row">
           <button
             v-for="source in sources"
@@ -97,15 +97,15 @@ async function copyPath() {
       </section>
 
       <section class="scrcpy-setup__option">
-        <h4>3. 手动放置</h4>
-        <p>把 jar 复制到下面路径，文件名为 scrcpy-server，然后点刷新。</p>
-        <p class="scrcpy-setup__path">{{ expectedPath || "（正在读取路径）" }}</p>
+        <h4>3. Place it manually</h4>
+        <p>Copy the jar to the path below, named scrcpy-server, then click Refresh.</p>
+        <p class="scrcpy-setup__path">{{ expectedPath || "(reading path)" }}</p>
         <button type="button" class="scrcpy-setup__button" :disabled="!expectedPath" @click="copyPath">
-          {{ copied ? "已复制" : "复制路径" }}
+          {{ copied ? "Copied" : "Copy path" }}
         </button>
       </section>
 
-      <p v-if="busy" class="scrcpy-setup__note">进行中：{{ busy }}</p>
+      <p v-if="busy" class="scrcpy-setup__note">In progress: {{ busy }}</p>
       <p v-if="feedback" class="scrcpy-setup__ok">{{ feedback }}</p>
       <p v-if="errorText" class="scrcpy-setup__error">{{ errorText }}</p>
     </div>

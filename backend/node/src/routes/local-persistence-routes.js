@@ -17,7 +17,7 @@ import {
 } from "../utils/protected-http.js";
 
 /**
- * @param {string} [actor] 服务端判定的审计身份（admin / viewer:<标签>），由 app.js 传入
+ * @param {string} [actor] Server-decided audit identity (admin / viewer:<label>), passed in by app.js
  */
 export async function handleLocalPersistenceRoute(req, res, method, pathname, url, actor = "") {
   if (method === "GET" && pathname === "/api/public/preferences") {
@@ -115,8 +115,8 @@ export async function handleLocalPersistenceRoute(req, res, method, pathname, ur
     try {
       const body = await readProtectedJsonBody(req, res);
       const entry = body?.entry ?? {};
-      // actor 一律以服务端判定的会话身份为准：客户端自报的 actor 可伪造，
-      // 写进审计日志等于给"谁干的"开后门。
+      // The actor is always the server-decided session identity: a client-reported actor can be forged;
+      // writing it into the audit log would open a back door on "who did it".
       appendStoredLog({ ...entry, actor: actor || entry.actor });
       sendProtectedJson(res, 200, {
         success: true,

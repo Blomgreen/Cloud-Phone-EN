@@ -1,9 +1,9 @@
 @media (max-width: 900px) {
   .console-layout {
     grid-template-columns: 1fr;
-    /* 单列后行是自动高：显式写 auto + minmax(0,1fr) 并关掉拉伸分配，
-       否则 grid 的 align-content: stretch 会把「侧栏」这一行也拉高
-       （768 宽时顶部导航曾被撑到 425px，正文被挤到屏幕下半截） */
+    /* After collapsing to one column the row is auto-height: write auto + minmax(0,1fr) explicitly and disable stretch distribution,
+          otherwise grid align-content: stretch also stretches the sidebar row
+          (at 768 wide the top nav once ballooned to 425px, pushing content into the bottom half of the screen) */
     grid-template-rows: auto minmax(0, 1fr);
     align-content: start;
   }

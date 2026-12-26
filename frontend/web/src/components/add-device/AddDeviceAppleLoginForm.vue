@@ -1,8 +1,8 @@
 <script setup>
 /**
- * 苹果接入向导的「Apple ID 登录」卡片（T-433 从 AddDeviceApplePanel 抽出）。
- * 表单状态仍由 useAppleWdaPipeline 持有：这里通过 v-model:* 事件回写，
- * 保证「跳过签名」勾选后输入框 disabled、和提交前的校验读的是同一份值。
+ * The "Apple ID login" card of the Apple onboarding wizard (extracted from AddDeviceApplePanel in T-433).
+ * Form state is still held by useAppleWdaPipeline: writes go back through v-model:* events, ensuring
+ * the disabled inputs when "skip signing" is checked and the pre-submit validation read the same values.
  */
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
@@ -48,7 +48,7 @@ const emit = defineEmits([
 
 const { t } = useI18n();
 
-// 父组件只读 props，v-model 的写回统一走 emit，避免子组件直接改 props 触发警告。
+// The parent only reads props; v-model writes go through emit to avoid children mutating props directly and triggering warnings.
 const appleIdModel = computed({
   get: () => props.appleId,
   set: (value) => emit("update:appleId", value),

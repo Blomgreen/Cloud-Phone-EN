@@ -1,23 +1,23 @@
-# 目录
+# Table of contents
 - [UiDriver](#uidriver)
-  - [属性](#属性)
-  - [连接管理接口](#连接管理接口)
+  - [Properties](#properties)
+  - [Connection management interfaces](#connection-management-interfaces)
     - [UiDriver.connect](#uidriverconnect)
     - [UiDriver.disconnect](#uidriverdisconnect)
-  - [设备基础信息查询接口](#设备基础信息查询接口)
+  - [Device basic info query interfaces](#device-basic-info-query-interfaces)
     - [UiDriver.getDeviceType](#uidrivergetdevicetype)
     - [UiDriver.getDeviceSn](#uidrivergetdevicesn)
     - [UiDriver.getDeviceModel](#uidrivergetdevicemodel)
     - [UiDriver.getApiLevel](#uidrivergetapilevel)
     - [UiDriver.getSystemVersion](#uidrivergetsystemversion)
-  - [控件获取接口](#控件获取接口)
+  - [Control retrieval interfaces](#control-retrieval-interfaces)
     - [UiDriver.findComponent](#uidriverfindcomponent)
     - [UiDriver.findComponents](#uidriverfindcomponents)
     - [UiDriver.dumpLayout](#uidriverdumplayout)
     - [UiDriver.screenCap](#driverscreencap)
-  - [窗口获取接口](#窗口获取接口)
+  - [Window retrieval interfaces](#window-retrieval-interfaces)
     - [UiDriver.findWindow](#uidriverfindwindow)
-  - [界面操作接口](#界面操作接口)
+  - [UI operation interfaces](#ui-operation-interfaces)
     - [UiDriver.click](#uidriverclick)
     - [UiDriver.doubleClick](#uidriverdoubleclick)
     - [UiDriver.longClick](#uidriverlongclick)
@@ -43,12 +43,12 @@
     - [UiDriver.mouseMoveTo](#uidrivermousemoveto)
     - [UiDriver.mouseMoveWithTrack](#uidrivermousemovewithtrack)
     - [UiDriver.crownRotate](#uidrivercrownrotate)
-  - [文本输入接口](#文本输入接口)
+  - [Text input interfaces](#text-input-interfaces)
     - [UiDriver.inputText](#uidriverinputtext)
-  - [设备命令执行接口](#设备命令执行接口)
+  - [Device command execution interfaces](#device-command-execution-interfaces)
     - [UiDriver.shell](#uidrivershell)
     - [UiDriver.hdc](#uidriverhdc)
-  - [应用管理接口](#应用管理接口)
+  - [App management interfaces](#app-management-interfaces)
     - [UiDriver.startApp](#uidriverstartapp)
     - [UiDriver.hasApp](#uidriverhasapp)
     - [UiDriver.stopApp](#uidriverstopapp)
@@ -60,12 +60,12 @@
     - [UiDriver.isAppRunning](#uidriverisapprunning)
     - [UiDriver.currentApp](#uidrivercurrentapp)
     - [UiDriver.getInstalledApps](#uidrivergetinstalledapps)
-  - [文件操作接口](#文件操作接口)
+  - [File operation interfaces](#file-operation-interfaces)
     - [UiDriver.pushFile](#uidriverpushfile)
     - [UiDriver.pullFile](#uidriverpullfile)
     - [UiDriver.hasFile](#uidriverhasfile)
     - [UiDriver.rmFile](#uidriverrmfile)
-  - [屏幕显示管理接口](#屏幕显示管理接口)
+  - [Screen display management interfaces](#screen-display-management-interfaces)
     - [UiDriver.wakeUpDisplay](#uidriverwakeupdisplay)
     - [UiDriver.closeDisplay](#uidriverclosedisplay)
     - [UiDriver.isDisplayOn](#uidriverisdisplayon)
@@ -79,14 +79,14 @@
     - [UiDriver.getDisplaySize](#uidrivergetdisplaysize)
     - [UiDriver.Screen.startRecordingScreen](#uidriverscreenstartrecordingscreen)
     - [UiDriver.Screen.stopRecordingScreen](#uidriverscreenstoprecordingscreen)
-  - [设备日志接口](#设备日志接口)
+  - [Device log interfaces](#device-log-interfaces)
     - [UiDriver.hilog.startHilog](#uidriverhilogstarthilog)
     - [UiDriver.hilog.stopHilog](#uidriverhilogstophilog)
     - [UiDriver.hilog.getLogs](#uidriverhiloggetlogs)
     - [UiDriver.hilog.setHilogListener](#uidriverhilogsethiloglistener)
     - [UiDriver.hilog.removeHilogListener](#uidriverhilogremovehiloglistener)
 - [UiComponent](#uicomponent)
-  - [控件操作接口](#控件操作接口)
+  - [Control operation interfaces](#control-operation-interfaces)
     - [UiComponent.click](#uicomponentclick)
     - [UiComponent.doubleClick](#uicomponentdoubleclick)
     - [UiComponent.longClick](#uicomponentlongclick)
@@ -98,7 +98,7 @@
     - [UiComponent.dragTo](#uicomponentdragto)
     - [UiComponent.pinchOut](#uicomponentpinchout)
     - [UiComponent.pinchIn](#uicomponentpinchin)
-  - [控件属性查询接口](#控件属性查询接口)
+  - [Control property query interfaces](#control-property-query-interfaces)
     - [UiComponent.getBounds](#uicomponentgetbounds)
     - [UiComponent.getBoundsCenter](#uicomponentgetboundscenter)
     - [UiComponent.getText](#uicomponentgettext)
@@ -116,21 +116,21 @@
     - [UiComponent.getHint](#uicomponentgethint)
     - [UiComponent.exist](#uicomponentexist)
 - [UiWindow](#uiwindow)
-  - [窗口操作接口](#窗口操作接口)
+  - [Window operation interfaces](#window-operation-interfaces)
     - [UiWindow.resize](#uiwindowresize)
     - [UiWindow.maximize](#uiwindowmaximize)
     - [UiWindow.minimize](#uiwindowminimize)
     - [UiWindow.close](#uiwindowclose)
     - [UiWindow.focus](#uiwindowfocus)
     - [UiWindow.moveTo](#uiwindowmoveto)
-  - [窗口属性查询接口](#窗口属性查询接口)
+  - [Window property query interfaces](#window-property-query-interfaces)
     - [UiWindow.getBundleName](#uiwindowgetbundlename)
     - [UiWindow.getBounds](#uiwindowgetbounds)
     - [UiWindow.isFocused](#uiwindowisfocused)
     - [UiWindow.isActive](#uiwindowisactive)
     - [UiWindow.exist](#uiwindowexist)
 - [BY](#by)
-  - [控件选择器接口](#控件选择器接口)
+  - [Control selector interfaces](#control-selector-interfaces)
     - [BY.text](#bytext)
     - [BY.key](#bykey)
     - [BY.id](#byid)
@@ -149,7 +149,7 @@
     - [BY.checked](#bychecked)
     - [BY.hint](#byhint)
     - [BY.xpath](#byxpath)
-- [数据类接口](#数据类接口)
+- [Data class interfaces](#data-class-interfaces)
   - [DriverCaps](#drivercaps)
   - [WindowFilter](#windowfilter)
   - [PointerMatrix](#pointermatrix)
@@ -172,41 +172,41 @@
 
 # UiDriver
 
-提供鸿蒙设备连接能力以及执行自动化操作的核心能力接口。
+Provides the core capability interfaces for connecting HarmonyOS devices and performing automation operations.
 
-**导入方式**
+**Import**
 ```js
 import { UiDriver } from "hypium-driver";
 ```
 
-## 属性
-| **属性名** | **类型**       | **功能描述**       |
+## Properties
+| **Property name** | **Type**       | **Feature description**       |
 |---------|--------------|----------------|
-| config  | DriverConfig | 配置UiDriver相关属性 |
-## 连接管理接口
+| config | DriverConfig | Configures UiDriver-related properties |
+## Connection management interfaces
 
 ### UiDriver.connect
 
-**功能描述**
+**Feature description**
 
-创建自动化驱动对象，连接到指定设备
+Create an automation driver object and connect to the specified device
 
-**接口定义**
+**Interface definition**
 
 static async connect(opts: DriverCaps)
 
-**参数说明**
+**Parameter description**
 
-| 参数名      | 类型     | 说明         | 必选                          |
+| Parameter name | Type | Description | Required |
 |----------|--------|------------|-----------------------------|
-| opts | DriverCaps | 连接相关配置参数 | 是, DriverCaps中具体选项内容可以为空 |
+| opts | DriverCaps | Connection-related configuration parameters | Yes; the specific options in DriverCaps may be empty |
 
 
-**返回值说明**
+**Return value description**
 
-返回UiDriver对象
+Returns the UiDriver object
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -218,23 +218,21 @@ async function main() {
 
 ### UiDriver.disconnect
 
-**功能描述**
+**Feature description**
 
-断开连接，清理相关资源
+Disconnect and clean up related resources
 
-**接口定义**
+**Interface definition**
 
 async disconnect()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -244,27 +242,26 @@ async function main() {
 }
 ```
 
-## 设备基础信息查询接口
+## Device basic info query interfaces
 
 ### UiDriver.getDeviceType
 
-**功能描述**
+**Feature description**
 
-读取设备类型
+Read the device type
 
-**接口定义**
+**Interface definition**
 
 async getDeviceType()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the device type string
 
-string，返回设备类型字符串
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -275,23 +272,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getDeviceSn
 
-**功能描述**
+**Feature description**
 
-读取设备SN号
+Read the device's SN
 
-**接口定义**
+**Interface definition**
 
 getDeviceSn()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the corresponding device SN
 
-string，返回对应的设备SN
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -302,23 +298,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getDeviceModel
 
-**功能描述**
+**Feature description**
 
-读取设备型号
+Read the device model
 
-**接口定义**
+**Interface definition**
 
 async getDeviceModel()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the corresponding device model
 
-string，返回对应的设备型号
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -329,23 +324,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getApiLevel
 
-**功能描述**
+**Feature description**
 
-读取设备API级别
+Read the device's API level
 
-**接口定义**
+**Interface definition**
 
 async getApiLevel()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the corresponding device's API level
 
-string，返回对应的设备的API等级
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -356,23 +350,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getSystemVersion
 
-**功能描述**
+**Feature description**
 
-读取设备系统版本号
+Read the device's system version number
 
-**接口定义**
+**Interface definition**
 
 async getSystemVersion()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the device software version
 
-string，返回设备软件版本号
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -381,65 +374,65 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 控件获取接口
+## Control retrieval interfaces
 
 ### UiDriver.findComponent
 
-**功能描述**
+**Feature description**
 
-查找满足条件的第一个控件， 返回控件对象。该接口始终会返回一个UiComponent对象，UiComponent对象会在实际使用的时候才会触发查找，如果没有找到则抛出异常，可以通过UiComponent.exist()判断控件是否实际存在。
+Find the first control matching the condition and return the control object. This interface always returns a UiComponent object; the search is only triggered when the UiComponent object is actually used. If nothing is found, an exception is thrown; use UiComponent.exist() to check whether the control actually exists.
 
-**实现说明**
+**Implementation notes**
 
-通过uitest的api实现控件查找
+Control search implemented via the uitest API
 
-**接口定义**
+**Interface definition**
 
 findComponent(by: By, timeout?: number)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称    | 参数类型   | 参数说明           | 必选                                         |
+| Parameter name | Parameter type | Parameter description | Required |
 |---------|--------|----------------|--------------------------------------------|
-| by      | By     | By选择器对象，指定查找条件 | 是                                          |
-| timeout | number | 控件查找的超时时间，单位毫秒 | 否，默认为DriverConfig配置项中设置的implicitWaitTime时间 |
+| by | By | By selector object specifying the find condition | Yes |
+| timeout | number | Timeout for control search in ms | No, default the implicitWaitTime set in the DriverConfig configuration |
 
 
-**返回值说明**
+**Return value description**
 
-返回UiComponent对象
+Returns the UiComponent object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
   await driver.startApp("com.huawei.hmos.settings", "com.huawei.hmos.settings.MainAbility");
-  let findComponent = driver.findComponent(BY.text("蓝牙"));
+  let findComponent = driver.findComponent(BY.text("Bluetooth"));
 }
 ```
 
 ### UiDriver.findComponents
 
-**功能描述**
+**Feature description**
 
-查找满足条件的所有控件对象
+Find all control objects matching the condition
 
-**接口定义**
+**Interface definition**
 
 async findComponents(by: By)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数类型 | 说明     | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |------|------|--------|----|
-| by   | By   | By控件类型 | 是  |
+| by | By | By control type | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回UiComponent对象数组
+Returns an array of UiComponent objects
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -450,25 +443,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.dumpLayout
 
-**功能描述**
+**Feature description**
 
-获取当前页面的控件树文件
+Get the control tree file of the current page
 
-**接口定义**
+**Interface definition**
 
 async dumpLayout(file_path: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称      | 参数类型   | 参数说明             |
+| Parameter name | Parameter type | Parameter description |
 |-----------|--------|------------------|
-| file_path | string | 获取页面layout文件保存路径 |
+| file_path | string | Path where the page layout file is saved |
 
-**返回值说明**
+**Return value description**
 
-控件树文件路径
+Control tree file path
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -479,21 +472,21 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.screenCap
 
-**功能描述**
+**Feature description**
 
-获取屏幕截图文件
+Get the screenshot file
 
-**接口定义**
+**Interface definition**
 
 async screenCap(file_path: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称      | 参数类型   | 说明                                | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-----------|--------|-----------------------------------|----|
-| file_path | string | 截图保存的路径，支持png和jpeg格式，支持png和jpeg格式 | 是  |
+| file_path | string | Path where the screenshot is saved; supports png and jpeg format | Yes |
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -503,29 +496,29 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 窗口获取接口
+## Window retrieval interfaces
 
 ### UiDriver.findWindow
 
-**功能描述**
+**Feature description**
 
-查找窗口
+Find windows
 
-**接口定义**
+**Interface definition**
 
 findWindow(filter: WindowFilter)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称   | 参数类型         | 说明               | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |--------|--------------|------------------|----|
-| filter | WindowFilter | 输入WindowFilter对象 | 是  |
+| filter | WindowFilter | Input a WindowFilter object | Yes |
 
-**返回值说明**
+**Return value description**
 
-UiWindow对象
+UiWindow object
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -535,30 +528,29 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 界面操作接口
+## UI operation interfaces
 
 ### UiDriver.click
 
-**功能描述**
+**Feature description**
 
-点击指定坐标位置
+Click the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async click(x: number, y: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**  | **必选** |
+| **Parameter name** | **Type** | **Description**  | **Required** |
 |---------|--------|---------|--------|
-| x       | number | 点击位置x坐标 | 是      |
-| y       | number | 点击位置y坐标 | 是      |
+| x | number | x coordinate of the click position | Yes |
+| y | number | y coordinate of the click position | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -569,26 +561,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.doubleClick
 
-**功能描述**
+**Feature description**
 
-双击指定坐标位置
+Double-click the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async doubleClick(x: number, y:number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**   | **必选** |
+| **Parameter name** | **Type** | **Description**   | **Required** |
 |---------|--------|----------|--------|
-| x       | number | 点击位置的x坐标 | 是      |
-| y       | number | 点击位置的y坐标 | 是      |
+| x | number | x coordinate of the click position | Yes |
+| y | number | y coordinate of the click position | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -599,26 +590,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.longClick
 
-**功能描述**
+**Feature description**
 
-长按指定坐标位置
+Long-press the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async longClick(x: number, y: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**   | **必选** |
+| **Parameter name** | **Type** | **Description**   | **Required** |
 |---------|--------|----------|--------|
-| x       | number | 点击位置的x坐标 | 是      |
-| y       | number | 点击位置的y坐标 | 是      |
+| x | number | x coordinate of the click position | Yes |
+| y | number | y coordinate of the click position | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -628,25 +618,24 @@ async function example(driver: UiDriver) {
 ```
 
 ### UiDriver.clickAt
-**功能描述**
+**Feature description**
 
-点击指定坐标位置
+Click the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async clickAt(point: Point)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选**  |
+| **Parameter** | **Type** | **Description** | **Required** |
 |---------|--------|-------------|---------|
-| point | Point | 点击坐标   | 是       |
+| point | Point | Click coordinates | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { Point, UiDriver } from "hypium-driver";
@@ -657,25 +646,24 @@ async function example(driver: UiDriver) {
 ```
 
 ### UiDriver.doubleClickAt
-**功能描述**
+**Feature description**
 
-双击指定坐标位置
+Double-click the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async doubleClickAt(point: Point)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选**  |
+| **Parameter** | **Type** | **Description** | **Required** |
 |---------|--------|-------------|---------|
-| point | Point | 点击坐标   | 是       |
+| point | Point | Click coordinates | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { Point, UiDriver } from "hypium-driver";
@@ -686,26 +674,25 @@ async function example(driver: UiDriver) {
 ```
 
 ### UiDriver.longClickAt
-**功能描述**
+**Feature description**
 
-长按指定坐标位置
+Long-press the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async longClickAt(point: Point , duration?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选**  |
+| **Parameter** | **Type** | **Description** | **Required** |
 |---------|--------|-------------|---------|
-| point | Point | 点击坐标   | 是       |
-| duration | number | 持续时长，单位毫秒   | 是       |
+| point | Point | Click coordinates | Yes |
+| duration | number | Duration in ms | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, UiDriver } from "hypium-driver";
 
@@ -716,29 +703,28 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.swipe
 
-**功能描述**
+**Feature description**
 
-模拟滑动操作
+Simulate a swipe operation
 
-**接口定义**
+**Interface definition**
 
 async swipe(start_x: number, start_y: number, end_x: number, end_y:number, speed?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选**  |
+| **Parameter** | **Type** | **Description** | **Required** |
 |---------|--------|-------------|---------|
-| start_x | number | 滑动起始位置x坐标   | 是       |
-| start_y | number | 滑动起始位置y坐标   | 是       |
-| end_x   | number | 滑动结束位置x坐标   | 是       |
-| end_y   | number | 滑动结束位置y坐标   | 是       |
-| speed   | number | 滑动速度，单位像素/秒 | 否，默认600 |
+| start_x | number | x coordinate of the swipe start position | Yes |
+| start_y | number | y coordinate of the swipe start position | Yes |
+| end_x | number | x coordinate of the swipe end position | Yes |
+| end_y | number | y coordinate of the swipe end position | Yes |
+| speed | number | Swipe speed in pixels/second | No, default 600 |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -749,58 +735,55 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.swipeHold
 
-**功能描述**
+**Feature description**
 
-模拟滑动操作，在结束位置停顿。可模拟拖滑(避免列表惯性滚动)或者触发部分滑动后需要保持一段时间后抬手的手势。
+Simulate a swipe operation that pauses at the end position. Can simulate drag-swipe (avoiding list inertia scrolling) or gestures that require holding for a while after a partial swipe before releasing.
 
-**接口定义**
+**Interface definition**
 
 async swipeHold(startX: number, startY: number, endX: number, endY:number, speed: number = 600, hold_time: number = 300)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**   | **类型** | **说明**      | **必选**    |
+| **Parameter name**   | **Type** | **Description**      | **Required**    |
 |-----------|--------|-------------|-----------|
-| start_x   | number | 滑动起始位置x坐标   | 是         |
-| start_y   | number | 滑动起始位置y坐标   | 是         |
-| end_x     | number | 滑动结束位置x坐标   | 是         |
-| end_y     | number | 滑动结束位置y坐标   | 是         |
-| speed     | number | 滑动速度，单位像素/秒 | 否，默认600   |
-| hold_time | number | 滑动结束位置保持的时间 | 否，默认300毫秒 |
+| start_x | number | x coordinate of the swipe start position | Yes |
+| start_y | number | y coordinate of the swipe start position | Yes |
+| end_x | number | x coordinate of the swipe end position | Yes |
+| end_y | number | y coordinate of the swipe end position | Yes |
+| speed | number | Swipe speed in pixels/second | No, default 600 |
+| hold_time | number | Time to hold at the swipe end position | No, default 300 ms |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  // 滑动后停顿
+  // Pause after swiping
   await driver.swipeHold(1000, 1500, 1000, 1500, 5000, 1000)
 }
 ```
 
 ### UiDriver.pressHome
 
-**功能描述**
+**Feature description**
 
-模拟按下Home键返回桌面
+Simulate pressing the Home key to return to the home screen
 
-**接口定义**
+**Interface definition**
 
 async pressHome()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -811,23 +794,21 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.pressBack
 
-**功能描述**
+**Feature description**
 
-模拟按下Back键返回桌面
+Simulate pressing the Back key to return to the home screen
 
-**接口定义**
+**Interface definition**
 
 async pressBack()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -838,26 +819,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.pressKey
 
-**功能描述**
+**Feature description**
 
-模拟单个按键操作
+Simulate a single key press operation
 
-**接口定义**
+**Interface definition**
 
 async pressKey(keycode: KeyCode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**  | **说明**                 | **必选** |
+| **Parameter name** | **Type**  | **Description**                 | **Required** |
 |---------|---------|------------------------|--------|
-| keycode | KeyCode | 键盘码，支持的键盘码参考KeyCode常量类 | 是      |
+| keycode | KeyCode | Keyboard code; see the KeyCode constant class for supported codes | Yes |
 
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { KeyCode, UiDriver } from "hypium-driver";
 
@@ -868,25 +848,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.triggerCombinationKey
 
-**功能描述**
+**Feature description**
 
-模拟组合键按键操作
+Simulate a key-combination press operation
 
-**接口定义**
+**Interface definition**
 
 async triggerCombineKeys(...keys: KeyCode[])
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**  | **说明**                | **必选** |
+| **Parameter name** | **Type**  | **Description**                | **Required** |
 |---------|---------|-----------------------|--------|
-| keys    | KeyCode | 可变参数，支持传入2个到3个KeyCode | 是      |
+| keys | KeyCode | Variadic parameter; accepts 2 to 3 KeyCode values | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { KeyCode, UiDriver } from "hypium-driver";
 
@@ -897,28 +876,27 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.injectMultiPointerAction
 
-**功能描述**
+**Feature description**
 
-模拟注入单指或者多指自定义操作
+Simulate an injected single-finger or multi-finger custom operation
 
-**接口定义**
+**Interface definition**
 
 async injectMultiPointerAction(action: PointerMatrix | PointAction, speed: number = 600)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**                     | **说明**                  | **必选**  |
+| **Parameter name** | **Type**                     | **Description**                  | **Required**  |
 |---------|----------------------------|-------------------------|---------|
-| action  | PointerMatrix或者PointAction | 表示单个或者多个手指移动路径的对象       | 是       |
-| speed   | number                     | action中操作为指定时间时，默认的滑动速度 | 否，默认600 |
+| action | PointerMatrix or PointAction | Object describing the movement path of one or more fingers | Yes |
+| speed | number | Default swipe speed when an action has a specified duration | No, default 600 |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
-// 单指操作
+// Single-finger gesture
 let action = new PointAction()
   .down(new Point(500, 500))
   .move_to(new Point(500, 200))
@@ -926,7 +904,7 @@ let action = new PointAction()
   .move_to(new Point(500, 600))
 await driver.injectMultiPointerAction(action)
 
-// 多指操作
+// Multi-finger operation
 let action1 = new PointAction()
   .down(new Point(500, 300))
   .move_to(new Point(500, 1100))
@@ -939,26 +917,25 @@ await driver.injectMultiPointerAction(combine_action)
 
 ### UiDriver.waitForIdle
 
-**功能描述**
+**Feature description**
 
-等待界面稳定
+Wait for the UI to become stable
 
-**接口定义**
+**Interface definition**
 
 async waitForIdle(idleTime: number, timeout: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**   | **类型** | **说明**                                   | **必选** |
+| **Parameter name**   | **Type** | **Description**                                   | **Required** |
 |-----------|--------|------------------------------------------|--------|
-| idle_time | number | 界面稳定状态判断的时间间隔，界面超过idle_time没有刷新事件就判断为已稳定 | 是      |
-| timeout   | number | 如果界面始终处于不稳定状态时该接口超时返回的时间，单位毫秒            | 是      |
+| idle_time | number | Interval used to judge UI stability; the UI is considered stable if no refresh events occur for idle_time | Yes |
+| timeout | number | Time after which this interface returns on timeout if the UI never becomes stable, in ms | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -969,25 +946,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.wait
 
-**功能描述**
+**Feature description**
 
-等待指定时间
+Wait for the specified time
 
-**接口定义**
+**Interface definition**
 
 async wait(duration: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**  | **类型** | **说明**    | **必选** |
+| **Parameter name**  | **Type** | **Description**    | **Required** |
 |----------|--------|-----------|--------|
-| duration | number | 等待时间，单位毫秒 | 是      |
+| duration | number | Wait time in ms | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -998,29 +974,28 @@ async function example(driver: UiDriver) {
 
 ###  UiDriver.drag
 
-**功能描述**
+**Feature description**
 
-在屏幕上进行拖动操作
+Perform a drag operation on the screen
 
-**接口定义**
+**Interface definition**
 
 async drag(startX: number, startY: number, endX: number, endY: number, speed: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选**  |
+| **Parameter** | **Type** | **Description** | **Required** |
 |---------|--------|-------------|---------|
-| startX  | number | 起始位置x坐标     | 是       |
-| startY  | number | 起始位置y坐标     | 是       |
-| endX    | number | 结束位置x坐标     | 是       |
-| endY    | number | 结束位置y坐标     | 是       |
-| speed   | number | 滑动速度，单位像素/秒 | 否，默认600 |
+| startX | number | x coordinate of the start position | Yes |
+| startY | number | y coordinate of the start position | Yes |
+| endX | number | x coordinate of the end position | Yes |
+| endY | number | y coordinate of the end position | Yes |
+| speed | number | Swipe speed in pixels/second | No, default 600 |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1031,30 +1006,29 @@ async function example(driver: UiDriver) {
 
 ###  UiDriver.fling
 
-**功能描述**
+**Feature description**
 
-执行抛滑操作(滑动速度更快)
+Perform a fling operation (at a higher swipe speed)
 
-**接口定义**
+**Interface definition**
 
 async fling(startX: number, startY: number, endX: number, endY: number, stepLen: number, speed: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**           | **必选** |
+| **Parameter name** | **Type** | **Description**           | **Required** |
 |---------|--------|------------------|--------|
-| startX  | number | 起始位置x坐标          | 是      |
-| startY  | number | 起始位置y坐标          | 是      |
-| endX    | number | 结束位置x坐标          | 是      |
-| endY    | number | 结束位置y坐标          | 是      |
-| stepLen | number | 滑动步长，两次注事件点之间的间隔 | 是      |
-| speed   | number | 滑动速度，单位像素/秒      | 是      |
+| startX | number | x coordinate of the start position | Yes |
+| startY | number | y coordinate of the start position | Yes |
+| endX | number | x coordinate of the end position | Yes |
+| endY | number | y coordinate of the end position | Yes |
+| stepLen | number | Swipe step length; interval between two injected event points | Yes |
+| speed | number | Swipe speed in pixels/second | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1065,28 +1039,27 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseClick
 
-**功能描述**
+**Feature description**
 
-鼠标点击指定位置
+Mouse click at the specified position
 
-**接口定义**
+**Interface definition**
 
 async mouseClick(point: Point, btn: MouseButton, key1?: KeyCode, key2?: KeyCode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**      | **说明**  | **必选** |
+| **Parameter name** | **Type**      | **Description**  | **Required** |
 |---------|-------------|---------|--------|
-| point   | Point       | 点击位置    | 是      |
-| btn     | MouseButton | 点击的鼠标按钮 | 是      |
-| key1    | KeyCode     | 组合键1    | 否      |
-| key2    | KeyCode     | 组合键2    | 否      |
+| point | Point | Click position | Yes |
+| btn | MouseButton | The mouse button to click | Yes |
+| key1 | KeyCode | Combination key 1 | No |
+| key2 | KeyCode | Combination key 2 | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, MouseButton, UiDriver } from "hypium-driver";
 
@@ -1097,28 +1070,27 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseDoubleClick
 
-**功能描述**
+**Feature description**
 
-鼠标双击指定位置
+Mouse double-click at the specified position
 
-**接口定义**
+**Interface definition**
 
 async mouseDoubleClick(point: Point, btn: MouseButton, key1?: KeyCode, key2?: KeyCode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**      | **说明**  | **必选** |
+| **Parameter name** | **Type**      | **Description**  | **Required** |
 |---------|-------------|---------|--------|
-| point   | Point       | 点击位置    | 是      |
-| btn     | MouseButton | 点击的鼠标按钮 | 是      |
-| key1    | KeyCode     | 组合键1    | 否      |
-| key2    | KeyCode     | 组合键2    | 否      |
+| point | Point | Click position | Yes |
+| btn | MouseButton | The mouse button to click | Yes |
+| key1 | KeyCode | Combination key 1 | No |
+| key2 | KeyCode | Combination key 2 | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, MouseButton, UiDriver } from "hypium-driver";
 
@@ -1129,28 +1101,27 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseLongClick
 
-**功能描述**
+**Feature description**
 
-鼠标长按指定位置
+Mouse long-press at the specified position
 
-**接口定义**
+**Interface definition**
 
 async mouseLongClick(point: Point, btn: MouseButton, key1?: KeyCode, key2?: KeyCode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**      | **说明**  | **必选** |
+| **Parameter name** | **Type**      | **Description**  | **Required** |
 |---------|-------------|---------|--------|
-| point   | Point       | 点击位置    | 是      |
-| btn     | MouseButton | 点击的鼠标按钮 | 是      |
-| key1    | KeyCode     | 组合键1    | 否      |
-| key2    | KeyCode     | 组合键2    | 否      |
+| point | Point | Click position | Yes |
+| btn | MouseButton | The mouse button to click | Yes |
+| key1 | KeyCode | Combination key 1 | No |
+| key2 | KeyCode | Combination key 2 | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, MouseButton, UiDriver } from "hypium-driver";
 
@@ -1161,28 +1132,27 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseScroll
 
-**功能描述**
+**Feature description**
 
-滚动鼠标滚轮
+Scroll the mouse wheel
 
-**接口定义**
+**Interface definition**
 
 async mouseScroll(point: Point, distance: number, key1?: KeyCode, key2?: KeyCode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**  | **类型**  | **说明**                           | **必选** |
+| **Parameter name**  | **Type**  | **Description**                           | **Required** |
 |----------|---------|----------------------------------|--------|
-| point    | Point   | 设置滚轮滚动前光标位置                      | 是      |
-| distance | number  | 滚动距离，单位为鼠标滚轮格树，正数表示向前滚动，负数表示向后滚动 | 是      |
-| key1     | KeyCode | 组合键1                             | 否      |
-| key2     | KeyCode | 组合键2                             | 否      |
+| point | Point | Sets the cursor position before wheel scrolling | Yes |
+| distance | number | Scroll distance in mouse-wheel notches; positive scrolls forward, negative scrolls backward | Yes |
+| key1 | KeyCode | Combination key 1 | No |
+| key2 | KeyCode | Combination key 2 | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, MouseButton, UiDriver } from "hypium-driver";
 
@@ -1193,27 +1163,26 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseDrag
 
-**功能描述**
+**Feature description**
 
-按住鼠标左键拖拽
+Hold the Left button and drag
 
-**接口定义**
+**Interface definition**
 
 async mouseDrag(start: Point, end: Point, speed: number = 600)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选** |
+| **Parameter name** | **Type** | **Description**      | **Required** |
 |---------|--------|-------------|--------|
-| start   | Point  | 拖拽起始位置      | 是      |
-| end     | Point  | 拖拽结束位置      | 是      |
-| speed   | number | 拖拽速度，单位像素/秒 | 否      |
+| start | Point | Drag start position | Yes |
+| end | Point | Drag end position | Yes |
+| speed | number | Drag speed in pixels/second | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, UiDriver } from "hypium-driver";
 
@@ -1224,25 +1193,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseMoveTo
 
-**功能描述**
+**Feature description**
 
-设置鼠标光标到到指定坐标位置，无移动轨迹
+Move the mouse cursor to the specified coordinate position, with no movement trajectory
 
-**接口定义**
+**Interface definition**
 
 async mouseMoveTo(point: Point)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明** | **必选** |
+| **Parameter name** | **Type** | **Description** | **Required** |
 |---------|--------|--------|--------|
-| point   | Point  | 目标位置坐标 | 是      |
+| point | Point | Target position coordinates | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, UiDriver } from "hypium-driver";
 
@@ -1253,27 +1221,26 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.mouseMoveWithTrack
 
-**功能描述**
+**Feature description**
 
-光标从指定起始位置移动到结束位置，包含轨迹
+Move the cursor from the specified start position to the end position, including the trajectory
 
-**接口定义**
+**Interface definition**
 
 async mouseMoveWithTrack(start: Point, end: Point, speed: number = 600)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选** |
+| **Parameter name** | **Type** | **Description**      | **Required** |
 |---------|--------|-------------|--------|
-| start   | Point  | 起始位置坐标      | 是      |
-| end     | Point  | 结束位置坐标      | 是      |
-| speed   | number | 移动速度，单位像素/秒 | 否      |
+| start | Point | Start position coordinates | Yes |
+| end | Point | End position coordinates | Yes |
+| speed | number | Movement speed in pixels/second | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { Point, UiDriver } from "hypium-driver";
 
@@ -1284,64 +1251,62 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.crownRotate
 
-**功能描述**
+**Feature description**
 
-光标从指定起始位置移动到结束位置，包含轨迹
+Move the cursor from the specified start position to the end position, including the trajectory
 
-**接口定义**
+**Interface definition**
 
 async crownRotate(d: number, speed?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**                  | **必选** |
+| **Parameter name** | **Type** | **Description**                  | **Required** |
 |---------|--------|-------------------------|--------|
-| d       | number | 表冠旋转的步数，正数顺时针旋转，负数逆时针旋转 | 是      |
-| speed   | number | 旋转速度，范围[1, 500]，默认为20   | 否      |
+| d | number | Number of crown rotation steps; positive rotates clockwise, negative counterclockwise | Yes |
+| speed | number | Rotation speed; range [1, 500]; default 20 | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  // 顺时针旋转10步
+  // Rotate 10 steps clockwise
   await driver.crownRotate(10)
-  // 逆时针旋转10步
+  // Rotate 10 steps counterclockwise
   await driver.crownRotate(-10)
-  // 顺时针旋转10步, 设置速度为100
+  // Rotate 10 steps clockwise; set speed to 100
   await driver.crownRotate(10, 100)
 }
 ```
 
-## 文本输入接口
+## Text input interfaces
 
 ### UiDriver.inputText
 
-**功能描述**
+**Feature description**
 
-向指定的坐标位置输入文本
+Input text at the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async inputText(point: Point, text: string, mode?: InputTextMode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**        | **说明**                                                                                                                                                                             | **必选** |
+| **Parameter name** | **Type**        | **Description**                                                                                                                                                                             | **Required** |
 |---------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
-| point   | Point         | 文本输入目标位置的坐标                                                                                                                                                                        | 是      |
-| text    | string        | 输入的文本内容                                                                                                                                                                            | 是      |
-| mode    | InputTextMode | 配置文本输入模式<br/>默认模式如下: <br/>1. 默认清空指定的控件中的文本后再执行输入 <br/>2. 英文字符长度<200时，逐个输入，超过200时，通过剪切板粘贴一次输入 <br/>3. 中文文本通过剪切板粘贴一次输入 <br/>通过该参数可以配置: <br/>1. 追加输入 <br/>2. 不考虑文本长度直接使用剪切板输入或者逐个文字输入 | 否      |
+| point | Point | Coordinates of the text input target position | Yes |
+| text | string | The text content to input | Yes |
+| mode | InputTextMode | Configures the text input mode<br/>Default behavior:<br/>1. Text in the specified control is cleared before input by default<br/>2. English text shorter than 200 characters is typed character by character; longer than 200 it is pasted from the clipboard in one step<br/>3. Chinese text is pasted from the clipboard in one step<br/>This parameter can configure:<br/>1. Appending input<br/>2. Direct clipboard input or character-by-character input regardless of text length | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1349,38 +1314,38 @@ async function example(driver: UiDriver) {
   const comp = driver.findComponent(BY.id("mms_input_textarea_id"));
   await comp.inputText("11");
   await driver.wait(1500);
-  // 追加输入内容
+  // Append content
   await comp.inputText("22", { addition: true });
   await driver.wait(1500);
-  // 使用剪切板粘贴模式输入内容
+  // Input content using clipboard paste mode
   await comp.inputText("33", { paste: true });
 }
 ```
 
-## 设备命令执行接口
+## Device command execution interfaces
 
 ### UiDriver.shell
 
-**功能描述**
+**Feature description**
 
-在设备shell中执行命令
+Execute a command in the device shell
 
-**接口定义**
+**Interface definition**
 
 async shell(cmd: string, timeout?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**                     | **必选** |
+| **Parameter name** | **Type** | **Description**                     | **Required** |
 |---------|--------|----------------------------|--------|
-| cmd     | string | 需要执行的shell命令               | 是      |
-| timeout | number | 超时时间，单位毫秒，默认值300 * 1000毫秒 | 否      |
+| cmd | string | The shell command to run | Yes |
+| timeout | number | Timeout in ms; default 300 * 1000 ms | No |
 
-**返回值说明**
+**Return value description**
 
-string，返回命令的回显结果
+string; the command's echoed output
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1391,26 +1356,26 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.hdc
 
-**功能描述**
+**Feature description**
 
-执行hdc命令
+Execute the hdc command
 
-**接口定义**
+**Interface definition**
 
 async hdc(cmd: string, timeout?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**                    | **必选** |
+| **Parameter name** | **Type** | **Description**                    | **Required** |
 |---------|--------|---------------------------|--------|
-| cmd     | string | 需要执行的shell命令              | 是      |
-| timeout | number | 超时时间，单位毫秒，默认值120 * 1000毫秒 | 否      |
+| cmd | string | The shell command to run | Yes |
+| timeout | number | Timeout in ms; default 120 * 1000 ms | No |
 
-**返回值说明**
+**Return value description**
 
-string，返回命令的回显结果
+string; the command's echoed output
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1419,30 +1384,29 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 应用管理接口
+## App management interfaces
 
 ### UiDriver.startApp
 
-**功能描述**
+**Feature description**
 
-启动指定app
+Launch the specified app
 
-**接口定义**
+**Interface definition**
 
 async startApp(bundle_name: string, ability_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**      | **类型** | **说明**         | **必选** |
+| **Parameter name**      | **Type** | **Description**         | **Required** |
 |--------------|--------|----------------|--------|
-| bundle_name  | string | 需要启动的应用包名      | 是      |
-| ability_name | string | 需要启动的ability名称 | 是      |
+| bundle_name | string | Bundle name of the app to start | Yes |
+| ability_name | string | Name of the ability to start | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1453,25 +1417,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.hasApp
 
-**功能描述**
+**Feature description**
 
-判断app是否安装
+Check whether the app is installed
 
-**接口定义**
+**Interface definition**
 
 async hasApp(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名         | 类型     | 说明   | 必选 |
+| Parameter name | Type | Description | Required |
 |-------------|--------|------|----|
-| bundle_name | string | 应用包名 | 是  |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-boolean，返回是否存在指定app
+boolean; whether the specified app exists
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1482,25 +1446,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.stopApp
 
-**功能描述**
+**Feature description**
 
-停止app运行
+Stop the app
 
-**接口定义**
+**Interface definition**
 
 async stopApp(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型** | **说明** | **必选** |
+| **Parameter** | **Type** | **Description** | **Required** |
 |-------------|--------|--------|--------|
-| bundle_name | string | 应用包名   | 是      |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1511,26 +1474,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.installApp
 
-**功能描述**
+**Feature description**
 
-安装app，支持hap包安装
+Install the app; supports hap package installation
 
-**接口定义**
+**Interface definition**
 
 async installApp(file_path: string, extra_options?: str)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**       | **类型** | **说明**       | **必选** |
+| **Parameter name**       | **Type** | **Description**       | **Required** |
 |---------------|--------|--------------|--------|
-| file_path     | string | app安装包路径     | 是      |
-| extra_options | string | 传递给bm命令的额外参数 | 否，默认为空 |
+| file_path | string | Path of the app installation package | Yes |
+| extra_options | string | Extra parameters passed to the bm command | No, default empty |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1541,25 +1503,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.uninstallApp
 
-**功能描述**
+**Feature description**
 
-卸载App
+Uninstall the app
 
-**接口定义**
+**Interface definition**
 
 async uninstallApp(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型** | **说明** | **必选** |
+| **Parameter** | **Type** | **Description** | **Required** |
 |-------------|--------|--------|--------|
-| bundle_name | string | 应用包名   | 是      |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1570,25 +1531,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.clearAppData
 
-**功能描述**
+**Feature description**
 
-清除App数据
+Clear the app data
 
-**接口定义**
+**Interface definition**
 
 async clearAppData(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型** | **说明** | **必选** |
+| **Parameter** | **Type** | **Description** | **Required** |
 |-------------|--------|--------|--------|
-| bundle_name | string | 应用包名   | 是      |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1599,25 +1559,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.clearAppCache
 
-**功能描述**
+**Feature description**
 
-清理应用缓存
+Clear the app cache
 
-**接口定义**
+**Interface definition**
 
 async clearAppCache(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型** | **说明** | **必选** |
+| **Parameter** | **Type** | **Description** | **Required** |
 |-------------|--------|--------|--------|
-| bundle_name | string | 应用包名   | 是      |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1628,25 +1587,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getAppInfo
 
-**功能描述**
+**Feature description**
 
-获取app的详细安装信息
+Get the app's detailed installation information
 
-**接口定义**
+**Interface definition**
 
 async getAppInfo(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型** | **说明** | **必选** |
+| **Parameter** | **Type** | **Description** | **Required** |
 |-------------|--------|--------|--------|
-| bundle_name | string | 应用包名   | 是      |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-json对象，包含App的各类信息，包含应用的abiltiy，权限，版本号等信息。详细信息请参考bm dump -n命令输出。
+json object containing various app information: ability, permissions, version number, etc. See the output of the bm dump -n command for details.
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1657,25 +1616,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.isAppRunning
 
-**功能描述**
+**Feature description**
 
-查询app进程是否在运行
+Check whether the app process is running
 
-**接口定义**
+**Interface definition**
 
 async isAppRunning(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型** | **说明** | **必选** |
+| **Parameter** | **Type** | **Description** | **Required** |
 |-------------|--------|--------|--------|
-| bundle_name | string | 应用包名   | 是      |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-boolean，返回应用进程是否在运行
+boolean; whether the app process is running
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1686,23 +1645,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.currentApp
 
-**功能描述**
+**Feature description**
 
-获取前台获焦的应用的bundle_name和ability_name
+Get the bundle_name and ability_name of the focused foreground app
 
-**接口定义**
+**Interface definition**
 
 async currentApp()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; in the form bundle_name/ability_name
 
-string，返回格式为bundle_name/ability_name
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1714,23 +1672,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getInstalledApps
 
-**功能描述**
+**Feature description**
 
-获取所有已安装的应用包名
+Get the bundle names of all installed apps
 
-**接口定义**
+**Interface definition**
 
 async getInstalledApps()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+Array of strings; the bundle_names of all installed apps
 
-字符串数组，返回所有已经安装的应用bundle_name
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1739,31 +1696,30 @@ async function example(driver: UiDriver) {
   console.log(ret)
 }
 ```
-## 文件操作接口
+## File operation interfaces
 
 ### UiDriver.pushFile
 
-**功能描述**
+**Feature description**
 
-推送文件到设备中
+Push a file to the device
 
-**接口定义**
+**Interface definition**
 
 async pushFile(local_file_path: string, remote_file_path: string, timeout?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**          | **类型** | **说明**    | **必选**            |
+| **Parameter name**          | **Type** | **Description**    | **Required**            |
 |------------------|--------|-----------|-------------------|
-| local_file_path  | string | 本地文件路径    | 是                 |
-| remote_file_path | string | 远程文件路径    | 是                 |
-| timeout          | number | 超时时间，单位毫秒 | 否，默认120 * 1000毫秒 |
+| local_file_path | string | Local file path | Yes |
+| remote_file_path | string | Remote file path | Yes |
+| timeout | number | Timeout in ms | No, default 120 * 1000 ms |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1774,27 +1730,26 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.pullFile
 
-**功能描述**
+**Feature description**
 
-从设备中拉取文件
+Pull a file from the device
 
-**接口定义**
+**Interface definition**
 
 async pullFile(remote_path: str, local_path: str, timeout?: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**          | **类型** | **说明**    | **必选**            |
+| **Parameter name**          | **Type** | **Description**    | **Required**            |
 |------------------|--------|-----------|-------------------|
-| local_file_path  | string | 本地文件路径    | 是                 |
-| remote_file_path | string | 远程文件路径    | 是                 |
-| timeout          | number | 超时时间，单位毫秒 | 否，默认120 * 1000毫秒 |
+| local_file_path | string | Local file path | Yes |
+| remote_file_path | string | Remote file path | Yes |
+| timeout | number | Timeout in ms | No, default 120 * 1000 ms |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1805,25 +1760,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.hasFile
 
-**功能描述**
+**Feature description**
 
-判断文件或者目录是否存在
+Check whether a file or directory exists
 
-**接口定义**
+**Interface definition**
 
 async hasFile(file_path: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**   | **类型** | **说明**       | **必选** |
+| **Parameter name**   | **Type** | **Description**       | **Required** |
 |-----------|--------|--------------|--------|
-| file_path | string | 需要检查的设备端文件路径 | 是      |
+| file_path | string | Path of the device-side file to check | Yes |
 
-**返回值说明**
+**Return value description**
 
-boolean，表示文件/目录是否存在
+boolean; whether the file/directory exists
 
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1834,25 +1789,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.rmFile
 
-**功能描述**
+**Feature description**
 
-删除文件或者目录
+Delete a file or directory
 
-**接口定义**
+**Interface definition**
 
 async rmFile(file_path: string)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**   | **类型** | **说明**    | **必选** |
+| **Parameter name**   | **Type** | **Description**    | **Required** |
 |-----------|--------|-----------|--------|
-| file_path | string | 需要删除的文件路径 | 是      |
+| file_path | string | Path of the file to delete | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1861,27 +1815,25 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 屏幕显示管理接口
+## Screen display management interfaces
 
 ### UiDriver.wakeUpDisplay
 
-**功能描述**
+**Feature description**
 
-点亮设备屏幕
+Turn on the device screen
 
-**接口定义**
+**Interface definition**
 
 async wakeUpDisplay()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1892,27 +1844,25 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.closeDisplay
 
-**功能描述**
+**Feature description**
 
-关闭设备屏幕
+Turn off the device screen
 
-**实现说明**
+**Implementation notes**
 
-通过power-shell suspend命令实现
+Implemented via the power-shell suspend command
 
-**接口定义**
+**Interface definition**
 
 async closeDisplay()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1923,23 +1873,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.isDisplayOn
 
-**功能描述**
+**Feature description**
 
-查询设备屏幕是否点亮
+Check whether the device screen is on
 
-**接口定义**
+**Interface definition**
 
 async bool isDisplayOn()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; whether the screen is on
 
-boolean，返回屏幕是否点亮
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1950,23 +1899,21 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.isDisplayLocked
 
-**功能描述**
+**Feature description**
 
-查询设备是否锁屏
+Check whether the device is locked
 
-**接口定义**
+**Interface definition**
 
 async isDisplayLocked()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -1977,23 +1924,21 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.unlock
 
-**功能描述**
+**Feature description**
 
-点亮屏幕并解锁，仅手机/pad支持无密码解锁
+Turn on the screen and unlock; passwordless unlock is supported on phones/pads only
 
-**接口定义**
+**Interface definition**
 
 async unlock()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -2004,23 +1949,22 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.getDisplayRotation
 
-**功能描述**
+**Feature description**
 
-获取屏幕旋转方向
+Get the screen rotation direction
 
-**接口定义**
+**Interface definition**
 
 async getDisplayRotation()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+DisplayRotation enum value indicating the screen rotation direction
 
-DisplayRotation枚举值，表示屏幕旋转方向
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -2031,25 +1975,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.setDisplayRotation
 
-**功能描述**
+**Feature description**
 
-设置屏幕旋转方向
+Set the screen rotation direction
 
-**接口定义**
+**Interface definition**
 
 async setDisplayRotation(direction: DisplayRotation)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**   | **类型**          | **说明** | **必选** |
+| **Parameter name**   | **Type**          | **Description** | **Required** |
 |-----------|-----------------|--------|--------|
-| direction | DisplayRotation | 屏幕旋转方向 | 否      |
+| direction | DisplayRotation | Screen rotation direction | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { DisplayRotation, UiDriver } from "hypium-driver";
 
@@ -2063,25 +2006,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.setDislayAutoRotate
 
-**功能描述**
+**Feature description**
 
-设置屏幕自动旋转开关
+Set the screen auto-rotate switch
 
-**接口定义**
+**Interface definition**
 
 async setDislayAutoRotate(enable: boolean)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**  | **说明**      | **必选** |
+| **Parameter name** | **Type**  | **Description**      | **Required** |
 |---------|---------|-------------|--------|
-| enable  | boolean | 开启/关闭屏幕自动旋转 | 是      |
+| enable | boolean | Enable/disable screen auto-rotate | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -2093,25 +2035,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.setSleepTime
 
-**功能描述**
+**Feature description**
 
-设置屏幕熄屏时间
+Set the screen-off time
 
-**接口定义**
+**Interface definition**
 
 async setSleepTime(sleep_time: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**    | **类型** | **说明**      | **必选** |
+| **Parameter name**    | **Type** | **Description**      | **Required** |
 |------------|--------|-------------|--------|
-| sleep_time | number | 屏幕熄屏时间，单位ms | 否      |
+| sleep_time | number | Screen-off time in ms | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -2122,25 +2063,24 @@ async function example(driver: UiDriver) {
 
 ### UiDriver.restoreSleepTime
 
-**功能描述**
+**Feature description**
 
-恢复默认熄屏时间
+Restore the default screen-off time
 
-**接口定义**
+**Interface definition**
 
 async restoreSleepTime()
 
-**参数说明**
+**Parameter description**
 
-| **参数名**    | **类型** | **说明**      | **必选** |
+| **Parameter name**    | **Type** | **Description**      | **Required** |
 |------------|--------|-------------|--------|
-| sleep_time | number | 屏幕熄屏时间，单位ms | 否      |
+| sleep_time | number | Screen-off time in ms | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -2151,23 +2091,22 @@ async function example(driver: UiDriver) {
 
 ###  UiDriver.getDisplaySize
 
-**功能描述**
+**Feature description**
 
-获取屏幕分辨率
+Get the screen resolution
 
-**接口定义**
+**Interface definition**
 
 async getDisplaySize()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+Point object; its x property is the screen width and its y property is the screen height
 
-Point对象，Point对象的x属性表示屏幕宽度，y属性表示屏幕高度
-
-**使用示例**
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2178,23 +2117,21 @@ async function example(driver: UiDriver) {
 ```
 
 ###	UiDriver.Screen.startRecordingScreen
-**功能描述**
+**Feature description**
 
-开始录屏
+Start screen recording
 
-**接口定义**
+**Interface definition**
 
 async startRecordingScreen()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2207,25 +2144,24 @@ async function example(driver: UiDriver) {
 ```
 
 ###	UiDriver.Screen.stopRecordingScreen
-**功能描述**
+**Feature description**
 
-结束录屏
+Stop screen recording
 
-**接口定义**
+**Interface definition**
 
 async stopRecordingScreen(options = { mp4: '' })
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **必选**  |
+| **Parameter** | **Type** | **Description** | **Required** |
 |---------|--------|-------------|---------|
-| mp4 | string | 录屏视频文件保存路径   | 否       |
+| mp4 | string | Path where the screen-recording video is saved | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2237,26 +2173,24 @@ async function example(driver: UiDriver) {
 }
 ```
 
-##	设备日志接口
+##	Device log interfaces
 
 ###	UiDriver.hilog.startHilog
-**功能描述**
+**Feature description**
 
-开始抓取设备日志
+Start capturing device logs
 
-**接口定义**
+**Interface definition**
 
 async startHilog(opts = { })
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2276,23 +2210,21 @@ async function example(driver: UiDriver) {
 ```
 
 ###	UiDriver.hilog.stopHilog
-**功能描述**
+**Feature description**
 
-停止抓取设备日志
+Stop capturing device logs
 
-**接口定义**
+**Interface definition**
 
 async stopHilog()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2312,23 +2244,21 @@ async function example(driver: UiDriver) {
 ```
 
 ###	UiDriver.hilog.getLogs
-**功能描述**
+**Feature description**
 
-获取设备日志
+Get device logs
 
-**接口定义**
+**Interface definition**
 
 getLogs()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2348,26 +2278,25 @@ async function example(driver: UiDriver) {
 ```
 
 ###	UiDriver.hilog.setHilogListener
-**功能描述**
+**Feature description**
 
-设置日志监听器
+Set the log listener
 
-**接口定义**
+**Interface definition**
 
 setHilogListener(listener)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **示例**  |**必选**  |
+| **Parameter name** | **Type** | **Description**      | **Example**  |**Required**  |
 |---------|--------|-------------|---------|---------|
-| listener | Function | 处理日志记录   | const listener = function(entry: LogEntry){}; |是 |
+| listener | Function | Handles log records | const listener = function(entry: LogEntry){}; | Yes |
 
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 
 ```js
 import { UiDriver } from "hypium-driver";
@@ -2387,25 +2316,24 @@ async function example(driver: UiDriver) {
 ```
 
 ###	UiDriver.hilog.removeHilogListener
-**功能描述**
+**Feature description**
 
-移除在setHilogListener接口设置的日志监听器
+Remove the log listener set via the setHilogListener interface
 
-**接口定义**
+**Interface definition**
 
 removeHilogListener(listener)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**      | **示例**  |**必选**  |
+| **Parameter name** | **Type** | **Description**      | **Example**  |**Required**  |
 |---------|--------|-------------|---------|---------|
-| listener | Function | 处理日志记录   | const listener = function(entry: LogEntry){}; |是 |
+| listener | Function | Handles log records | const listener = function(entry: LogEntry){}; | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -2425,91 +2353,85 @@ async function example(driver: UiDriver) {
 
 # UiComponent
 
-表示界面控件对象，提供界面元素属性查询和操作能力。
+Represents a UI control object; provides property querying and operation capabilities for UI elements.
 
-**导入方式**
+**Import**
 
 ```js
 import { UiComponent } from "hypium-driver";
 ```
 
-## 控件操作接口
+## Control operation interfaces
 
 ### UiComponent.click
 
-**功能描述**
+**Feature description**
 
-点击控件
+Click the control
 
-**接口定义**
+**Interface definition**
 
 async click()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
   await driver.startApp("com.huawei.hmos.settings", "com.huawei.hmos.settings.MainAbility");
-  await driver.findComponent(BY.text("蓝牙")).click();
+  await driver.findComponent(BY.text("Bluetooth")).click();
 }
 ```
 
 ### UiComponent.doubleClick
 
-**功能描述**
+**Feature description**
 
-双击控件
+Double-click the control
 
-**接口定义**
+**Interface definition**
 
 doubleClick()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
   await driver.startApp("com.huawei.hmos.settings", "com.huawei.hmos.settings.MainAbility");
-  await driver.findComponent(BY.text("蓝牙")).doubleClick();
+  await driver.findComponent(BY.text("Bluetooth")).doubleClick();
 }
 ```
 
 ### UiComponent.longClick
 
-**功能描述**
+**Feature description**
 
-长按控件
+Long-press the control
 
-**接口定义**
+**Interface definition**
 
 async longClick()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2520,26 +2442,25 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.inputText
 
-**功能描述**
+**Feature description**
 
-向控件中输入文本，输入前清除已有的内容
+Input text into the control, clearing the existing content first
 
-**接口定义**
+**Interface definition**
 
 async inputText(text: string, mode?: InputTextMode)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型**        | **说明**                                                                                                                                                                                  | **必选** |
+| **Parameter name** | **Type**        | **Description**                                                                                                                                                                                  | **Required** |
 |---------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
-| text    | string        | 输入的文本内容                                                                                                                                                                                 | 是      |
-| mode    | InputTextMode | 文本输入模式，可以指定追加输入或者使用剪切板粘贴输入<br>默认模式如下:<br>1. 默认清空指定的控件中的文本后再执行输入<br>2. 英文字符长度<200时，逐个输入，超过200时，通过剪切板粘贴一次输入<br>3. 中文文本通过剪切板粘贴一次输入<br>通过该参数可以配置:<br>1. 追加输入<br>2. 不考虑文本长度直接使用剪切板输入或者逐个文字输入 | 否      |
+| text | string | The text content to input | Yes |
+| mode | InputTextMode | Text input mode; can specify appending or clipboard-paste input<br>Default behavior:<br>1. Text in the specified control is cleared before input by default<br>2. English text shorter than 200 characters is typed character by character; longer than 200 it is pasted from the clipboard in one step<br>3. Chinese text is pasted from the clipboard in one step<br>This parameter can configure:<br>1. Appending input<br>2. Direct clipboard input or character-by-character input regardless of text length | No |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2547,33 +2468,31 @@ async function example(driver: UiDriver) {
   const comp = driver.findComponent(BY.id("mms_input_textarea_id"));
   await comp.inputText("11");
   await driver.wait(1500);
-  // 追加输入内容
+  // Append content
   await comp.inputText("22", { addition: true });
   await driver.wait(1500);
-  // 使用剪切板粘贴模式输入内容
+  // Input content using clipboard paste mode
   await comp.inputText("33", { paste: true });
 }
 ```
 
 ### UiComponent.clearText
 
-**功能描述**
+**Feature description**
 
-清除控件中输入的内容
+Clear the content entered in the control
 
-**接口定义**
+**Interface definition**
 
 async clearText()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2584,53 +2503,51 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.scrollSearch
 
-**功能描述**
+**Feature description**
 
-在指定的控件中滚动搜索控件，需要调用方保证控件为可滚动控件
+Scroll within the specified control to search for a control; the caller must ensure the control is scrollable
 
-**接口定义**
+**Interface definition**
 
 scrollSearch(by: By)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数类型 | 说明     | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |------|------|--------|----|
-| by   | By   | 控件查找条件 | 是  |
+| by | By | Control find condition | Yes |
 
-**返回值说明**
+**Return value description**
 
-UiComponent对象
+UiComponent object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
   let scroll_component = driver.findComponent(BY.type("ListItemGroup").isBefore(BY.type("ScrollBar")))
-  let ret = scroll_component.scrollSearch(BY.text("声音和振动"))
+  let ret = scroll_component.scrollSearch(BY.text("Sound & vibration"))
 }
 ```
 
 ### UiComponent.scrollToTop
 
-**功能描述**
+**Feature description**
 
-将当前滚动列表控件滚动到顶部，需要调用方保证控件为可滚动控件
+Scroll the current scroll-list control to the top; the caller must ensure the control is scrollable
 
-**接口定义**
+**Interface definition**
 
 async scrollToTop()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2642,23 +2559,21 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.scrollToBottom
 
-**功能描述**
+**Feature description**
 
-将当前滚动列表控件滚动到底部，需要调用方保证控件本身是可滚动控件
+Scroll the current scroll-list control to the bottom; the caller must ensure the control is scrollable
 
-**接口定义**
+**Interface definition**
 
 scrollToBottom()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2670,25 +2585,24 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.dragTo
 
-**功能描述**
+**Feature description**
 
-将该控件拖拽到目标控件位置
+Drag this control to the target control's position
 
-**接口定义**
+**Interface definition**
 
 async dragTo(target: UiComponent)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称   | 参数类型        | 说明          | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |--------|-------------|-------------|----|
-| target | UiComponent | 拖拽结束位置的控件对象 | 是  |
+| target | UiComponent | Control object at the drag end position | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2702,26 +2616,25 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.pinchOut
 
-**功能描述**
+**Feature description**
 
-对该控件进行双指放大操作
+Perform a two-finger zoom-in operation on the control
 
-**接口定义**
+**Interface definition**
 
 async pinchOut(scale: number)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称       | 参数类型   | 说明             | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |------------|--------|----------------|----|
-| scale      | number | 放大幅度，取值范围在1~2 | 是  |
-| 值越大放大的幅度越大 |        |                |    |
+| scale | number | Zoom-in amount; range 1-2 | Yes |
+| The larger the value, the greater the zoom-in |        |                |    |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2733,26 +2646,25 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.pinchIn
 
-**功能描述**
+**Feature description**
 
-对该控件进行双指缩小操作
+Perform a two-finger zoom-out operation on the control
 
-**接口定义**
+**Interface definition**
 
 async pinchIn(scale: number)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称       | 参数类型   | 说明             | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |------------|--------|----------------|----|
-| scale      | number | 缩小幅度，取值范围在0~1 | 是  |
-| 值越小缩小的幅度越大 |        |                |    |
+| scale | number | Zoom-out amount; range 0-1 | Yes |
+| The smaller the value, the greater the zoom-out |        |                |    |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2762,27 +2674,26 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 控件属性查询接口
+## Control property query interfaces
 
 ### UiComponent.getBounds
 
-**功能描述**
+**Feature description**
 
-获取控件的矩形边框位置
+Get the control's rectangular bounds
 
-**接口定义**
+**Interface definition**
 
 async getBounds()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+Rect object; the control's rectangular region on the screen
 
-Rect对象，表示控件在屏幕上的矩形区域位置
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2795,23 +2706,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.getBoundsCenter
 
-**功能描述**
+**Feature description**
 
-获取控件中心位置坐标
+Get the control's center coordinates
 
-**接口定义**
+**Interface definition**
 
 async getBoundsCenter()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+Point object; the control coordinates
 
-Point对象，表示控件坐标
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2824,23 +2734,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.getText
 
-**功能描述**
+**Feature description**
 
-获取控件text属性
+Get the control's text property
 
-**接口定义**
+**Interface definition**
 
 async getText()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the control's text property value
 
-string，控件text属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2853,23 +2762,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.getType
 
-**功能描述**
+**Feature description**
 
-获取控件type属性
+Get the control's type property
 
-**接口定义**
+**Interface definition**
 
 async getType()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the control's type property value
 
-string，控件type属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2882,23 +2790,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.getKey
 
-**功能描述**
+**Feature description**
 
-获取控件key属性
+Get the control's key property
 
-**接口定义**
+**Interface definition**
 
 async getKey()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the control's key property value
 
-string，控件key属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2911,23 +2818,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.getId
 
-**功能描述**
+**Feature description**
 
-获取控件的id
+Get the control's id
 
-**接口定义**
+**Interface definition**
 
 async getId()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the control's id property value
 
-string，控件id属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2940,23 +2846,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isClickable
 
-**功能描述**
+**Feature description**
 
-获取控件clickable属性
+Get the control's clickable property
 
-**接口定义**
+**Interface definition**
 
 async isClickable()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's clickable property
 
-boolean，返回控件clickable属性
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2969,23 +2874,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isScrollable
 
-**功能描述**
+**Feature description**
 
-查询控件scrollable属性
+Query the control's scrollable property
 
-**接口定义**
+**Interface definition**
 
 async isScrollable()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's scrollable property value
 
-boolean，返回控件scrollable属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -2998,23 +2902,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isLongClickable
 
-**功能描述**
+**Feature description**
 
-查询控件longClickable属性
+Query the control's longClickable property
 
-**接口定义**
+**Interface definition**
 
 async isLongClickable()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's longClickable property value
 
-boolean，返回控件longClickable属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3027,23 +2930,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isCheckable
 
-**功能描述**
+**Feature description**
 
-查询控件checkable属性
+Query the control's checkable property
 
-**接口定义**
+**Interface definition**
 
 async isCheckable()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's checkable property value
 
-boolean，返回控件checkable属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3056,23 +2958,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isEnabled
 
-**功能描述**
+**Feature description**
 
-查询控件enabled属性
+Query the control's enabled property
 
-**接口定义**
+**Interface definition**
 
 async isEnabled()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's enabled property value
 
-boolean，返回控件enabled属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3085,23 +2986,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isFocused
 
-**功能描述**
+**Feature description**
 
-查询控件focused属性
+Query the control's focused property
 
-**接口定义**
+**Interface definition**
 
 async isFocused()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's focused property value
 
-boolean，返回控件focused属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3114,23 +3014,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isSelected
 
-**功能描述**
+**Feature description**
 
-查询控件selected属性
+Query the control's selected property
 
-**接口定义**
+**Interface definition**
 
 async isSelected()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's selected property value
 
-boolean，返回控件selected属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3143,23 +3042,22 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.isChecked
 
-**功能描述**
+**Feature description**
 
-查询控件checked属性
+Query the control's checked property
 
-**接口定义**
+**Interface definition**
 
 async isChecked()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; the control's checked property value
 
-boolean，返回控件checked属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3172,51 +3070,49 @@ async function example(driver: UiDriver) {
 
 ### UiComponent.getHint
 
-**功能描述**
+**Feature description**
 
-查询控件hint属性
+Query the control's hint property
 
-**接口定义**
+**Interface definition**
 
 async getHint()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the control's hint property value
 
-string，返回控件hint属性值
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver, MatchPattern } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  let component = driver.findComponent(BY.hint("搜索设置项", MatchPattern.REGEXP_ICASE));
+  let component = driver.findComponent(BY.hint("Search settings", MatchPattern.REGEXP_ICASE));
   let hint: string = await component.getHint();
 }
 ```
 
 ### UiComponent.exist
 
-**功能描述**
+**Feature description**
 
-查询控件是否在当前界面存在
+Check whether the control exists on the current screen
 
-**接口定义**
+**Interface definition**
 
 async exist()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; whether the control exists on screen
 
-boolean，返回控件是否在界面上存在
-
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3229,40 +3125,39 @@ async function example(driver: UiDriver) {
 
 # UiWindow
 
-表示界面窗口对象，提供界面窗口属性查询和操作能力。
+Represents a UI window object; provides property querying and operation capabilities for UI windows.
 
-**导入方式**
+**Import**
 
 ```js
 import { UiWindow } from "hypium-driver";
 ```
 
-## 窗口操作接口
+## Window operation interfaces
 
 
 ### UiWindow.resize
 
-**功能描述**
+**Feature description**
 
-调整窗口大小
+Resize the window
 
-**接口定义**
+**Interface definition**
 
 async resize(width: number, height: number, resize_direction:ResizeDirection)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**          | **类型**          | **说明**    | **必选** |
+| **Parameter name**          | **Type**          | **Description**    | **Required** |
 |------------------|-----------------|-----------|--------|
-| width            | number          | 目标窗口宽度    | 是      |
-| height           | number          | 目标窗口高度    | 是      |
-| resize_direction | ResizeDirection | 调整窗口时拖拽位置 | 是      |
+| width | number | Width of the target window | Yes |
+| height | number | Height of the target window | Yes |
+| resize_direction | ResizeDirection | Drag position used when resizing the window | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { ResizeDirection, UiDriver } from "hypium-driver";
 
@@ -3274,23 +3169,21 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.maximize
 
-**功能描述**
+**Feature description**
 
-窗口最大化
+Maximize the window
 
-**接口定义**
+**Interface definition**
 
 async maximize()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3302,23 +3195,21 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.minimize
 
-**功能描述**
+**Feature description**
 
-窗口最小化
+Minimize the window
 
-**接口定义**
+**Interface definition**
 
 async minimize()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3330,23 +3221,21 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.close
 
-**功能描述**
+**Feature description**
 
-关闭窗口
+Close the window
 
-**接口定义**
+**Interface definition**
 
 async close()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3358,23 +3247,21 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.focus
 
-**功能描述**
+**Feature description**
 
-使窗口获焦
+Give the window focus
 
-**接口定义**
+**Interface definition**
 
 async focus()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
-
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3386,26 +3273,25 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.moveTo
 
-**功能描述**
+**Feature description**
 
-移动窗口到指定坐标位置
+Move the window to the specified coordinate position
 
-**接口定义**
+**Interface definition**
 
 async moveTo(x: number, y: number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名** | **类型** | **说明**   | **必选** |
+| **Parameter name** | **Type** | **Description**   | **Required** |
 |---------|--------|----------|--------|
-| x       | number | 目标位置的x坐标 | 是      |
-| y       | number | 目标位置的y坐标 | 是      |
+| x | number | x coordinate of the target position | Yes |
+| y | number | y coordinate of the target position | Yes |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3415,28 +3301,27 @@ async function example(driver: UiDriver) {
 }
 ```
 
-## 窗口属性查询接口
+## Window property query interfaces
 
 
 ### UiWindow.getBundleName
 
-**功能描述**
+**Feature description**
 
-获取窗口对应的应用包名
+Get the app bundle name of the window
 
-**接口定义**
+**Interface definition**
 
 async getBundleName()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+string; the app bundle name that owns the window
 
-string类型，返回窗口所属的应用包名
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3448,23 +3333,22 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.getBounds
 
-**功能描述**
+**Feature description**
 
-获取窗口所在的区域位置
+Get the region where the window is located
 
-**接口定义**
+**Interface definition**
 
 async getBounds()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+Rect; the window's rectangular region
 
-Rect类型，返回窗口的矩形区域位置
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3476,23 +3360,22 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.isFocused
 
-**功能描述**
+**Feature description**
 
-判断窗口是否获焦
+Check whether the window is focused
 
-**接口定义**
+**Interface definition**
 
 async isFocused()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; whether the window is focused
 
-boolean，返回窗口是否为获焦
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3504,23 +3387,22 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.isActive
 
-**功能描述**
+**Feature description**
 
-判断窗口是否为活动窗口
+Check whether the window is the active window
 
-**接口定义**
+**Interface definition**
 
 async isActive()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; whether the window is the active window
 
-boolean，返回窗口是否为活动窗口
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3533,23 +3415,22 @@ async function example(driver: UiDriver) {
 
 ### UiWindow.exist
 
-**功能描述**
+**Feature description**
 
-查询窗口是否在当前界面存在
+Check whether the window exists on the current screen
 
-**接口定义**
+**Interface definition**
 
 async exist()
 
-**参数说明**
+**Parameter description**
 
-无
+None
+**Return value description**
 
-**返回值说明**
+boolean; whether the window exists on the current screen
 
-boolean，返回窗口是否在当前界面存在
-
-**使用示例**
+**Usage example**
 ```js
 import { UiDriver } from "hypium-driver";
 
@@ -3561,70 +3442,70 @@ async function example(driver: UiDriver) {
 
 # BY
 
-表示控件查找条件，提供查找控件时描述控件属性或者位置特征的接口。
+Represents a control search condition; provides interfaces for describing a control's properties or positional features when searching.
 
-该类不支持直接创建对象使用，请导入静态对象BY使用。
+This class does not support direct instantiation; import the static object BY to use it.
 
-**导入方式**
+**Import**
 
   ```js
 import { BY } from "hypium-driver"
   ```
 
-## 控件选择器接口
+## Control selector interfaces
 
 
 ### BY.text
 
-**功能描述**
+**Feature description**
 
-指定目标控件的text属性
+Specify the target control's text property
 
-**接口定义**
+**Interface definition**
 
 text(text: string, matchPattern: MatchPattern = MatchPattern.EQUALS)
 
-**参数说明**
+**Parameter description**
 
-| **参数名称**     | **参数类型**     | **说明**                | **必选**   |
+| **Parameter name**     | **Parameter type**     | **Description**                | **Required**   |
 |--------------|--------------|-----------------------|----------|
-| text         | string       | 期望查找的控件的text值         | 是        |
-| matchPattern | MatchPattern | 匹配模式，支持MatchPattern类型 | 否，默认全等匹配 |
+| text | string | The text value of the control to search for | Yes |
+| matchPattern | MatchPattern | Match pattern; supports MatchPattern types | No, default Exact match |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  let component = driver.findComponent(BY.text("蓝牙"))
+  let component = driver.findComponent(BY.text("Bluetooth"))
 }
 ```
 
 ### BY.key
 
-**功能描述**
+**Feature description**
 
-指定目标控件的key属性(id和key表示同一个属性)
+Specify the target control's key property (id and key refer to the same property)
 
-**接口定义**
+**Interface definition**
 
 key(key: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数类型   | 说明         | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |------|--------|------------|----|
-| key  | string | 期望查找的控件id值 | 是  |
+| key | string | The control id value to search for | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3635,25 +3516,25 @@ async function example(driver: UiDriver) {
 
 ### BY.id
 
-**功能描述**
+**Feature description**
 
-指定目标控件的id属性(id和key表示同一个属性)
+Specify the target control's id property (id and key refer to the same property)
 
-**接口定义**
+**Interface definition**
 
 id(id: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称 | 参数类型   | 说明         | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |------|--------|------------|----|
-| key  | string | 期望查找的控件id值 | 是  |
+| key | string | The control id value to search for | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3664,25 +3545,25 @@ async function example(driver: UiDriver) {
 
 ### BY.type
 
-**功能描述**
+**Feature description**
 
-指定目标控件的type属性
+Specify the target control's type property
 
-**接口定义**
+**Interface definition**
 
 type(value: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型   | 说明        | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|--------|-----------|----|
-| value | string | 期望查找的控件类型 | 是  |
+| value | string | The control type to search for | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3693,54 +3574,54 @@ async function example(driver: UiDriver) {
 
 ### BY.isAfter
 
-**功能描述**
+**Feature description**
 
-指定目标控件位于另一个控件通过By选择的控件之后(控件树深度优先先序遍历顺序)。
+Specify that the target control is located after the control selected via By from another control (in the control tree's depth-first preorder traversal order).
 
-**接口定义**
+**Interface definition**
 
 isAfter(anchor: By)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称   | 参数类型 | 说明            | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |--------|------|---------------|----|
-| anchor | By   | 通过By指定的另外一个控件 | 是  |
+| anchor | By | Another control specified via By | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  let component = driver.findComponent(BY.checkable(false).isAfter(BY.text("移动网络")))
+  let component = driver.findComponent(BY.checkable(false).isAfter(BY.text("Mobile network")))
 }
 ```
 
 ### BY.isBefore
 
-**功能描述**
+**Feature description**
 
-指定目标控件位于另一个控件之前(控件树深度优先先序遍历顺序)。
+Specify that the target control is located before another control (in the control tree's depth-first preorder traversal order).
 
-**接口定义**
+**Interface definition**
 
 isBefore(anchor: By)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称   | 参数类型 | 说明            | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |--------|------|---------------|----|
-| anchor | By   | 通过By指定的另外一个控件 | 是  |
+| anchor | By | Another control specified via By | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3751,54 +3632,54 @@ async function example(driver: UiDriver) {
 
 ### BY.within
 
-**功能描述**
+**Feature description**
 
-指定目标控件位于另外一个控件中(目标控件为另外一个控件的子孙节点)
+Specify that the target control is located inside another control (the target control is a descendant node of the other control)
 
-**接口定义**
+**Interface definition**
 
 within(anchor: By)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称   | 参数类型 | 说明            | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |--------|------|---------------|----|
-| anchor | By   | 通过By指定的另外一个控件 | 是  |
+| anchor | By | Another control specified via By | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  let component = driver.findComponent(BY.text("蓝牙").within(BY.type("ROW")))
+  let component = driver.findComponent(BY.text("Bluetooth").within(BY.type("ROW")))
 }
 ```
 
 ### BY.inWindow
 
-**功能描述**
+**Feature description**
 
-指定目标控件位置指定包名的窗口中
+Specify that the target control is located in the window with the specified bundle name
 
-**接口定义**
+**Interface definition**
 
 inWindow(bundle_name: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称        | 参数类型   | 说明   | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------------|--------|------|----|
-| bundle_name | string | 应用包名 | 是  |
+| bundle_name | string | App bundle name | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3809,25 +3690,25 @@ async function example(driver: UiDriver) {
 
 ### BY.checkable
 
-**功能描述**
+**Feature description**
 
-指定目标控件的checkable属性
+Specify the target control's checkable property
 
-**接口定义**
+**Interface definition**
 
 checkable(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明                | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|-------------------|----|
-| value | boolean | 目标控件的checkable属性值 | 是  |
+| value | boolean | The target control's checkable property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3838,25 +3719,25 @@ async function example(driver: UiDriver) {
 
 ### BY.clickable
 
-**功能描述**
+**Feature description**
 
-指定目标控件的clickable属性
+Specify the target control's clickable property
 
-**接口定义**
+**Interface definition**
 
 clickable(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明                | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|-------------------|----|
-| value | boolean | 目标控件的clickable属性值 | 是  |
+| value | boolean | The target control's clickable property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3867,25 +3748,25 @@ async function example(driver: UiDriver) {
 
 ### BY.longClickable
 
-**功能描述**
+**Feature description**
 
-指定目标控件的longClickable属性
+Specify the target control's longClickable property
 
-**接口定义**
+**Interface definition**
 
 longClickable(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明                    | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|-----------------------|----|
-| value | boolean | 目标控件的longClickable属性值 | 是  |
+| value | boolean | The target control's longClickable property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3896,25 +3777,25 @@ async function example(driver: UiDriver) {
 
 ### BY.scrollable
 
-**功能描述**
+**Feature description**
 
-指定目标控件的scrollable属性
+Specify the target control's scrollable property
 
-**接口定义**
+**Interface definition**
 
 scrollable(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明                 | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|--------------------|----|
-| value | boolean | 目标控件的scrollable属性值 | 是  |
+| value | boolean | The target control's scrollable property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3925,25 +3806,25 @@ async function example(driver: UiDriver) {
 
 ### BY.enabled
 
-**功能描述**
+**Feature description**
 
-指定目标控件的enabled属性
+Specify the target control's enabled property
 
-**接口定义**
+**Interface definition**
 
 enabled(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明              | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|-----------------|----|
-| value | boolean | 目标控件的enabled属性值 | 是  |
+| value | boolean | The target control's enabled property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3954,25 +3835,25 @@ async function example(driver: UiDriver) {
 
 ### BY.focused
 
-**功能描述**
+**Feature description**
 
-指定目标控件的focused属性
+Specify the target control's focused property
 
-**接口定义**
+**Interface definition**
 
 focused(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明              | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|-----------------|----|
-| value | boolean | 目标控件的focused属性值 | 是  |
+| value | boolean | The target control's focused property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -3983,25 +3864,25 @@ async function example(driver: UiDriver) {
 
 ### BY.selected
 
-**功能描述**
+**Feature description**
 
-指定目标控件的selected属性
+Specify the target control's selected property
 
-**接口定义**
+**Interface definition**
 
 selected(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明               | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|------------------|----|
-| value | boolean | 目标控件的selected属性值 | 是  |
+| value | boolean | The target control's selected property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -4012,25 +3893,25 @@ async function example(driver: UiDriver) {
 
 ### BY.checked
 
-**功能描述**
+**Feature description**
 
-指定目标控件的checked属性
+Specify the target control's checked property
 
-**接口定义**
+**Interface definition**
 
 checked(value: boolean)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型    | 说明              | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|---------|-----------------|----|
-| value | boolean | 目标控件的checked属性值 | 是  |
+| value | boolean | The target control's checked property value | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
@@ -4041,183 +3922,180 @@ async function example(driver: UiDriver) {
 
 ### BY.hint
 
-**功能描述**
+**Feature description**
 
-指定目标控件的hint属性
+Specify the target control's hint property
 
-**接口定义**
+**Interface definition**
 
 hint(value: string, matchPattern?: MatchPattern)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称         | 参数类型         | 说明           | 必选       |
+| Parameter name | Parameter type | Description | Required |
 |--------------|--------------|--------------|----------|
-| value        | string       | 目标控件的hint属性值 | 是        |
-| matchPattern | MatchPattern | 匹配模式         | 否，默认全等匹配 |
+| value | string | The target control's hint property value | Yes |
+| matchPattern | MatchPattern | Match pattern | No, default Exact match |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  let component = driver.findComponent(BY.hint("搜索设置项"));
+  let component = driver.findComponent(BY.hint("Search settings"));
 }
 ```
 ### BY.xpath
 
-**功能描述**
+**Feature description**
 
-指定目标控件的xpath，仅支持在driver.findComponentByXpath中使用
+Specify the target control's xpath; only supported in driver.findComponentByXpath
 
-**接口定义**
+**Interface definition**
 
 xpath(value: string)
 
-**参数说明**
+**Parameter description**
 
-| 参数名称  | 参数类型   | 说明         | 必选 |
+| Parameter name | Parameter type | Description | Required |
 |-------|--------|------------|----|
-| value | string | 目标控件的xpath | 是  |
+| value | string | The target control's xpath | Yes |
 
-**返回值说明**
+**Return value description**
 
-返回By对象
+Returns a By object
 
-**使用示例**
+**Usage example**
 ```js
 import { BY, UiDriver } from "hypium-driver";
 
 async function example(driver: UiDriver) {
-  let component = await driver.findComponentByXpath(BY.xpath("//\*\[@hint='搜索设置项'\]"));
+  let component = await driver.findComponentByXpath(BY.xpath("//\*\[@hint='Search settings'\]"));
 }
 ```
-# 数据类接口
+# Data class interfaces
 
 ## DriverCaps
 
-**功能描述**
+**Feature description**
 
-UiDriver创建相关配置。
+Configuration related to UiDriver creation.
 
-**导入说明**
+**Import notes**
 
-interface无需导入。
+interface; no import needed.
 
-**属性说明**
+**Properties**
 
-| **名称**         | **类型**     |  **说明**      |
+| **Name**         | **Type**     |  **Description**      |
 |------------|--------|-----------|
-| deviceSn   | string | 设备序列号, 不设置默认连接hdc list targets的第一个设备 |
-| udid       | string | 设备序列号，同deviceSn，优先使用udid |
-| hdcHost    | string | hdc server的IP地址， 默认使用本地hdc server |
-| hdcPort    | number | hdc server的端口号， 默认使用8710 |
-| hdcExecTimeout | number | hdc命令执行超时时间，默认为10000毫秒 |
-| rpcTimeout  | number | 和设备端通信的超时时间，默认为300000毫秒 |
-| implicitWaitTime   | number | 查找控件时默认等待控件出现的超时时间，默认4000毫秒 |
-| samplingTime | number | 事件注入的间隔，默认15毫秒 |
+| deviceSn | string | Device serial number; if not set, connects to the first device from hdc list targets by default |
+| udid | string | Device serial number; same as deviceSn -- udid takes priority |
+| hdcHost | string | IP address of the hdc server; uses the local hdc server by default |
+| hdcPort | number | Port of the hdc server; default 8710 |
+| hdcExecTimeout | number | hdc command execution timeout; default 10000 ms |
+| rpcTimeout | number | Timeout for communication with the device side; default 300000 ms |
+| implicitWaitTime | number | Default timeout waiting for a control to appear when searching; default 4000 ms |
+| samplingTime | number | Interval between injected events; default 15 ms |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 await UiDriver.connect({ deviceSn: 'sn' })
 ```
 
 ## WindowFilter
 
-**功能描述**
+**Feature description**
 
-在UiDriver.findWindow接口中使用，根据包名等属性过滤查找的窗口。
+Used in the UiDriver.findWindow interface to filter the windows being searched by attributes such as bundle name.
 
-**导入说明**
+**Import notes**
 
-interface无需导入
+interface; no import needed
 
-**属性说明**
+**Properties**
 
-| **属性名称**   | **属性类型** | **说明**    |
+| **Property name**   | **Property type** | **Description**    |
 |------------|----------|-----------|
-| title      | string   | 窗口标题      |
-| bundleName | string   | 窗口对应的应用包名 |
-| focused    | string   | 窗口是否获焦    |
-| actived    | string   | 窗口是否为活动窗口 |
+| title | string | Window title |
+| bundleName | string | The app bundle name of the window |
+| focused | string | Whether the window is focused |
+| actived | string | Whether the window is the active window |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 let window_name = await driver.findWindow({ focused: true }).getBundleName()
 ```
 
 ## Point
 
-**功能描述**
+**Feature description**
 
-表示一个坐标点
+Represents a coordinate point
 
-**导入说明**
+**Import notes**
 
 ```js
 import { Point } from 'hypium-driver'
 
 ```
-**属性说明**
+**Properties**
 
-| **属性名称** | **属性类型** | **说明** |
+| **Property name** | **Property type** | **Description** |
 |----------|----------|--------|
-| x        | number   | x坐标值   |
-| y        | number   | y坐标值   |
+| x | number | x coordinate value |
+| y | number | y coordinate value |
 
-**使用示例**
+**Usage example**
 ```js
 let p = new Point(300, 600);
 ```
 
 ## PointerMatrix
 
-**功能描述**
+**Feature description**
 
-描述多指自定义操作的操作点位
+Describe the operation points of a multi-finger custom operation
 
-**导入说明**
+**Import notes**
 ```js
 import { PointerMatrix } from 'hypium-driver'
 
 ```
 ### setPoint
 
-**功能描述**
+**Feature description**
 
-设置一个操作的坐标点
+Set a coordinate point for an operation
 
-**接口定义**
+**Interface definition**
 
 setPoint(fingerIndex: number, stepIndex: number, point: Point, delay?:number)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**     | **类型**          | **说明**     | **必选** |
+| **Parameter name**     | **Type**          | **Description**     | **Required** |
 |-------------|-----------------|------------|--------|
-| fingerIndex | number          | 手指序号，从0开始  | 是      |
-| stepIndex   | number          | 事件点序号，从0开始 | 是      |
-| point       | Point           | 事件点坐标      | 是      |
-| delay       | number          | 该点停顿的时间    | 否      |
-| 单位毫秒        | 默认根据最终注入的速度进行计算 |            |        |
+| fingerIndex | number | Finger index, starting from 0 | Yes |
+| stepIndex | number | Event point index, starting from 0 | Yes |
+| point | Point | Event point coordinates | Yes |
+| delay | number | Pause time at this point | No |
+| In ms | By default computed from the final injected speed |            |        |
 
-**返回值说明**
+**Return value description**
 
-无
-
-**使用示例**
+None
+**Usage example**
 ```js
 let p = new PointerMatrix(3, 2);
 p.setPoint(0, 0, new Point(300, 600));
@@ -4231,11 +4109,11 @@ await driver.injectMultiPointerAction(p, 3000);
 
 ## PointAction
 
-**功能描述**
+**Feature description**
 
-描述单指自定义操作路径
+Describe a single-finger custom operation path
 
-**导入说明**
+**Import notes**
 
 ```js
 import { PointAction } from 'hypium-driver'
@@ -4243,28 +4121,28 @@ import { PointAction } from 'hypium-driver'
 
 ### down
 
-**功能描述**
+**Feature description**
 
-描述手指按下操作
+Describe a finger press-down operation
 
-**接口定义**
+**Interface definition**
 
 down(pos: Point, duration: number = 50)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**  | **类型** | **说明**      | **必选** |
+| **Parameter name**  | **Type** | **Description**      | **Required** |
 |----------|--------|-------------|--------|
-| pos      | Point  | 按下的位置       | 是      |
-| duration | number | 操作持续时长，单位毫秒 | 否，默认50 |
+| pos | Point | Press position | Yes |
+| duration | number | Operation duration in ms | No, default 50 |
 
-**返回值说明**
+**Return value description**
 
-PointAction，返回对象自身，支持链式调用
+PointAction; returns the object itself, supports chaining
 
-**使用示例**
+**Usage example**
 ```js
-// 多指操作
+// Multi-finger operation
 let action1 = new PointAction()
   .down(new Point(500, 300))
   .move_to(new Point(500, 1100))
@@ -4273,7 +4151,7 @@ let action2 = new PointAction()
   .move_to(new Point(500, 1150))
 let combine_action = PointAction.mergeMultiPointAction([action1, action2])
 await driver.injectMultiPointerAction(combine_action)
-// 单指操作
+// Single-finger gesture
 let action = new PointAction()
   .down(new Point(500, 500))
   .move_to(new Point(500, 200))
@@ -4284,28 +4162,28 @@ await driver.injectMultiPointerAction(action)
 
 ### move_to
 
-**功能描述**
+**Feature description**
 
-描述手指移动操作
+Describe a finger movement operation
 
-**接口定义**
+**Interface definition**
 
 move_to(pos: Point, duration: number = 500)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**  | **类型** | **说明**      | **必选**  |
+| **Parameter name**  | **Type** | **Description**      | **Required**  |
 |----------|--------|-------------|---------|
-| pos      | Point  | 按下的位置       | 是       |
-| duration | number | 操作持续时长，单位毫秒 | 否，默认500 |
+| pos | Point | Press position | Yes |
+| duration | number | Operation duration in ms | No, default 500 |
 
-**返回值说明**
+**Return value description**
 
-PointAction，返回对象自身，支持链式调用
+PointAction; returns the object itself, supports chaining
 
-**使用示例**
+**Usage example**
 ```js
-// 单指操作
+// Single-finger gesture
 let action = new PointAction()
   .down(new Point(500, 500))
   .move_to(new Point(500, 200))
@@ -4315,27 +4193,27 @@ await driver.injectMultiPointerAction(action)
 ```
 ### hold
 
-**功能描述**
+**Feature description**
 
-描述手指停顿操作
+Describe a finger pause operation
 
-**接口定义**
+**Interface definition**
 
 hold(duration: number = 1000)
 
-**参数说明**
+**Parameter description**
 
-| **参数名**  | **类型** | **说明**    | **必选**   |
+| **Parameter name**  | **Type** | **Description**    | **Required**   |
 |----------|--------|-----------|----------|
-| duration | number  | 停顿时长，单位毫秒 | 否，默认1000 |
+| duration | number | Pause duration in ms | No, default 1000 |
 
-**返回值说明**
+**Return value description**
 
-PointAction，返回对象自身，支持链式调用
+PointAction; returns the object itself, supports chaining
 
-**使用示例**
+**Usage example**
 ```js
-// 单指操作
+// Single-finger gesture
 let action = new PointAction()
   .down(new Point(500, 500))
   .move_to(new Point(500, 200))
@@ -4345,23 +4223,23 @@ await driver.injectMultiPointerAction(action)
 ```
 ### toPointerMatrix
 
-**功能描述**
+**Feature description**
 
-将当前数据对象转换为PointerMatrix对象
+Convert the current data object to a PointerMatrix object
 
-**接口定义**
+**Interface definition**
 
 toPointerMatrix()
 
-**参数说明**
+**Parameter description**
 
-**无**
+**None**
 
-**返回值说明**
+**Return value description**
 
-PointerMatrix对象
+PointerMatrix object
 
-**使用示例**
+**Usage example**
 ```js
 let action = new PointAction()
   .down(new Point(500, 500))
@@ -4372,27 +4250,27 @@ action.toPointerMatrix()
 ```
 ### mergeMultiPointAction
 
-**功能描述**
+**Feature description**
 
-将多个单指操作的PointAction合并为描述完整操作的PointMatrix
+Merge multiple single-finger PointAction objects into a PointMatrix describing the complete operation
 
-**接口定义**
+**Interface definition**
 
 static mergeMultiPointAction(point_action_list: PointAction[])
 
-**参数说明**
+**Parameter description**
 
-| **参数名**           | **类型** | **说明**                 | **必选** |
+| **Parameter name**           | **Type** | **Description**                 | **Required** |
 |-------------------|--------|------------------------|--------|
-| point_action_list | PointAction[]  | 需要合并的多个PointAction对象数组 | 是      |
+| point_action_list | PointAction[] | Array of PointAction objects to merge | Yes |
 
-**返回值说明**
+**Return value description**
 
-PointerMatrix对象，返回合并后描述多个手指操作的PointerMatrix对象
+PointerMatrix object; returns the merged PointerMatrix object describing multiple finger operations
 
-**使用示例**
+**Usage example**
 ```js
-// 多指操作
+// Multi-finger operation
 let action1 = new PointAction()
   .down(new Point(500, 300))
   .move_to(newPoint(500, 1100))
@@ -4404,159 +4282,159 @@ await driver.injectMultiPointerAction(combine_action)
 ```
 ## KeyCode
 
-**功能描述**
+**Feature description**
 
-按键键盘码枚举值
+Key keyboard-code enum values
 
-**导入说明**
+**Import notes**
 
 ```js
 import { KeyCode } from 'hypium-driver'
 ```
 
-**常量说明**
+**Constants**
 
-键盘码常量说明参考
+See the keyboard code constant description
 
 <https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-keycode-V5>
 
 ## Rect
 
-**功能描述**
+**Feature description**
 
-表示一个矩形区域
+Represents a rectangular area
 
-**导入说明**
+**Import notes**
 
 ```js
 import { Rect } from 'hypium-driver'
 ```
-**属性说明**
+**Properties**
 
-| **属性名称** | **属性类型** | **说明**    |
+| **Property name** | **Property type** | **Description**    |
 |----------|----------|-----------|
-| left     | number   | 左边界对应的x坐标 |
-| top      | number   | 上边界对应的y坐标 |
-| right    | number   | 右边界对应x坐标  |
-| bottom   | number   | 下边界对应的y坐标 |
+| left | number | The x coordinate of the left edge |
+| top | number | The y coordinate of the top edge |
+| right | number | The x coordinate of the right edge |
+| bottom | number | The y coordinate of the bottom edge |
 
 ## DeviceType
 
-**功能描述**
+**Feature description**
 
-设备类型枚举值
+Device type enum values
 
-**导入说明**
+**Import notes**
 
 ```js
 import { DeviceType } from 'hypium-driver'
 ```
-**常量说明**
+**Constants**
 
-| 名称     | 类型     | 值      | 说明   |
+| Name | Type | Value | Description |
 |--------|--------|--------|------|
-| PHONE  | string | phone  | 手机   |
-| TABLET | string | tablet | 平板电脑 |
+| PHONE  | string | phone  | Phone |
+| TABLET | string | tablet | Tablet |
 
 ## MatchPattern
 
-**功能描述**
+**Feature description**
 
-对两个值进行匹配时的匹配策略枚举值
+Enum values for the matching strategy used when comparing two values
 
-**导入说明**
+**Import notes**
 
 ```js
 import { MatchPattern } from 'hypium-driver'
 ```
-**常量说明**
+**Constants**
 
-| 名称          | 类型     | 值 | 说明   |
+| Name | Type | Value | Description |
 |-------------|--------|---|------|
-| EQUALS      | number | 0 | 全等匹配 |
-| STARTS_WITH | number | 1 | 前缀匹配 |
-| ENDS_WITH   | number | 2 | 后缀匹配 |
-| CONTAINS    | number | 3 | 包含匹配 |
+| EQUALS      | number | 0 | Exact match |
+| STARTS_WITH | number | 1 | Starts-with match |
+| ENDS_WITH   | number | 2 | Ends-with match |
+| CONTAINS    | number | 3 | Contains match |
 
 ## MouseButton
 
-**功能描述**
+**Feature description**
 
-鼠标按键枚举值
+Mouse button enum values
 
-**导入说明**
+**Import notes**
 
 ```js
 import { MouseButton } from 'hypium-driver'
 ```
-**常量说明**
+**Constants**
 
-| 名称                  | 类型     | 值 | 说明   |
+| Name | Type | Value | Description |
 |---------------------|--------|---|------|
-| MOUSE_BUTTON_LEFT   | number | 0 | 鼠标左键 |
-| MOUSE_BUTTON_RIGHT  | number | 1 | 鼠标右键 |
-| MOUSE_BUTTON_MIDDLE | number | 2 | 鼠标中键 |
+| MOUSE_BUTTON_LEFT   | number | 0 | Left button |
+| MOUSE_BUTTON_RIGHT  | number | 1 | Right button |
+| MOUSE_BUTTON_MIDDLE | number | 2 | Middle button |
 
 ##  DisplayRotation
 
-**功能描述**
+**Feature description**
 
-屏幕旋转方向枚举值
+Screen rotation direction enum values
 
-**导入说明**
+**Import notes**
 
 ```js
 import { DisplayRotation } from 'hypium-driver'
 ```
-**常量说明**
+**Constants**
 
-| 名称           | 类型     | 值 | 说明        |
+| Name | Type | Value | Description |
 |--------------|--------|---|-----------|
-| ROTATION_0   | number | 0 | 默认显示方向    |
-| ROTATION_90  | number | 1 | 顺时针旋转90度  |
-| ROTATION_180 | number | 2 | 顺时针旋转180度 |
-| ROTATION_270 | number | 3 | 顺时针旋转270度 |
+| ROTATION_0   | number | 0 | Default display orientation    |
+| ROTATION_90  | number | 1 | Rotate 90° clockwise  |
+| ROTATION_180 | number | 2 | Rotate 180° clockwise |
+| ROTATION_270 | number | 3 | Rotate 270° clockwise |
 
 ##  ResizeDirection
 
-**功能描述**
+**Feature description**
 
-窗口尺寸调整时，调整方向枚举值
+Enum values for the resize direction when resizing a window
 
-**导入说明**
+**Import notes**
 
 ```js
 import { ResizeDirection } from 'hypium-driver'
 ```
-**常量说明**
+**Constants**
 
-| 名称         | 类型     | 值 | 说明      |
+| Name | Type | Value | Description |
 |------------|--------|---|---------|
-| LEFT       | number | 0 | 拖拽左边框调整 |
-| RIGHT      | number | 1 | 拖拽右边框调整 |
-| UP         | number | 2 | 拖拽上边框调整 |
-| DOWN       | number | 3 | 拖拽下边框调整 |
-| LEFT_UP    | number | 4 | 拖拽左上角调整 |
-| LEFT_DOWN  | number | 5 | 拖拽左下角调整 |
-| RIGHT_UP   | number | 6 | 拖拽右上角调整 |
-| RIGHT_DOWN | number | 7 | 拖拽右下角调整 |
+| LEFT       | number | 0 | Drag the left border to resize |
+| RIGHT      | number | 1 | Drag the right border to resize |
+| UP         | number | 2 | Drag the top border to resize |
+| DOWN       | number | 3 | Drag the bottom border to resize |
+| LEFT_UP    | number | 4 | Drag the top-left corner to resize |
+| LEFT_DOWN  | number | 5 | Drag the bottom-left corner to resize |
+| RIGHT_UP   | number | 6 | Drag the top-right corner to resize |
+| RIGHT_DOWN | number | 7 | Drag the bottom-right corner to resize |
 
 ## LogEntry
 
-**功能描述**
+**Feature description**
 
-hilog日志记录内容。
+The hilog log record content.
 
-**导入说明**
+**Import notes**
 
 ```js
 import type { LogEntry } from "hypium-driver/lib/types";
 ```
 
-**属性说明**
+**Properties**
 
-| 名称         | 类型     |  说明      |
+| Name | Type | Description |
 |------------|--------|-----------|
-| timestamp    | number | 日志记录的时间戳 |
-| level	    | string | 日志记录的级别。当前均为ALL |
-| message       | string | 日志记录按行输出的内容 |
+| timestamp | number | Timestamp of the log record |
+| level	 | string | Log record level. Currently always ALL |
+| message | string | Log record content output line by line |

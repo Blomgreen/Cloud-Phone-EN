@@ -47,7 +47,7 @@ async function removeTempDir(dirPath) {
   try {
     await fs.rm(dirPath, { recursive: true, force: true, maxRetries: 3 });
   } catch (error) {
-    console.warn("[files] 临时目录清理失败：", dirPath, error?.message ?? error);
+    console.warn("[files] Failed to clean up temp directory: ", dirPath, error?.message ?? error);
   }
 }
 
@@ -82,13 +82,13 @@ export async function pullDeviceFile(serial, devicePath) {
   const kind = await getDevicePathKind(serial, remotePath);
 
   if (kind === "directory") {
-    const err = new Error("无法下载目录，请选择文件。");
+    const err = new Error("Cannot download a directory; choose a file.");
     err.code = "is_directory";
     throw err;
   }
 
   if (kind === "missing") {
-    const err = new Error("文件不存在。");
+    const err = new Error("File does not exist.");
     err.code = "not_found";
     throw err;
   }
@@ -132,13 +132,13 @@ export async function pushDeviceFile(serial, devicePath, localPath) {
     const parentKind = await getDevicePathKind(serial, parent);
 
     if (parentKind === "missing") {
-      const err = new Error("目标目录不存在。");
+      const err = new Error("Target directory does not exist.");
       err.code = "parent_missing";
       throw err;
     }
 
     if (parentKind === "file") {
-      const err = new Error("目标路径无效。");
+      const err = new Error("Invalid target path.");
       err.code = "parent_not_dir";
       throw err;
     }

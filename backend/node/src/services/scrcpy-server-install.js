@@ -17,18 +17,18 @@ const RELEASE_ASSET = "scrcpy-server-android-5.0.1.jar";
 
 const DOWNLOAD_SOURCES = {
   github: {
-    label: "GitHub 直连",
+    label: "GitHub (direct)",
     url: `https://github.com/yiyifred/Cloud-Phone/releases/download/${REPO_RELEASE_TAG}/${RELEASE_ASSET}`,
   },
   ghproxy: {
-    label: "gh-proxy.com 加速",
+    label: "gh-proxy.com (mirror)",
     url: `https://gh-proxy.com/https://github.com/yiyifred/Cloud-Phone/releases/download/${REPO_RELEASE_TAG}/${RELEASE_ASSET}`,
   },
 };
 
 export class ScrcpyServerMissingError extends Error {
   constructor() {
-    super("scrcpy-server 未安装");
+    super("scrcpy-server is not installed");
     this.code = "scrcpy_server_missing";
     this.statusCode = 409;
     this.diagnostics = getScrcpyServerDiagnostics();
@@ -59,25 +59,25 @@ function sha256(buffer) {
 
 function assertJar(buffer) {
   if (!buffer || buffer.length < MIN_JAR_BYTES) {
-    throw Object.assign(new Error(`文件太小，不是 scrcpy-server：${buffer?.length ?? 0} 字节`), {
+    throw Object.assign(new Error(`File too small to be scrcpy-server: ${buffer?.length ?? 0} bytes`), {
       code: "invalid_scrcpy_server",
       statusCode: 400,
     });
   }
 
   if (buffer.length > MAX_JAR_BYTES) {
-    throw Object.assign(new Error("文件超过 32 MB 上限"), { code: "invalid_scrcpy_server", statusCode: 400 });
+    throw Object.assign(new Error("File exceeds the 32 MB limit"), { code: "invalid_scrcpy_server", statusCode: 400 });
   }
 
   if (buffer[0] !== 0x50 || buffer[1] !== 0x4b) {
-    throw Object.assign(new Error("不是 APK/JAR 文件（缺少 ZIP 头 PK）"), {
+    throw Object.assign(new Error("Not an APK/JAR file (missing ZIP header PK)"), {
       code: "invalid_scrcpy_server",
       statusCode: 400,
     });
   }
 
   if (!buffer.includes(Buffer.from("AndroidManifest.xml")) || !buffer.includes(Buffer.from("classes.dex"))) {
-    throw Object.assign(new Error("不是 Android 端 scrcpy-server（缺少 AndroidManifest.xml 或 classes.dex）"), {
+    throw Object.assign(new Error("Not an Android scrcpy-server (missing AndroidManifest.xml or classes.dex)"), {
       code: "invalid_scrcpy_server",
       statusCode: 400,
     });
@@ -131,7 +131,7 @@ export async function downloadAndInstallServer(sourceId) {
   const source = DOWNLOAD_SOURCES[sourceId];
 
   if (!source) {
-    throw Object.assign(new Error(`未知下载源：${sourceId}`), {
+    throw Object.assign(new Error(`Unknown download source: ${sourceId}`), {
       code: "invalid_download_source",
       statusCode: 400,
     });

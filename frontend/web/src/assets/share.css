@@ -42,7 +42,7 @@
   line-height: 1.6;
 }
 
-/* 无权限时用警示色：这是「你现在不是管理员」，不是普通说明 */
+/* Warning color when unauthorized: this means you are not an admin right now, not ordinary guidance */
 .share-denied {
   padding: 0.6rem 0.75rem;
   border: 1px dashed color-mix(in srgb, var(--warning) 40%, transparent);
@@ -57,7 +57,7 @@
   gap: var(--sp-2);
 }
 
-/* 明文链接只出现一次，视觉上必须比普通输入框更醒目，且允许横向滚动看清完整 URL */
+/* The plaintext link appears only once: it must stand out more than a normal input, and horizontal scrolling is allowed to read the full URL */
 .share-fresh {
   margin: var(--sp-3) 0;
   padding: 0.75rem 0.85rem;
@@ -160,7 +160,7 @@
     padding: 0.6rem 0.7rem;
   }
 
-  /* 手机上按钮换行会顶掉备注名，改为上下堆叠 */
+  /* On phones a wrapped button would push out the note name; stacked vertically instead */
   .share-list__item {
     flex-direction: column;
     align-items: stretch;
@@ -172,7 +172,7 @@
   }
 }
 
-/* 只读访问时「添加设备」不可用：保留位置（布局不跳），但明确按不动 */
+/* Read-only access disables Add device: the slot is kept (layout does not jump) but it is clearly unpressable */
 .panel-header__add-device:disabled {
   opacity: 0.45;
   cursor: not-allowed;

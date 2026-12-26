@@ -107,8 +107,8 @@ export async function setupHarmonyUitestAgent(serial) {
   if (!(await isUitestDaemonRunning(serial))) {
     throw new Error(
       deviceAbi
-        ? `uitest 服务未启动（设备 ${deviceAbi}）。请确认 agent 架构正确且已开启测试模式。`
-        : "uitest 服务未启动。请确认 agent 已推送且设备已开启开发者/测试模式。",
+        ? `The uitest service did not start (device ${deviceAbi}). Make sure the agent architecture matches and test mode is enabled.`
+        : "The uitest service did not start. Make sure the agent has been pushed and the device has developer/test mode enabled.",
     );
   }
 

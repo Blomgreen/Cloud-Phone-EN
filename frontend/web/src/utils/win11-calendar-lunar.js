@@ -1,67 +1,67 @@
 const SOLAR_TERMS_2026 = {
-  "2026-01-05": "小寒",
-  "2026-01-20": "大寒",
-  "2026-02-04": "立春",
-  "2026-02-18": "雨水",
-  "2026-03-05": "惊蛰",
-  "2026-03-20": "春分",
-  "2026-04-04": "清明",
-  "2026-04-20": "谷雨",
-  "2026-05-05": "立夏",
-  "2026-05-21": "小满",
-  "2026-06-05": "芒种",
-  "2026-06-21": "夏至",
-  "2026-07-07": "小暑",
-  "2026-07-23": "大暑",
-  "2026-08-07": "立秋",
-  "2026-08-23": "处暑",
-  "2026-09-07": "白露",
-  "2026-09-23": "秋分",
-  "2026-10-08": "寒露",
-  "2026-10-23": "霜降",
-  "2026-11-07": "立冬",
-  "2026-11-22": "小雪",
-  "2026-12-07": "大雪",
-  "2026-12-22": "冬至",
+  "2026-01-05": "Minor Cold",
+  "2026-01-20": "Major Cold",
+  "2026-02-04": "Start of Spring",
+  "2026-02-18": "Rain Water",
+  "2026-03-05": "Awakening of Insects",
+  "2026-03-20": "Spring Equinox",
+  "2026-04-04": "Pure Brightness",
+  "2026-04-20": "Grain Rain",
+  "2026-05-05": "Start of Summer",
+  "2026-05-21": "Grain Buds",
+  "2026-06-05": "Grain in Ear",
+  "2026-06-21": "Summer Solstice",
+  "2026-07-07": "Minor Heat",
+  "2026-07-23": "Major Heat",
+  "2026-08-07": "Start of Autumn",
+  "2026-08-23": "End of Heat",
+  "2026-09-07": "White Dew",
+  "2026-09-23": "Autumn Equinox",
+  "2026-10-08": "Cold Dew",
+  "2026-10-23": "Frost Descent",
+  "2026-11-07": "Start of Winter",
+  "2026-11-22": "Minor Snow",
+  "2026-12-07": "Major Snow",
+  "2026-12-22": "Winter Solstice",
 };
 
-const WEEKDAY_LABELS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+const WEEKDAY_LABELS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const LUNAR_DAY_NAMES = [
   "",
-  "初一",
-  "初二",
-  "初三",
-  "初四",
-  "初五",
-  "初六",
-  "初七",
-  "初八",
-  "初九",
-  "初十",
-  "十一",
-  "十二",
-  "十三",
-  "十四",
-  "十五",
-  "十六",
-  "十七",
-  "十八",
-  "十九",
-  "二十",
-  "廿一",
-  "廿二",
-  "廿三",
-  "廿四",
-  "廿五",
-  "廿六",
-  "廿七",
-  "廿八",
-  "廿九",
-  "三十",
+  "Day 1",
+  "Day 2",
+  "Day 3",
+  "Day 4",
+  "Day 5",
+  "Day 6",
+  "Day 7",
+  "Day 8",
+  "Day 9",
+  "Day 10",
+  "Day 11",
+  "Day 12",
+  "Day 13",
+  "Day 14",
+  "Day 15",
+  "Day 16",
+  "Day 17",
+  "Day 18",
+  "Day 19",
+  "Day 20",
+  "Day 21",
+  "Day 22",
+  "Day 23",
+  "Day 24",
+  "Day 25",
+  "Day 26",
+  "Day 27",
+  "Day 28",
+  "Day 29",
+  "Day 30",
 ];
 
-const lunarPartsFormatter = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", {
+const lunarPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-chinese", {
   month: "long",
   day: "numeric",
 });
@@ -83,7 +83,11 @@ function isSameDay(a, b) {
 
 function getLunarParts(date) {
   const parts = lunarPartsFormatter.formatToParts(date);
-  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  // ICU appends "bis" to intercalary months ("Fifth Monthbis"); render that suffix readably.
+  const month = (parts.find((part) => part.type === "month")?.value ?? "").replace(
+    /Monthbis$/,
+    "Month (intercalary)",
+  );
   const dayRaw = parts.find((part) => part.type === "day")?.value ?? "1";
   const dayNumber = Number.parseInt(dayRaw.replace(/\D/g, ""), 10) || 1;
   return {
@@ -95,16 +99,16 @@ function getLunarParts(date) {
 
 export function formatGregorianHeader(date) {
   const weekday = WEEKDAY_LABELS[date.getDay()];
-  return `${date.getMonth() + 1}月${date.getDate()}日, ${weekday}`;
+  return `${date.toLocaleDateString("en-US", { month: "long", day: "numeric" })}, ${weekday}`;
 }
 
 export function formatLunarHeader(date) {
   const { month, dayName } = getLunarParts(date);
-  return `${month}${dayName}`;
+  return `${month} ${dayName}`;
 }
 
 export function formatMonthPickerLabel(date) {
-  return `${date.getFullYear()}年${date.getMonth() + 1}月`;
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
 }
 
 export function getCalendarSubLabel(date) {
@@ -114,7 +118,7 @@ export function getCalendarSubLabel(date) {
   }
 
   const { month, dayName } = getLunarParts(date);
-  if (dayName === "初一") {
+  if (dayName === "Day 1") {
     return month;
   }
 

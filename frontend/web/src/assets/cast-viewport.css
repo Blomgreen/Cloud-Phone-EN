@@ -8,7 +8,7 @@
   min-height: 0;
   align-items: center;
   justify-content: center;
-  /* 投屏区一律用固定深色舞台，不再跟随主题变成浅灰背景 */
+  /* The casting area always uses a fixed dark stage; it no longer follows the theme to a light-gray background */
   background: var(--bg-stage);
   isolation: isolate;
 }
@@ -33,11 +33,11 @@
 }
 
 .device-cast-viewport:focus {
-  /* 舞台本身是巨大容器，保留 outline:none，避免 2px 外框被父级 overflow 裁掉 */
+  /* The stage itself is a huge container: keep outline:none so the 2px outer frame is not clipped by parent overflow */
   outline: none;
 }
 
-/* 但键盘 Tab 进入舞台时必须有可见焦点：用内阴影画环，不会被 overflow:hidden 裁切 */
+/* But keyboard Tab into the stage must show visible focus: the ring is drawn with an inset shadow, which overflow:hidden cannot clip */
 .device-cast-viewport:focus-visible {
   box-shadow: inset var(--focus-ring);
 }

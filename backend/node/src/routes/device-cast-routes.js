@@ -101,7 +101,7 @@ export async function handleDeviceCastRoute(req, res, method, pathname) {
           success: false,
           version: APP_VERSION,
           error: "scrcpy_server_missing",
-          message: "设备端 scrcpy-server 未安装。请在页面里上传、下载或手动放置后重试。",
+          message: "scrcpy-server is not installed on the device. Upload, download, or place it manually from the page, then retry.",
           install: missingError.install,
         });
       } else {
@@ -109,7 +109,7 @@ export async function handleDeviceCastRoute(req, res, method, pathname) {
           success: false,
           version: APP_VERSION,
           error: "scrcpy_server_unavailable",
-          message: missingError instanceof Error ? missingError.message : "scrcpy-server 不可用",
+          message: missingError instanceof Error ? missingError.message : "scrcpy-server unavailable",
           scrcpyServer: getScrcpyServerDiagnostics(),
         });
       }

@@ -30,7 +30,7 @@ function parseDisplays(stdout) {
     }
 
     const id = match[1];
-    const label = match[2] ? `屏幕 ${id} (${match[2]})` : `屏幕 ${id}`;
+    const label = match[2] ? `Screen ${id} (${match[2]})` : `Screen ${id}`;
 
     if (!seen.has(id)) {
       seen.add(id);
@@ -39,7 +39,7 @@ function parseDisplays(stdout) {
   }
 
   if (!displays.length) {
-    displays.push({ value: "0", label: "默认屏幕 (0)" });
+    displays.push({ value: "0", label: "Default screen (0)" });
   }
 
   return displays;
@@ -68,14 +68,14 @@ function parsePackages(stdout) {
 
 export async function getDeviceMirrorOptions(serial) {
   const adbPath = resolveAdbPath();
-  let displays = [{ value: "0", label: "默认屏幕 (0)" }];
+  let displays = [{ value: "0", label: "Default screen (0)" }];
   let apps = [];
 
   try {
     const displayOutput = await runAdbShell(adbPath, serial, ["dumpsys", "display"]);
     displays = parseDisplays(displayOutput);
   } catch {
-    displays = [{ value: "0", label: "默认屏幕 (0)" }];
+    displays = [{ value: "0", label: "Default screen (0)" }];
   }
 
   try {

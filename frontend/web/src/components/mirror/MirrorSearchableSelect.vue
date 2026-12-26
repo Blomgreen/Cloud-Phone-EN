@@ -19,11 +19,11 @@ const props = defineProps({
   },
   placeholder: {
     type: String,
-    default: "请选择",
+    default: "Select",
   },
   searchPlaceholder: {
     type: String,
-    default: "搜索…",
+    default: "Search…",
   },
   size: {
     type: String,
@@ -178,7 +178,7 @@ watch(showMenu, async (open) => {
             </button>
           </template>
 
-          <NEmpty v-if="isEmpty" size="small" description="无匹配项" style="padding: 0.75rem" />
+          <NEmpty v-if="isEmpty" size="small" description="No matches" style="padding: 0.75rem" />
         </div>
       </NScrollbar>
     </div>

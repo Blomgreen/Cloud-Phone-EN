@@ -33,7 +33,7 @@ const notificationsLoading = ref(false);
 const notificationsError = ref("");
 const hasLoadedOnce = ref(false);
 
-const weekdayLabels = ["一", "二", "三", "四", "五", "六", "日"];
+const weekdayLabels = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
 const gregorianHeader = computed(() => formatGregorianHeader(props.now));
 const lunarHeader = computed(() => formatLunarHeader(props.now));
@@ -130,7 +130,7 @@ async function loadNotifications({ initial = false } = {}) {
     if (!hasLoadedOnce.value) {
       notifications.value = [];
     }
-    notificationsError.value = getErrorMessage(error) || "无法同步设备通知";
+    notificationsError.value = getErrorMessage(error) || "Failed to sync device notifications";
   } finally {
     if (generation === pollGeneration) {
       notificationsLoading.value = false;
@@ -183,11 +183,11 @@ function initialsFor(item) {
   <div class="win11-date-flyout">
     <section class="win11-date-flyout__panel win11-date-flyout__panel--notifications">
       <header class="win11-date-flyout__panel-head">
-        <span class="win11-date-flyout__panel-title">通知</span>
+        <span class="win11-date-flyout__panel-title">Notifications</span>
         <button
           type="button"
           class="win11-date-flyout__icon-btn"
-          aria-label="刷新通知"
+          aria-label="Refresh notifications"
           :disabled="notificationsLoading || !serial"
           @click="loadNotifications({ initial: true })"
         >
@@ -197,13 +197,13 @@ function initialsFor(item) {
 
       <div class="win11-date-flyout__notifications-body">
         <p v-if="notificationsLoading && !hasLoadedOnce" class="win11-date-flyout__notifications-status">
-          正在同步设备通知…
+          Syncing device notifications…
         </p>
         <p v-else-if="notificationsError && !hasNotifications" class="win11-date-flyout__notifications-status is-error">
           {{ notificationsError }}
         </p>
         <p v-else-if="!hasNotifications" class="win11-date-flyout__notifications-status">
-          没有新通知
+          No new notifications
         </p>
         <ul v-else class="win11-date-flyout__notification-list">
           <li v-for="item in notifications" :key="item.id" class="win11-date-flyout__notification">
@@ -233,7 +233,7 @@ function initialsFor(item) {
         <button
           type="button"
           class="win11-date-flyout__icon-btn"
-          :aria-label="calendarExpanded ? '收起日历' : '展开日历'"
+          :aria-label="calendarExpanded ? 'Collapse calendar' : 'Expand calendar'"
           @click="toggleCalendarExpanded"
         >
           <span class="win11-date-flyout__chevron" :class="{ 'is-collapsed': !calendarExpanded }">

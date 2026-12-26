@@ -7,12 +7,12 @@ const DATABASE_PATH = path.resolve(BACKEND_DATA_PATH, "cloud-phone.db");
 const MAX_LOG_ENTRIES = 5000;
 const DEFAULT_LOG_PAGE_SIZE = 50;
 const MAX_LOG_PAGE_SIZE = 200;
-/** 单条日志的 message 上限；日志会被前端整页加载，防止单条超长文本拖垮渲染与传输。 */
+/** Per-entry message cap; logs are loaded page by page in the frontend, so one huge entry must not drag down rendering and transfer. */
 const MAX_LOG_MESSAGE_LENGTH = 4096;
-/** details 序列化后的上限；超长对象同样会放大存储与响应体积。 */
+/** Cap after serializing details; oversized objects also inflate storage and response size. */
 const MAX_LOG_DETAILS_LENGTH = 16384;
 const DEFAULT_LOG_ACTOR = "local";
-/** actor 是身份标签（admin / viewer:<分享标签>），不需要长文本。 */
+/** actor is an identity label (admin / viewer:<share label>); it needs no long text. */
 const MAX_LOG_ACTOR_LENGTH = 64;
 
 const database = new DatabaseSync(DATABASE_PATH);
@@ -32,8 +32,8 @@ database.exec(`
 `);
 
 /**
- * 存量库升级：CREATE TABLE IF NOT EXISTS 不会给已存在的表补列，
- * 因此用 PRAGMA 探测后再 ALTER。DEFAULT 'local' 让历史行为保持可解释。
+ * Upgrading an existing database: CREATE TABLE IF NOT EXISTS does not add columns to an existing table,
+ * so PRAGMA probes first and ALTER follows. DEFAULT 'local' keeps historical behavior explicable.
  */
 function ensureActorColumn() {
   const columns = database.prepare("PRAGMA table_info(app_event_logs)").all();
@@ -87,7 +87,7 @@ function normalizeString(value, fallback) {
   return text || fallback;
 }
 
-/** 超长文本按字符截断（不切坏代理对，避免写出非法 UTF-8 片段）。 */
+/** Truncate oversized text by characters (without splitting surrogate pairs, avoiding invalid UTF-8 fragments). */
 function truncateText(value, maxLength) {
   const text = String(value ?? "");
   if (text.length <= maxLength) {
@@ -105,11 +105,11 @@ function truncateText(value, maxLength) {
 }
 
 /**
- * details 序列化 + 截断。
+ * Serialize + truncate details.
  *
- * 为什么截断后要包一层 { truncated: true, excerpt }：
- * 直接截断 JSON 字符串会得到非法 JSON，前端 JSON.parse 会整页报错；
- * 包成对象后 details 始终合法，同时用 truncated 标记让使用者知道内容不完整。
+ * Why truncation wraps a { truncated: true, excerpt } object: cutting a JSON string directly yields invalid JSON
+ * and the frontend’s JSON.parse would fail for the whole page; wrapping keeps details always valid, with the
+ * truncated flag telling consumers the content is incomplete.
  */
 function serializeDetails(value) {
   if (value == null) {
@@ -121,7 +121,7 @@ function serializeDetails(value) {
   try {
     serialized = JSON.stringify(value);
   } catch {
-    // 循环引用 / BigInt 等无法序列化的输入：保留标记而不是抛错中断整条日志。
+    // Unserializable input such as circular references / BigInt: keep a marker instead of throwing and losing the whole log entry.
     return JSON.stringify({ truncated: true, reason: "unserializable" });
   }
 
@@ -137,7 +137,7 @@ function serializeDetails(value) {
   let budget = Math.max(0, MAX_LOG_DETAILS_LENGTH - overhead);
   let result = JSON.stringify({ truncated: true, excerpt: serialized.slice(0, budget) });
 
-  // 重新转义会让长度膨胀（引号、反斜杠），必要时继续收缩，保证最终不超过上限。
+  // Re-escaping inflates the length (quotes, backslashes); shrink further if needed so the result never exceeds the cap.
   while (result.length > MAX_LOG_DETAILS_LENGTH && budget > 0) {
     budget = Math.floor(budget / 2);
     result = JSON.stringify({ truncated: true, excerpt: serialized.slice(0, budget) });

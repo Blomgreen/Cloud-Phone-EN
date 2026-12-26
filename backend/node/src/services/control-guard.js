@@ -12,22 +12,22 @@ import {
 import { summarizeWsPacket } from "./scrcpy-cast/ws-packet-summary.js";
 
 /**
- * 控制权租约在「会互相打架」的入口上的接线层（T-421）。
+ * Wiring layer that applies control leases at the entry points that “compete with each other” (T-421).
  *
- * 默认 advisory（CLOUD_PHONE_CONTROL_ENFORCE 未开）时本模块**完全不改变既有行为**：
- * HTTP 走 assertControlPermission 不抛，投屏连 emit 补丁都不打，终端不拦。
- * 只有 strict 才进入拒绝分支，避免单用户场景被租约机制打断。
+ * By default in advisory mode (CLOUD_PHONE_CONTROL_ENFORCE off) this module **changes nothing about existing behavior**:
+ * HTTP goes through assertControlPermission without throwing, casting does not even patch emit, and the terminal is not blocked.
+ * Only strict mode enters the denial branches, so single-user setups are never interrupted by the lease mechanism.
  */
 
-/** 非持有者被拦时的回执间隔：拖动是 60fps，每帧回执会变成回执风暴。 */
+/** Interval between denial notices for non-holders: dragging runs at 60fps, a per-frame notice would become a notice storm. */
 const DENY_NOTICE_INTERVAL_MS = 2_000;
-/** WS 正常关闭码之外的自定义码，前端可据此提示「没有控制权」而不是「连接坏了」。 */
+/** Custom code beyond the standard WS close codes, letting the frontend show “no control permission” instead of “connection broken”. */
 export const CONTROL_DENIED_CLOSE_CODE = 4403;
 
 /**
- * WebSocket 关闭帧的 reason 上限是 123 字节（RFC 6455 控制帧 125 字节减去 2 字节码），
- * 超了 ws 会抛 RangeError、连接留在打开状态——中文一条提示就可能超。
- * 这里按字节裁剪且不切坏 UTF-8 码点。
+ * The WebSocket close-frame reason is capped at 123 bytes (RFC 6455 control frames: 125 bytes minus the 2-byte code);
+ * exceeding it makes ws throw RangeError and leaves the connection open — even a short message can exceed it.
+ * This clamps by bytes without splitting UTF-8 code points.
  *
  * @param {string} text
  * @param {number} [maxBytes]
@@ -42,7 +42,7 @@ export function clampCloseReason(text, maxBytes = 123) {
 
   let end = maxBytes;
 
-  // 110xxxxx / 10xxxxxx 是 UTF-8 续字节，回退到码点起点，避免解出替换字符
+  // 110xxxxx / 10xxxxxx are UTF-8 continuation bytes; step back to the code-point start to avoid decoding a replacement character
   while (end > 0 && (buffer[end] & 0xc0) === 0x80) {
     end -= 1;
   }
@@ -51,9 +51,9 @@ export function clampCloseReason(text, maxBytes = 123) {
 }
 
 /**
- * 只影响「自己这条视频管线」的控制类型：RESET_VIDEO 是某一路观众解码卡住时
- * 请求关键帧用的，CHANGE_STREAM_PARAMETERS 是观众自己调整清晰度用的。
- * 拦掉它们会让旁观者连画面都看不到，而它们并不抢占设备输入，因此放行。
+ * Control types that only affect “this viewer’s own video pipe”: RESET_VIDEO is used when one viewer’s decoding stalls and
+ * a key frame is requested, and CHANGE_STREAM_PARAMETERS lets a viewer adjust quality themselves.
+ * Blocking them would leave bystanders without even a picture, and they do not contend for device input, so they are allowed through.
  */
 const VIEW_ONLY_CONTROL_TYPES = new Set(["RESET_VIDEO", "CHANGE_STREAM_PARAMETERS"]);
 
@@ -63,8 +63,8 @@ export function getRequestSessionToken(req) {
 }
 
 /**
- * 判断浏览器发来的帧是不是「会改变设备状态/抢占输入」的控制帧。
- * 复用 ws-packet-summary 的类型解析，避免自己再维护一份 scrcpy 控制类型表。
+ * Decide whether a frame from the browser is a control frame that “changes device state / contends for input”.
+ * Reuses ws-packet-summary’s type parsing instead of maintaining a second scrcpy control-type table.
  */
 export function isDeviceControlFrame(data) {
   const summary = summarizeWsPacket(data);
@@ -78,28 +78,28 @@ export function isDeviceControlFrame(data) {
 
 function denialMessage(code, serial, holder) {
   if (code === "control_lease_held") {
-    const who = holder?.label ? `（${holder.label}）` : "";
-    return `设备 ${serial} 正被其他会话控制${who}，请先申请控制权或稍后重试。`;
+    const who = holder?.label ? ` (${holder.label})` : "";
+    return `Device ${serial} is controlled by another session${who}; request control or retry later.`;
   }
 
-  return `设备 ${serial} 尚未分配控制权，请先申请控制权再执行该操作。`;
+  return `Control has not been assigned for device ${serial}; request control before performing this operation.`;
 }
 
 /**
- * HTTP 写类路由闸门。
+ * Gate for HTTP write routes.
  *
  * @param {import("node:http").IncomingMessage} req
  * @param {import("node:http").ServerResponse} res
  * @param {string} serial
- * @param {string} action 用于日志与响应体，例如 "app_uninstall"
- * @returns {boolean} true = 已发送 409 拒绝响应，调用方应立即 return
+ * @param {string} action Used in logs and the response body, e.g. "app_uninstall"
+ * @returns {boolean} true = a 409 denial response was sent; the caller should return immediately
  */
 export function denyWriteIfNotController(req, res, serial, action) {
   try {
     assertControlPermission(serial, getRequestSessionToken(req), { action });
     return false;
   } catch (error) {
-    // 租约模块以外的异常不能伪装成「没权限」，交回路由既有 catch 处理
+    // Exceptions other than lease errors must not masquerade as “no permission”; hand them back to the route’s existing catch
     if (!(error instanceof ControlLeaseError)) {
       throw error;
     }
@@ -120,9 +120,9 @@ export function denyWriteIfNotController(req, res, serial, action) {
 }
 
 /**
- * 终端 WS 的开壳前置判断。
+ * Pre-check before opening a terminal WS shell.
  *
- * viewer（只读分享）无论租约如何都不得开 shell：终端等于设备上的任意命令执行。
+ * A viewer (read-only share) may never open a shell regardless of lease state: a terminal is arbitrary command execution on the device.
  *
  * @param {string} serial
  * @param {string|null} sessionToken
@@ -134,7 +134,7 @@ export function describeTerminalDenial(serial, sessionToken, options = {}) {
     return {
       code: "viewer_forbidden",
       holder: null,
-      message: "只读分享不能使用终端。",
+      message: "Read-only shares cannot use the terminal.",
     };
   }
 
@@ -153,18 +153,18 @@ export function describeTerminalDenial(serial, sessionToken, options = {}) {
   return {
     code,
     holder: snapshot.holder ?? null,
-    message: `${denialMessage(code, serial, snapshot.holder)}终端已拒绝打开。`,
+    message: `${denialMessage(code, serial, snapshot.holder)} Terminal open denied.`,
   };
 }
 
-/** 回执帧：viewer 与「不持租约」两种拒绝共用 type，用 reason / error 区分来源。 */
+/** Denial frame: the viewer and “no lease” denials share one type, distinguished by reason / error. */
 function buildDeniedPayload(serial, verdict, deniedFrames) {
   if (verdict.kind === "viewer") {
     return {
       type: "control-denied",
       reason: "viewer",
       serial,
-      message: "当前是只读分享访问，不能操作设备。",
+      message: "This is a read-only share; the device cannot be operated.",
       deniedFrames,
     };
   }
@@ -187,17 +187,17 @@ function sendControlDenied(ws, serial, verdict, deniedFrames) {
   try {
     ws.send(JSON.stringify(buildDeniedPayload(serial, verdict, deniedFrames)));
   } catch (error) {
-    // 回执发不出去不能静默：日志里必须留下「有人在无权限状态下操作」的证据
-    console.warn("[control-guard] control-denied 回执发送失败：", error?.message ?? error);
+    // A failed denial notice must not be silent: the log must retain evidence that “someone acted without permission”
+    console.warn("[control-guard] Failed to send control-denied notice: ", error?.message ?? error);
   }
 }
 
 /**
- * 在 ws.emit 这一层拦帧的通用实现。
+ * Generic frame interception implemented at the ws.emit layer.
  *
- * 为什么改 emit 而不是加一个 message 监听器：Node 的 EventEmitter 没有
- * stopPropagation，而同一个投屏 socket 上有三路 message 监听（首帧早缓冲、
- * ws-scrcpy 代理、legacy 桥接）。只在 emit 这一层拦下，才能保证三路都拿不到被拒的帧。
+ * Why patch emit instead of adding a message listener: Node’s EventEmitter has no
+ * stopPropagation, and the same cast socket has three message listeners (early first-frame buffering,
+ * the ws-scrcpy proxy, and the legacy bridge). Only intercepting at the emit layer guarantees none of the three receives a denied frame.
  *
  * @param {import("ws").WebSocket} ws
  * @param {(data: unknown) => null | {kind: string, code?: string, holder?: object|null}} decide
@@ -227,7 +227,7 @@ function installEmitGate(ws, decide, notify) {
       notify(this, verdict, state.deniedFrames);
     }
 
-    // 丢弃：不返回 false 之外的任何信号，避免下游把「已拦下」误当成「已转发」
+    // Drop: return nothing but false, so downstream does not mistake “intercepted” for “forwarded”
     return false;
   };
 
@@ -235,12 +235,12 @@ function installEmitGate(ws, decide, notify) {
 }
 
 /**
- * 投屏 WS 的控制帧闸门。
+ * Control-frame gate for the cast WS.
  *
- * 两种拒绝来源共用一条管线（限流、回执格式都一致）：
- * - viewer（只读分享）：任何控制帧都丢，不参与租约判定 —— 分享凭据永远没有控制权；
- * - 管理员 + strict：非租约持有者的控制帧丢弃；
- * - 管理员 + advisory：直接返回 null 且不打补丁，保证既有行为逐字节一致。
+ * Both denial sources share one pipeline (same rate limiting and notice format):
+ * - viewer (read-only share): every control frame is dropped, with no lease check — share credentials never have control;
+ * - admin + strict: control frames from non-lease-holders are dropped;
+ * - admin + advisory: return null and install no patch, keeping existing behavior byte-for-byte identical.
  *
  * @param {import("ws").WebSocket} ws
  * @param {{serial: string, sessionToken?: string|null, role?: "admin"|"viewer"}} options

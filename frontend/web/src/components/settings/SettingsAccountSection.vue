@@ -48,7 +48,7 @@ watch(iconHelperPreference, (value) => {
 
 <template>
   <div class="settings-section shell-panel-content">
-    <!-- viewer 不是账号：密码、会话、图标服务偏好都归分享者管 -->
+    <!-- A viewer is not an account: password, sessions and icon-service preference belong to the sharer -->
     <p v-if="readOnly" class="share-intro">{{ t("access.viewerAccount") }}</p>
 
     <dl class="shell-form-rows">
@@ -60,7 +60,7 @@ watch(iconHelperPreference, (value) => {
         <dt class="shell-form-row__label">{{ t("settings.sessionExpiry") }}</dt>
         <dd><NTag round size="small">{{ formatDate(sessionExpiresAt) }}</NTag></dd>
       </div>
-      <!-- 图标服务偏好是写操作（保存到后端），只读访问下不提供 -->
+      <!-- The icon-service preference is a write operation (saved to the backend); not offered under read-only access -->
       <div v-if="!readOnly" class="shell-form-row">
         <dt class="shell-form-row__label">
           <span class="form-label-row">

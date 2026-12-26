@@ -1,17 +1,17 @@
-/* T-434：Windows 桌面壳（windows-desktop.css）的语义色 token。
-   拆出来单独放，是因为这些颜色原本是 80 处硬编码 hex / rgba，
-   既要浅色保持像素级不变（light 值 == 原字面量），又要深色能整体换一套。
-   light 值 = 改造前的原值，深色值按 AA（正文 ≥4.5:1 / 图标 ≥3:1）挑选。 */
+/* T-434: semantic color tokens for the Windows desktop shell (windows-desktop.css).
+      Split into its own file because these colors were 80 hardcoded hex/rgba values:
+      the light values must stay pixel-identical (light == the original literals) while dark gets a whole replacement set.
+      light values = the pre-change originals; dark values are picked for AA (body ≥4.5:1 / icons ≥3:1). */
 :root,
 [data-theme="light"] {
-  /* 壁纸与桌面 */
+  /* Wallpaper and desktop */
   --win-wallpaper-start: #9fd0ff;
   --win-wallpaper-mid: #6eb5ff;
   --win-wallpaper-end: #4f95e8;
   --win-wallpaper-glow: rgba(255, 255, 255, 0.55);
   --win-wallpaper-glow-2: rgba(120, 180, 255, 0.65);
 
-  /* 表面（窗口/开始菜单/浮出层/控件） */
+  /* Surfaces (windows / start menu / flyouts / controls) */
   --win-surface: #ffffff;
   --win-surface-alt: #f3f3f3;
   --win-surface-subtle: #f9f9f9;
@@ -21,17 +21,17 @@
   --win-surface-icon-2: #dfe6ee;
   --win-surface-icon-3: #d9e2ec;
 
-  /* 文本 */
+  /* Text */
   --win-text: #1f1f1f;
   --win-text-secondary: #666666;
   --win-text-tertiary: #888888;
   --win-text-quiet: #777777;
   --win-text-control: #444444;
   --win-text-disabled: #b8b8b8;
-  /* 实心色块（任务栏今日胶囊 #0067c0、关闭按钮 #e81123）上的文字保持白色 */
+  /* Text on solid color blocks (taskbar today capsule #0067c0, close button #e81123) stays white */
   --win-text-on-solid: #ffffff;
 
-  /* 描边与交互叠层 */
+  /* Borders and interaction overlays */
   --win-border: #e5e5e5;
   --win-border-subtle: #ececec;
   --win-border-hairline: rgba(0, 0, 0, 0.06);
@@ -43,7 +43,7 @@
   --win-hover-fill-2: rgba(255, 255, 255, 0.72);
   --win-hover-fill-3: rgba(255, 255, 255, 0.78);
 
-  /* 强调色（Windows 蓝） */
+  /* Accent (Windows blue) */
   --win-accent: #0078d4;
   --win-accent-strong: #005a9e;
   --win-accent-taskbar: #0067c0;
@@ -52,15 +52,15 @@
   --win-accent-ring: rgba(0, 120, 212, 0.18);
   --win-link: #2b6ea8;
 
-  /* 危险色 */
+  /* Danger */
   --win-danger: #c42b1c;
   --win-danger-strong: #e81123;
 
-  /* 任务栏 */
+  /* Taskbar */
   --win-taskbar-bg: rgba(243, 243, 243, 0.82);
   --win-taskbar-border: rgba(255, 255, 255, 0.45);
 
-  /* 窗口与浮层 */
+  /* Windows and flyouts */
   --win-window-bg: #ffffff;
   --win-window-border: rgba(0, 0, 0, 0.18);
   --win-window-border-focus: rgba(0, 0, 0, 0.28);
@@ -69,7 +69,7 @@
   --win-popover-bg: rgba(249, 249, 249, 0.98);
   --win-popover-shadow: 0 10px 38px rgba(0, 0, 0, 0.18);
 
-  /* 画布与滑块 */
+  /* Canvas and sliders */
   --win-canvas: #111111;
   --win-canvas-deep: #000000;
   --win-canvas-scrim: rgba(0, 0, 0, 0.35);
@@ -79,7 +79,7 @@
 }
 
 [data-theme="dark"] {
-  /* 壁纸压到深海军蓝：桌面图标/任务栏文字才拉得开对比度 */
+  /* Wallpaper darkened to deep navy blue so desktop icons/taskbar text can pull apart in contrast */
   --win-wallpaper-start: #1b2a44;
   --win-wallpaper-mid: #14213a;
   --win-wallpaper-end: #0e1a30;
@@ -95,10 +95,10 @@
   --win-surface-icon-2: #2f3745;
   --win-surface-icon-3: #2f3745;
 
-  /* 正文 #e9eef6 on #1f2430 ≈ 12.4:1；次级 ≈ 7.2:1；三级 ≈ 5.3:1 */
+  /* Body #e9eef6 on #1f2430 ≈ 12.4:1; secondary ≈ 7.2:1; tertiary ≈ 5.3:1 */
   --win-text: #e9eef6;
   --win-text-secondary: #aab5c4;
-  /* 三级文字 #9dabbd 在深色各层表面（#202531~#303641）上最低 5.2:1，留足余量 */
+  /* Tertiary text #9dabbd stays ≥5.2:1 on every dark surface layer (#202531~#303641), with headroom */
   --win-text-tertiary: #9dabbd;
   --win-text-quiet: #9dabbd;
   --win-text-control: #c6d0dd;
@@ -116,7 +116,7 @@
   --win-hover-fill-2: rgba(255, 255, 255, 0.16);
   --win-hover-fill-3: rgba(255, 255, 255, 0.14);
 
-  /* #4cc2ff on #1f2430 ≈ 7.9:1，亮蓝替代 #0078d4（深底上只有 3.1:1） */
+  /* #4cc2ff on #1f2430 ≈ 7.9:1; bright blue replaces #0078d4 (only 3.1:1 on dark) */
   --win-accent: #4cc2ff;
   --win-accent-strong: #8fd8ff;
   --win-accent-taskbar: #2b6fa8;

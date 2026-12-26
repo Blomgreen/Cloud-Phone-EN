@@ -51,7 +51,7 @@ const categoryTabs = computed(() => [
   })),
 ]);
 
-// 审计身份：谁做的这一步操作。服务端判定，读不到时（旧日志）留给空。
+// Audit identity: who performed this step. Decided server-side; left empty when unreadable (old logs).
 function actorLabel(actor) {
   const value = String(actor ?? "").trim();
 
@@ -95,7 +95,7 @@ const emptyMessage = computed(() =>
         size="small"
         :placeholder="t('logs.searchPlaceholder')"
       />
-      <!-- 清空日志是写操作（后端 POST），只读分享访问下直接禁用 -->
+      <!-- Clearing logs is a write operation (backend POST); disabled outright under read-only share access -->
       <NPopconfirm v-if="!props.readOnly" @positive-click="clearLog">
         <template #trigger>
           <NButton secondary size="small">{{ t("logs.clear") }}</NButton>

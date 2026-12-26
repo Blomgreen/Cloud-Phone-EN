@@ -46,7 +46,7 @@ const {
 
 const { t } = useI18n();
 const feedback = useAppFeedback();
-// 角色是模块级单例：横幅、画廊、工具栏、设置页共读同一个值
+// The role is a module-level singleton: the banner, gallery, toolbar and settings page all read the same value
 const { readOnly, refresh: refreshAccessRole } = useAccessRole();
 
 const activeTab = ref("devices");
@@ -70,7 +70,7 @@ const {
   () => authState.authenticated && activeTab.value === "devices" && !selectedDevice.value,
 );
 
-// 预热会装图标服务（写操作），只读访问下不触发
+// Warming installs the icon service (a write operation); not triggered under read-only access
 const warmDevices = computed(() => (readOnly.value ? [] : devices.value));
 const {
   consentDialogOpen,
@@ -99,7 +99,7 @@ function applyRuntimeStateToUi(runtimeState) {
 }
 
 async function hydrateAuthenticatedPersistence() {
-  // viewer 无写权限（POST /api/local-persistence 会 403）：用本地缓存还原即可
+  // Viewers have no write permission (POST /api/local-persistence would 403): restore from the local cache instead
   if (readOnly.value) {
     applyRuntimeStateToUi(getCachedRuntimeState());
     return;
@@ -121,10 +121,10 @@ async function bootAuthenticatedConsole() {
 }
 
 onMounted(async () => {
-  // 先问角色：分享链接进来的是 viewer，不能走「没有会话 → 弹登录框」那条路
+  // Check the role first: share links bring in viewers, which must not take the "no session -> show login dialog" path
   if ((await refreshAccessRole()).readOnly) {
     markViewerSession(authState);
-    logInfo("auth", "auth.share.enter", "通过只读分享链接进入控制台");
+    logInfo("auth", "auth.share.enter", "Entered the console via a read-only share link");
     await bootAuthenticatedConsole();
     return;
   }
@@ -188,7 +188,7 @@ async function handlePasswordChangeFromSettings() {
 }
 
 async function handleLogout() {
-  logInfo("auth", "auth.logout", "退出登录");
+  logInfo("auth", "auth.logout", "Logged out");
   await logout();
   stopDevices();
   void refreshAccessRole();
@@ -212,7 +212,7 @@ async function saveSettingsForm() {
       screenshot: settingsForm.screenshotIntervalSeconds,
     }),
   );
-  logInfo("settings", "settings.save", "保存刷新设置", {
+  logInfo("settings", "settings.save", "Saved refresh settings", {
     details: {
       deviceListIntervalSeconds: settingsForm.deviceListIntervalSeconds,
       screenshotIntervalSeconds: settingsForm.screenshotIntervalSeconds,
@@ -236,8 +236,8 @@ async function saveSettingsForm() {
       @login="handleLogin"
       @change-password="handlePasswordChange"
     />
-    <!-- 启动（booting）期间用骨架卡占位：状态文案保留可读，
-         骨架给出与控制台一致的布局预期，避免整页空白后突然撑开 -->
+    <!-- Placeholder skeleton cards during booting: the status text stays readable,
+         and the skeleton previews the console layout so the page does not suddenly expand after being blank -->
     <div v-else-if="authState.booting" class="app-shell__boot" aria-busy="true">
       <p class="app-shell__boot-status" role="status">
         {{ authState.sessionStateText || "…" }}
@@ -245,7 +245,7 @@ async function saveSettingsForm() {
       <SkeletonCard :count="6" height="16rem" />
     </div>
     <template v-else-if="authState.authenticated || authState.reauthenticating">
-      <!-- 只读分享横幅放在控制台之上：一进来就知道「这是围观，不是后台」 -->
+      <!-- The read-only share banner sits above the console: on arrival it is clear "this is viewing, not administration" -->
       <ReadOnlyBanner v-if="readOnly" />
       <ConsoleLayout
         v-model:active-tab="activeTab"
@@ -295,9 +295,9 @@ async function saveSettingsForm() {
       @allow="answerConsent(true)"
       @deny="answerConsent(false)"
     />
-    <!-- 全局确认框：所有 window.confirm 的替代品，样式/语言/危险态统一 -->
+    <!-- Global confirm dialog: replaces all window.confirm calls with unified styling/language/danger state -->
     <ConfirmDialog />
-    <!-- 设备端 scrcpy-server 缺失时由投屏失败路径打开 -->
+    <!-- Opened by the cast-failure path when the on-device scrcpy-server is missing -->
     <ScrcpyServerSetupModal />
   </div>
 </template>

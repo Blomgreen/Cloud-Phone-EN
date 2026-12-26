@@ -1,7 +1,7 @@
 <script setup>
 /**
- * 空态卡片：图标 + 标题 + 描述 + 主操作。
- * 统一各面板的「没有数据」呈现，文案由调用方传 i18n 结果，组件内不持有文案。
+ * Empty-state card: icon + title + description + primary action.
+ * Unifies the "no data" presentation across panels; copy is passed in by the caller as i18n results - the component holds no text.
  */
 defineProps({
   icon: {

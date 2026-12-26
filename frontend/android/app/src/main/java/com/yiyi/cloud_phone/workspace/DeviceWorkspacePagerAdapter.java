@@ -85,15 +85,15 @@ public final class DeviceWorkspacePagerAdapter extends FragmentStateAdapter {
         private static String titleFor(String id) {
             switch (id) {
                 case "video":
-                    return "视频";
+                    return "Video";
                 case "audio":
-                    return "音频";
+                    return "Audio";
                 case "device":
-                    return "设备";
+                    return "Device";
                 case "screen":
-                    return "屏幕";
+                    return "Screen";
                 case "camera":
-                    return "摄像头";
+                    return "Camera";
                 default:
                     return id;
             }

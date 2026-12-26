@@ -1,10 +1,11 @@
 <script setup>
 /**
- * 设置页「只读分享」卡片。
+ * The "Read-only share" card on the Settings page.
  *
- * 这个卡片存在的理由：以前想把画面给同事看，只能把管理密码交出去——
- * 等于连安装、卸载、终端一起给了。这里生成的是一个限时、只读、可吊销的链接。
- * 明文链接只在创建响应里出现一次（服务端只留哈希），所以生成后必须当场展示并复制。
+ * Why this card exists: previously, showing the screen to a colleague meant handing over the
+ * admin password - which also granted install, uninstall and terminal access. What is generated
+ * here is a time-limited, read-only, revocable link. The plaintext link appears only once in the
+ * create response (the server keeps only a hash), so it must be shown and copied right away.
  */
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -32,7 +33,7 @@ const generating = ref(false);
 const loading = ref(false);
 const denied = ref(false);
 const links = ref([]);
-/** 刚生成的链接：只在本次会话内留存，刷新页面即消失（服务端拿不回来） */
+/** The freshly generated link: kept only for this session; a page refresh loses it (the server cannot return it). */
 const fresh = ref(null);
 const copied = ref(false);
 
@@ -53,14 +54,14 @@ async function loadLinks() {
     links.value = result.items;
 
     if (result.denied) {
-      logWarn("share", "share.list.denied", "当前凭据无法管理分享链接", {
+      logWarn("share", "share.list.denied", "Current credentials cannot manage share links", {
         details: { message: result.message },
       });
     }
   } catch (error) {
-    // 列表拉不到不能让「生成」也连带失败：只提示，表单继续可用
+    // A failed list fetch must not break generation too: just notify; the form stays usable
     feedback.error(describeError(error, "share.listFailed"));
-    logWarn("share", "share.list.failed", "拉取分享链接失败");
+    logWarn("share", "share.list.failed", "Failed to fetch share links");
   } finally {
     loading.value = false;
   }
@@ -82,13 +83,13 @@ async function handleGenerate() {
       expiresAt: result.share?.expiresAt ?? null,
       link: result.link,
     };
-    logInfo("share", "share.create", `生成只读分享链接：${fresh.value.label}`, {
+    logInfo("share", "share.create", `Generated read-only share link: ${fresh.value.label}`, {
       details: { ttlMinutes: ttlHours.value * 60 },
     });
     await loadLinks();
   } catch (error) {
     feedback.error(describeError(error, "share.createFailed"));
-    logWarn("share", "share.create.failed", "生成只读分享链接失败");
+    logWarn("share", "share.create.failed", "Failed to generate read-only share link");
   } finally {
     generating.value = false;
   }
@@ -100,7 +101,7 @@ async function writeToClipboard(text) {
     return;
   }
 
-  // 非安全上下文（http + 局域网 IP）没有 clipboard API，退回到选中复制
+  // Non-secure contexts (http + LAN IP) have no clipboard API; fall back to select-and-copy
   const holder = document.createElement("textarea");
   holder.value = text;
   holder.setAttribute("readonly", "");
@@ -130,7 +131,7 @@ async function handleCopy() {
     copied.value = true;
     feedback.success(t("share.copied"));
   } catch {
-    // 不静默：复制失败时链接本身仍然可选中，提示用户手动复制
+    // Not silent: when copying fails the link is still selectable, so prompt the user to copy manually
     copied.value = false;
     feedback.error(t("share.copyFailed"));
   }
@@ -152,7 +153,7 @@ async function handleRevoke(item) {
 
   if (!result.ok) {
     feedback.error(result.message || t("share.revokeFailed"));
-    logWarn("share", "share.revoke.failed", `吊销分享链接失败：${name}`);
+    logWarn("share", "share.revoke.failed", `Failed to revoke share link: ${name}`);
     return;
   }
 
@@ -161,7 +162,7 @@ async function handleRevoke(item) {
   }
 
   feedback.success(t("share.revoked"));
-  logInfo("share", "share.revoke", `吊销分享链接：${name}`);
+  logInfo("share", "share.revoke", `Revoked share link: ${name}`);
   await loadLinks();
 }
 

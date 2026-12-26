@@ -101,7 +101,7 @@ export async function handleDeviceRoute(req, res, method, pathname, url) {
         videoEncoders,
         audioEncoders,
         warning: usedFallback
-          ? "无法读取设备真实编码器列表，已使用通用列表；停止投屏后刷新页面可重试。"
+          ? "Unable to read the device’s real encoder list; the generic list is in use. Stop the cast and refresh the page to retry."
           : undefined,
       });
     } catch (error) {

@@ -1,8 +1,8 @@
 <script setup>
 /**
- * 添加设备弹窗的「配对码」页（T-430 从 AddDeviceModal 抽出）。
- * 表单对象由父组件持有（提交逻辑也在父组件），这里只写字段并抛 submit/back；
- * 不替换 form 引用，避免父子各自持有一份输入状态。
+ * The "Pairing code" page of the Add Device dialog (extracted from AddDeviceModal in T-430).
+ * The form object is held by the parent (submit logic lives there too); this component only writes
+ * fields and emits submit/back, without replacing the form reference, so parent and child do not each hold an input state.
  */
 import { useI18n } from "vue-i18n";
 

@@ -4,13 +4,13 @@ import { fetchAccessRole } from "../utils/share-api.js";
 import { logInfo, logWarn } from "../utils/app-event-logger.js";
 
 /**
- * 全局访问角色（admin / viewer / unknown）。
+ * Global access role (admin / viewer / unknown).
  *
- * 为什么放在模块级单例而不是每个组件各自请求：
- * 角色是「整个控制台一次性的事实」——横幅、设备画廊、工作区工具栏、设置页
- * 都要读同一个值；每个组件各自 GET /api/access 既浪费又会出现瞬时不一致
- * （横幅已经显示只读、按钮还是可点的）。这里用一个 reactive 单例，启动时查一次，
- * 之后靠 refresh() 显式刷新即可。
+ * Why a module-level singleton instead of a request per component:
+ * The role is "a one-time fact for the whole console" — the banner, the device gallery, the workspace toolbar, and the settings page
+ * all read the same value; each component doing its own GET /api/access wastes requests and produces transient inconsistencies
+ * (the banner already shows read-only while buttons are still clickable). A reactive singleton is queried once at startup
+ * and refreshed explicitly via refresh() afterwards.
  */
 const state = reactive({
   role: "unknown",
@@ -23,7 +23,7 @@ export async function refreshAccessRole() {
     const access = await fetchAccessRole();
 
     if (state.role !== access.role) {
-      logInfo("auth", "access.role", `访问角色：${access.role}`);
+      logInfo("auth", "access.role", `Access role: ${access.role}`);
     }
 
     state.role = access.role;
@@ -31,11 +31,11 @@ export async function refreshAccessRole() {
 
     return { ...access };
   } catch (error) {
-    // 查不到角色不等于管理员：宁可保持 unknown（不显示只读横幅，但写操作会自己撞 401/403），
-    // 也不能把 viewer 误判成 admin。
+    // Failing to determine the role does not mean admin: better to stay unknown (no read-only banner, but write operations will hit 401/403 on their own),
+    // rather than misreading a viewer as admin.
     state.role = "unknown";
     state.readOnly = false;
-    logWarn("auth", "access.role.failed", "查询访问角色失败", {
+    logWarn("auth", "access.role.failed", "Failed to query the access role", {
       details: { error: error instanceof Error ? error.message : String(error ?? "") },
     });
 
@@ -46,9 +46,9 @@ export async function refreshAccessRole() {
 }
 
 /**
- * 把 authState 切成「已登录的 viewer 会话」。
- * 分享访问没有管理员会话，但控制台壳的判断条件只有 authenticated——
- * 这里集中一处改写，避免在 AppShell 里散落三行赋值。
+ * Flip authState into "a signed-in viewer session".
+ * Share access has no admin session, but the console shell only checks authenticated —
+ * so this rewrites it in one place instead of scattering three assignments through AppShell.
  */
 export function markViewerSession(authState) {
   if (!authState) {

@@ -49,9 +49,9 @@ const displayOptions = computed(() =>
 
 const newDisplaySelectOptions = computed(() => {
   const options = [
-    { label: "关闭（使用 display-id）", value: NEW_DISPLAY_OFF },
-    { label: "主屏尺寸与密度", value: NEW_DISPLAY_MAIN },
-    { label: "自定义分辨率 / DPI", value: NEW_DISPLAY_CUSTOM },
+    { label: "Off (use display-id)", value: NEW_DISPLAY_OFF },
+    { label: "Main screen size and density", value: NEW_DISPLAY_MAIN },
+    { label: "Custom resolution / DPI", value: NEW_DISPLAY_CUSTOM },
   ];
 
   for (const group of NEW_DISPLAY_PRESET_GROUPS) {
@@ -74,7 +74,7 @@ const imePolicyOptions = computed(() =>
 );
 
 const appSelectOptions = computed(() => [
-  { label: "不指定应用", value: "" },
+  { label: "No app", value: "" },
   ...props.apps.map((app) => ({
     label: `${app.label} — ${app.packageName ?? app.value}`,
     value: app.value,
@@ -83,9 +83,9 @@ const appSelectOptions = computed(() => [
 
 const displayIdHelp = computed(() => {
   if (newDisplayActive.value) {
-    return "已启用新建虚拟屏，与 --display-id 互斥，将忽略此项。";
+    return "A new virtual display is enabled; this is mutually exclusive with --display-id and will be ignored.";
   }
-  return "对应 --display-id，选择要镜像的物理显示屏。";
+  return "Maps to --display-id; choose the physical display to mirror.";
 });
 
 function onNewDisplaySelectChange(value) {
@@ -120,9 +120,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <NCollapseItem title="屏幕" name="screen">
+  <NCollapseItem title="Screen" name="screen">
     <NForm size="small" label-placement="left">
-      <MirrorSettingRow label="投屏屏幕" :help="displayIdHelp">
+      <MirrorSettingRow label="Cast display" :help="displayIdHelp">
         <MirrorSearchableSelect
           v-model:value="screen.displayId"
           :options="displayOptions"
@@ -131,8 +131,8 @@ onMounted(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="新建显示屏"
-        help="对应 --new-display：创建独立虚拟屏并镜像其内容；与 display-id 二选一。可选预设或自定义分辨率。"
+        label="New display"
+        help="Maps to --new-display: creates a standalone virtual display and mirrors its content; mutually exclusive with display-id. Pick a preset or a custom resolution."
       >
         <MirrorSearchableSelect
           :value="screen.newDisplaySelect ?? NEW_DISPLAY_OFF"
@@ -142,9 +142,9 @@ onMounted(() => {
       </MirrorSettingRow>
 
       <template v-if="showNewDisplayDetails">
-        <NDivider style="margin: 0.35rem 0">虚拟屏参数</NDivider>
+        <NDivider style="margin: 0.35rem 0">Virtual display options</NDivider>
 
-        <MirrorSettingRow label="分辨率" help="虚拟屏宽高（像素）；预设会自动填入。" nested>
+        <MirrorSettingRow label="Resolution" help="Virtual display width and height in pixels; presets fill these in automatically." nested>
           <div class="mirror-settings__resolution">
             <NInputNumber
               v-model:value="screen.newDisplayWidth"
@@ -164,7 +164,7 @@ onMounted(() => {
           </div>
         </MirrorSettingRow>
 
-        <MirrorSettingRow label="DPI" help="虚拟屏密度；取消「手动 DPI」时按分辨率自动建议。" nested>
+        <MirrorSettingRow label="DPI" help="Virtual display density; suggested automatically from the resolution when Manual DPI is off." nested>
           <NInputNumber
             v-model:value="screen.newDisplayDpi"
             :min="120"
@@ -177,8 +177,8 @@ onMounted(() => {
         </MirrorSettingRow>
 
         <MirrorSettingRow
-          label="手动设置 DPI"
-          help="开启后不再根据分辨率自动调整 DPI。"
+          label="Manual DPI"
+          help="When on, DPI is no longer adjusted automatically from the resolution."
           variant="checkbox"
           nested
         >
@@ -188,22 +188,22 @@ onMounted(() => {
         </MirrorSettingRow>
 
         <MirrorSettingRow
-          label="启动应用"
-          help="对应 --start-app：连接后在新建虚拟屏上启动该包名（非主屏）。展开后可在顶部搜索包名。"
+          label="Start app"
+          help="Maps to --start-app: after connecting, launches this package name on the new virtual display (not the main screen). Search for a package name at the top after expanding."
           nested
         >
           <MirrorSearchableSelect
             v-model:value="screen.newDisplayApp"
             :options="appSelectOptions"
-            placeholder="不指定应用"
-            search-placeholder="搜索应用名称或包名"
+            placeholder="No app"
+            search-placeholder="Search app name or package name"
           />
         </MirrorSettingRow>
       </template>
 
       <MirrorSettingRow
-        label="弹性虚拟屏"
-        help="对应 --flex-display：允许虚拟屏随窗口比例调整（需新建显示屏）。"
+        label="Flexible virtual display"
+        help="Maps to --flex-display: lets the virtual display resize with the window ratio (requires a new display)."
         variant="checkbox"
       >
         <template #control>
@@ -212,8 +212,8 @@ onMounted(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="关闭不销毁内容"
-        help="对应 --no-vd-destroy-content：关闭虚拟屏时保留其中内容。"
+        label="Keep content on close"
+        help="Maps to --no-vd-destroy-content: keeps the virtual display content when it is closed."
         variant="checkbox"
       >
         <template #control>
@@ -222,8 +222,8 @@ onMounted(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="无系统装饰"
-        help="对应 --no-vd-system-decorations：隐藏虚拟屏系统装饰（标题栏等）。"
+        label="No system decorations"
+        help="Maps to --no-vd-system-decorations: hides the virtual display system decorations (title bar, etc.)."
         variant="checkbox"
       >
         <template #control>
@@ -232,8 +232,8 @@ onMounted(() => {
       </MirrorSettingRow>
 
       <MirrorSettingRow
-        label="IME 策略"
-        help="对应 --display-ime-policy；local 为虚拟屏本地输入法（escrcpy 推荐）。"
+        label="IME policy"
+        help="Maps to --display-ime-policy; local is the virtual display's local input method (recommended by escrcpy)."
       >
         <MirrorSearchableSelect
           v-model:value="screen.displayImePolicy"

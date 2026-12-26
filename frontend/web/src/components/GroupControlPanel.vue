@@ -44,7 +44,7 @@ const { t } = useI18n();
 const showPicker = ref(false);
 const appBusy = ref(false);
 
-// 网格/勾选状态机在 composable 里（T-430 拆分），实例仍属于本组件
+// The grid/selection state machine lives in the composable (split in T-430); the instance still belongs to this component
 const devicesRef = toRef(props, "devices");
 const {
   gridSerials,
@@ -130,7 +130,7 @@ function handleConfirmPicker(serials) {
   showPicker.value = false;
 }
 
-// 没有勾选任何设备时批量模式无法进行；主控设备被取消勾选也要退出批量模式
+// Batch mode cannot run with no devices selected; deselecting the controller device also exits batch mode
 watch(activeSerials, (serials) => {
   if (!serials.length) {
     stopBatchMode();

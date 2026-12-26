@@ -1,7 +1,7 @@
 <script setup>
 /**
- * 苹果接入向导的「环境准备」卡片（T-433 从 AddDeviceApplePanel 抽出）。
- * 只做四项检查项的渲染；prepareInfo 由 useAppleWdaPipeline 拉取，避免子组件重复请求。
+ * The "Environment preparation" card of the Apple onboarding wizard (extracted from AddDeviceApplePanel in T-433).
+ * It only renders the four check items; prepareInfo is fetched by useAppleWdaPipeline to avoid duplicate requests from children.
  */
 import { Icon } from "@iconify/vue";
 import { useI18n } from "vue-i18n";

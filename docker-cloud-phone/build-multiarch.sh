@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
-# 构建并推送 linux/amd64 + linux/arm64 镜像（需 docker buildx 与 Docker Hub 登录）
-# 镜像 tag 默认使用 frontend/web/package.json 中的 version（与项目版本一致）
-# 用法:
+# Build and push linux/amd64 + linux/arm64 images (requires docker buildx and a Docker Hub login)
+# Image tags default to the version in frontend/web/package.json (kept in sync with the project version)
+# Usage:
 #   cd docker-cloud-phone && chmod +x build-multiarch.sh
 #   docker login
 #   ./build-multiarch.sh
-#   IMAGE_TAG=0.13.1 ./build-multiarch.sh   # 覆盖默认版本 tag
+#   IMAGE_TAG=0.13.1 ./build-multiarch.sh   # override the default version tag
 #   DOCKER_PLATFORMS=linux/amd64,linux/arm64 ./build-multiarch.sh
 set -e
 

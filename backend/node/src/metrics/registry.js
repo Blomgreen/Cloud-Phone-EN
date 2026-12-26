@@ -1,26 +1,26 @@
 /**
- * 极简 Prometheus 指标原语（文本格式 0.0.4）。
+ * Minimal Prometheus metric primitives (text format 0.0.4).
  *
- * 为什么不用 prom-client：后端依赖本来就少，为五个指标引一条依赖链不划算；
- * 更要紧的是本项目真正的风险是「标签基数失控」——设备序列号、sessionKey 都是
- * 高基数值，一旦被当成标签写进来，进程内存会随请求数单调增长。自己实现才能在
- * 写死的序列上限内丢弃超量序列，并把丢弃数暴露出来。
+ * Why not prom-client: the backend already keeps dependencies few, and pulling a dependency chain in for five metrics is not worth it.
+ * More importantly, the real risk here is "runaway label cardinality" — device serials and sessionKeys are high-cardinality values,
+ * and once written in as labels, process memory grows monotonically with the request count. A hand-rolled implementation can drop
+ * excess series within a hard per-metric cap and expose the drop count.
  */
 
-/** 单个指标最多保留的标签组合数；超出后丢弃新序列并计数。 */
+/** Maximum label combinations kept per metric; new series beyond this are dropped and counted. */
 const MAX_SERIES_PER_METRIC = 500;
 
 /** @type {Array<{name: string, help: string, type: string, render: () => string[]}>} */
 const definitions = [];
 
-/** @type {Map<string, number>} 被丢弃的样本数，按指标名。 */
+/** @type {Map<string, number>} Dropped sample counts, by metric name. */
 const droppedByMetric = new Map();
 
 function escapeLabelValue(value) {
   return String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
 }
 
-/** 标签按名字排序后渲染成 `a="1",b="2"`，同时当作序列的稳定 key。 */
+/** Labels are sorted by name and rendered as `a="1",b="2"`, doubling as the series' stable key. */
 function renderLabelSet(labels) {
   const entries = Object.entries(labels ?? {});
 
@@ -49,7 +49,7 @@ function countDropped(metricName) {
   droppedByMetric.set(metricName, (droppedByMetric.get(metricName) ?? 0) + 1);
 }
 
-/** 一条指标下的序列集合：负责基数上限与丢弃计数。 */
+/** The series set under one metric: enforces the cardinality cap and counts drops. */
 function createSeriesMap(metricName) {
   const entries = new Map();
 
@@ -80,7 +80,7 @@ function register(definition) {
 }
 
 /**
- * 计数器：只增不减，进程重启归零（Prometheus 的 rate() 会处理重置）。
+ * Counter: only ever increases, reset to zero on process restart (Prometheus rate() handles resets).
  * @param {string} name
  * @param {string} help
  */
@@ -113,7 +113,7 @@ export function defineCounter(name, help) {
 }
 
 /**
- * Gauge：可增可减的瞬时值（WS 连接数、进行中的会话数）。
+ * Gauge: an instantaneous value that can go up and down (WS connections, in-flight sessions).
  * @param {string} name
  * @param {string} help
  */
@@ -136,7 +136,7 @@ export function defineGauge(name, help) {
   const write = (labels, delta) => {
     const series = seriesMap.get(labels);
     if (series) {
-      // 计数型 gauge 不能变负：泄漏一次减号会让面板长期显示负连接数
+      // Counting gauges must not go negative: one leaked decrement would make dashboards show negative connection counts for a long time
       series.value = Math.max(0, (series.value ?? 0) + delta);
     }
   };
@@ -162,10 +162,10 @@ export function defineGauge(name, help) {
 }
 
 /**
- * 直方图（固定 bucket）：记录 count/sum 与每个 bucket 的累计数。
+ * Histogram (fixed buckets): records count/sum and the cumulative count per bucket.
  * @param {string} name
  * @param {string} help
- * @param {number[]} buckets 秒为单位的 bucket 上界
+ * @param {number[]} buckets Bucket upper bounds in seconds
  */
 export function defineHistogram(name, help, buckets) {
   const seriesMap = createSeriesMap(name);
@@ -226,8 +226,8 @@ export function defineHistogram(name, help, buckets) {
 }
 
 /**
- * 采集时求值的 gauge：投屏会话数这类量本来就有权威状态源（session store），
- * 手工 inc/dec 维护迟早会和真实状态漂移，所以每次抓取时现算。
+ * Gauge evaluated at scrape time: quantities like cast session count already have an authoritative source (the session store);
+ * hand-maintained inc/dec would eventually drift from reality, so the value is computed fresh on every scrape.
  * @param {string} name
  * @param {string} help
  * @param {() => number} collect
@@ -246,7 +246,7 @@ export function defineCollectedGauge(name, help, collect) {
   return { name };
 }
 
-/** 渲染成 Prometheus 文本格式；没有样本的指标只输出 HELP/TYPE。 */
+/** Render as Prometheus text format; metrics without samples output only HELP/TYPE. */
 export function renderMetrics() {
   const lines = [];
 
@@ -259,7 +259,7 @@ export function renderMetrics() {
   const dropped = [...droppedByMetric.entries()].filter(([, count]) => count > 0);
 
   if (dropped.length > 0) {
-    lines.push("# HELP cloud_phone_metrics_dropped_series_total 超出单指标序列上限而被丢弃的样本数");
+    lines.push("# HELP cloud_phone_metrics_dropped_series_total Samples dropped for exceeding the per-metric series limit");
     lines.push("# TYPE cloud_phone_metrics_dropped_series_total counter");
     for (const [metricName, count] of dropped) {
       lines.push(

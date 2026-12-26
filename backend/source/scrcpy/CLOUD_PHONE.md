@@ -1,135 +1,135 @@
-# Cloud Phone scrcpy 集成
+# Cloud Phone scrcpy integration
 
-源码自 `projects/scrcpy` 同步到 `backend/source/scrcpy`，并增加 Cloud Phone 调用入口。
+Source is synced from `projects/scrcpy` into `backend/source/scrcpy`, with Cloud Phone call entry points added.
 
-## 网络投屏原理
+## How network casting works
 
-### 官方 scrcpy
+### Official scrcpy
 
-1. 主机通过 ADB 将 `scrcpy-server.jar` 推到设备 `/data/local/tmp/`
-2. 在设备上启动 Java 服务，采集屏幕/摄像头并 H.264/H.265 编码
-3. 通过 `adb reverse` 或 `adb forward` 建立 **视频套接字** 与 **控制套接字**
-4. 桌面客户端 (C/SDL) 接收码流解码显示，键盘鼠标事件经控制通道注入
+1. The host pushes `scrcpy-server.jar` to the device's `/data/local/tmp/` over ADB
+2. A Java service starts on the device, captures screen/camera and encodes H.264/H.265
+3. `adb reverse` or `adb forward` establishes a **video socket** and a **control socket**
+4. The desktop client (C/SDL) receives the stream, decodes and displays it; keyboard/mouse events are injected over the control channel
 
-### ws-scrcpy（协议参考，不修改 `projects/ws-scrcpy`）
+### ws-scrcpy (protocol reference; `projects/ws-scrcpy` is not modified)
 
-1. 浏览器/Node 使用 **`scrcpy_initial` / `scrcpy_message` 魔数** 与 Annex-B H.264（见 `frontend/web` 与 `backend/node/.../ws-scrcpy-protocol.js`）
-2. 设备端需在 server 内嵌 **WebSocket 服务**（NetrisTV fork 实现），或通过 Node 把官方 **framed TCP** 转成 ws-scrcpy 协议
+1. Browser/Node use the **`scrcpy_initial` / `scrcpy_message` magic numbers** with Annex-B H.264 (see `frontend/web` and `backend/node/.../ws-scrcpy-protocol.js`)
+2. On the device side the server must embed a **WebSocket service** (NetrisTV fork implementation), or a Node layer must convert the official **framed TCP** into the ws-scrcpy protocol
 
-### NetrisTV fork（`projects/scrcpy-ws-scrcpy`，对照用，非最终产物）
+### NetrisTV fork (`projects/scrcpy-ws-scrcpy`, for comparison only, not the final product)
 
-基于 **scrcpy 1.19**（`versionName 1.19-ws7`），与仓库内 **官方 4.0**（`backend/source/scrcpy`）架构不同，仅作 diff 参考：
+Based on **scrcpy 1.19** (`versionName 1.19-ws7`); its architecture differs from the in-repo **official 4.0** (`backend/source/scrcpy`), so it serves only as a diff reference:
 
-| 类别 | fork 新增/改动 | 官方 4.0 |
+| Category | Fork additions/changes | Official 4.0 |
 |------|----------------|----------|
-| 入口 | `Server` 第二参数 `web` → `WSServer` | `Options.parse` 全 `key=value`，`scrcpy(options)` |
-| 传输 | `WSServer` + `WebSocketConnection`（端口默认 **8886**） | `DesktopConnection` + `LocalSocket` / `tunnel_forward` |
-| 编码输出 | `ScreenEncoder` → `Connection.send`（可选 12 字节 PTS 头） | `SurfaceEncoder` + `Streamer`（12 字节 packet flags） |
-| 控制 | `TYPE_CHANGE_STREAM_PARAMETERS`(101)、`TYPE_PUSH_FILE`(102)、`VideoSettings` | 更多官方类型（UHID、相机等），**无** 101/102 |
-| 依赖 | `Java-WebSocket`、slf4j | 无第三方网络库 |
-| 包结构 | 扁平 `com.genymobile.scrcpy.*`（约 42 个类） | 子包 `device/` `video/` `control/` 等（约 89 个类） |
+| Entry | `Server` second argument `web` → `WSServer` | `Options.parse` with all `key=value`, `scrcpy(options)` |
+| Transport | `WSServer` + `WebSocketConnection` (port default **8886**) | `DesktopConnection` + `LocalSocket` / `tunnel_forward` |
+| Encoded output | `ScreenEncoder` → `Connection.send` (optional 12-byte PTS header) | `SurfaceEncoder` + `Streamer` (12-byte packet flags) |
+| Control | `TYPE_CHANGE_STREAM_PARAMETERS`(101), `TYPE_PUSH_FILE`(102), `VideoSettings` | More official types (UHID, camera, etc.), **no** 101/102 |
+| Dependencies | `Java-WebSocket`, slf4j | No third-party network libraries |
+| Package layout | Flat `com.genymobile.scrcpy.*` (~42 classes) | Sub-packages `device/` `video/` `control/` etc. (~89 classes) |
 
-**Cloud-Phone 目标**：在 **`backend/source/scrcpy`（官方 4.0）** 上移植 WebSocket 能力与 ws-scrcpy 线协议，本地编译 `scrcpy-server`（版本号与官方桌面客户端一致：`5.0.1`），避免 `scrcpy.exe` 直连时报版本不匹配。**不要**长期依赖预编译的 `1.19-ws7` jar。
+**Cloud-Phone goal**: port the WebSocket capability and the ws-scrcpy wire protocol onto **`backend/source/scrcpy` (official 4.0)** and compile `scrcpy-server` locally (version aligned with the official desktop client: `5.0.1`), avoiding version-mismatch errors when connecting directly with `scrcpy.exe`. **Do not** rely long-term on the prebuilt `1.19-ws7` jar.
 
-**当前运行时**：`SCRCPY_SERVER_VERSION=5.0.1`（设备端 server 源码已同步到上游 v5.0.1，见下节「与上游同步」）；`SCRCPY_WEB_CAST_MODE=true` 时 Node 走 `web DEBUG 8886` 与 `/cast/ws` 代理。启动前会 `pkill -f com.genymobile.scrcpy.Server` 清理残留进程，避免 `8886` 端口占用。
+**Current runtime**: `SCRCPY_SERVER_VERSION=5.0.1` (the device-side server source is synced to upstream v5.0.1, see "Syncing with upstream" below); when `SCRCPY_WEB_CAST_MODE=true`, Node uses `web DEBUG 8886` with the `/cast/ws` proxy. Before startup it runs `pkill -f com.genymobile.scrcpy.Server` to clean up leftover processes and free port `8886`.
 
-## Cloud Phone 扩展参数
+## Cloud Phone extension parameters
 
-| 参数 | 说明 |
+| Parameter | Description |
 |------|------|
-| `--cloud-phone-config=<file>` | 合并键值配置（`key=value` 或布尔 `flag` 每行） |
-| `--cloud-phone-capabilities` | 输出能力 JSON（可读 `CLOUD_PHONE_SCRCPY_CAPABILITIES` 文件） |
-| 环境变量 `CLOUD_PHONE_SCRCPY_CONFIG` | 默认配置文件路径 |
+| `--cloud-phone-config=<file>` | Merges a key-value config (`key=value` or boolean `flag`, one per line) |
+| `--cloud-phone-capabilities` | Prints the capabilities JSON (can read a `CLOUD_PHONE_SCRCPY_CAPABILITIES` file) |
+| Environment variable `CLOUD_PHONE_SCRCPY_CONFIG` | Default config file path |
 
-## 构建（Windows / Linux / macOS）
+## Building (Windows / Linux / macOS)
 
-### Web 投屏必需：魔改 scrcpy-server
+### Required for web casting: the modified scrcpy-server
 
-`scrcpy-server` 是 Android 端 APK，**与宿主操作系统无关**，但需用本仓库 Gradle 编译（含 WebSocket / ws-scrcpy 线协议），**不要用**官方 release 里的 `scrcpy-server-v4.0` 代替。
+`scrcpy-server` is an Android-side APK, **independent of the host operating system**, but it must be compiled with this repo's Gradle (it includes the WebSocket / ws-scrcpy wire protocol); **do not** substitute the official release's `scrcpy-server-v4.0`.
 
 ```bash
-# 在仓库根目录（当前系统需 JDK 17+、Android SDK）
+# From the repo root (the current system needs JDK 17+ and the Android SDK)
 node tools/build-scrcpy-server.mjs
 
-# 一次写入 windows / linux / macos 三个目录（便于跨平台部署仓库）
+# Write all three platform directories at once (windows / linux / macos, for cross-platform repo deployment)
 node tools/build-scrcpy-server.mjs --all-platforms
 ```
 
-产物：`backend/bin/scrcpy/<platform>/scrcpy-server`（三份内容相同，均为魔改 APK）。
+Artifacts: `backend/bin/scrcpy/<platform>/scrcpy-server` (the three copies are identical; all are the modified APK).
 
-| 系统 | JDK / SDK 提示 |
+| System | JDK / SDK notes |
 |------|----------------|
-| **Linux** | `openjdk-17-jdk`、`android-sdk`；可设 `JAVA_HOME`、`ANDROID_HOME` |
-| **macOS** | Android Studio 自带 JBR，或 Temurin 17；SDK 通常在 `~/Library/Android/sdk` |
-| **Windows** | `Program Files\Java\jdk-*` 或 Android Studio `jbr`；可设 `CLOUD_PHONE_JAVA_HOME` |
+| **Linux** | `openjdk-17-jdk`, `android-sdk`; `JAVA_HOME` and `ANDROID_HOME` can be set |
+| **macOS** | Android Studio ships JBR, or use Temurin 17; the SDK is usually at `~/Library/Android/sdk` |
+| **Windows** | `Program Files\Java\jdk-*` or Android Studio `jbr`; `CLOUD_PHONE_JAVA_HOME` can be set |
 
-### 可选：本机 scrcpy 桌面客户端
+### Optional: local scrcpy desktop client
 
-需 Meson + Ninja。脚本会用**已编译的魔改 server** 作为 `-Dprebuilt_server`，不再走官方 `install_release.sh`（避免 sudo 安装且避免官方未魔改 server）。
+Requires Meson + Ninja. The script uses the **already-compiled modified server** as `-Dprebuilt_server`, skipping the official `install_release.sh` (avoids a sudo install and avoids the unmodified official server).
 
 ```bash
-# 编译本机平台的 scrcpy + 同步魔改 server 到对应 bin 目录
+# Build the scrcpy desktop client for this platform + sync the modified server into the matching bin directory
 node tools/build-scrcpy.mjs
 
-# 仅编译魔改 server（无 meson 时自动走此路径）
+# Build only the modified server (this path is taken automatically when meson is missing)
 node tools/build-scrcpy.mjs --server-only
 ```
 
-产物：`backend/bin/scrcpy/<platform>/scrcpy[.exe]` 与 `scrcpy-server`。
+Artifacts: `backend/bin/scrcpy/<platform>/scrcpy[.exe]` and `scrcpy-server`.
 
-**注意**：`node tools/build-scrcpy.mjs --download` 仅下载官方预编译包，**server 无魔改**，不适合 Cloud Phone Web 投屏。
+**Note**: `node tools/build-scrcpy.mjs --download` only downloads the official prebuilt package — its **server is unmodified**, so it is not suitable for Cloud Phone web casting.
 
-依赖详见官方 `doc/linux.md` / `doc/macos.md` / `doc/windows.md`。
+See the official `doc/linux.md` / `doc/macos.md` / `doc/windows.md` for dependencies.
 
-## 后端 API（前端暂未对接）
+## Backend API (not yet wired to the frontend)
 
-- `GET /api/scrcpy/capabilities` — 能力清单
-- `GET /api/scrcpy/sessions` — 会话列表
-- `POST /api/scrcpy/sessions` — 启动（body 为选项对象，如 `{ "serial": "xxx", "maxSize": 1024, "noAudio": true }`）
-- `GET /api/scrcpy/sessions/:id` — 查询
-- `DELETE /api/scrcpy/sessions/:id` — 停止
+- `GET /api/scrcpy/capabilities` — capabilities list
+- `GET /api/scrcpy/sessions` — session list
+- `POST /api/scrcpy/sessions` — start (body is an options object, e.g. `{ "serial": "xxx", "maxSize": 1024, "noAudio": true }`)
+- `GET /api/scrcpy/sessions/:id` — query
+- `DELETE /api/scrcpy/sessions/:id` — stop
 
-## 同步上游源码
+## Syncing upstream source
 
-上游对照仓库：`projects/scrcpy`（官方 tag **v4.0**，与 `master` 一致）。
+Upstream reference repo: `projects/scrcpy` (official tag **v4.0**, matches `master`).
 
 ```bash
-# 1. 更新上游（首次 clone）
+# 1. Update upstream (first clone)
 git clone --depth 1 --branch v4.0 https://github.com/Genymobile/scrcpy projects/scrcpy
 cd projects/scrcpy && git pull origin master
 
-# 2. 比对（不含 Cloud Phone 魔改层）
+# 2. Compare (excluding the Cloud Phone modification layer)
 node tools/compare-scrcpy-upstream.mjs
 
-# 3. 同步官方基线到 backend/source/scrcpy（保留 ws/、cloud_phone/、Options/Controller 等魔改）
+# 3. Sync the official baseline into backend/source/scrcpy (keeping the ws/, cloud_phone/, Options/Controller modifications)
 node tools/sync-scrcpy-from-upstream.mjs
-# 兼容旧命令：
+# Legacy command, still supported:
 node tools/sync-scrcpy-source.mjs
 
-# 4. 重编魔改 server
+# 4. Rebuild the modified server
 node tools/build-scrcpy-server.mjs --all-platforms
 ```
 
-保留清单见 `tools/scrcpy-upstream-manifest.js`（WebSocket、`list_all_apps`、Controller 拆分等不会被子覆盖）。
+The keep-list lives in `tools/scrcpy-upstream-manifest.js` (WebSocket, `list_all_apps`, the Controller split, etc. are not overwritten by syncs).
 
-## 与上游同步（v5.0.1）
+## Syncing with upstream (v5.0.1)
 
-设备端 server 源码基线由 4.0 升到 **v5.0.1**（2026-10-08），保留本仓库全部 WebSocket / ws-scrcpy 线协议改造。同步进来的上游能力：
+The device-side server source baseline was raised from 4.0 to **v5.0.1** (2026-10-08), keeping all of this repo's WebSocket / ws-scrcpy wire-protocol changes. Upstream capabilities brought in by the sync:
 
-| 来源版本 | 能力 | 落地文件 |
+| Source version | Capability | Files touched |
 |---|---|---|
-| 4.1 | VP8 / VP9 视频编码器 | `video/VideoCodec.java`（新增 `VP8(0x00767038)`、`VP9(0x00767039)`） |
-| 4.1 | 编码器尺寸约束改为「先失败再收紧」，新增 `--ignore-video-encoder-constraints` | `video/VideoConstraints.java`、`video/SurfaceEncoder.java`、`model/Size.java`、`util/BinarySearch.java`、`Options.java`、`OptionsParsing.java` |
-| 4.1 | 推文件后触发 MediaStore 扫描（控制消息 22） | `control/ControlMessage.java`、`control/ControlMessageReader.java`、`control/ControllerMessageHandler.java`（`TYPE_SCAN_FILE`）、`device/Device.java`（`sendBroadcast`） |
-| 4.1 | 摄像头目标尺寸自适应、停止时避免 `camera capture failed` 噪声 | `video/CameraCapture.java` |
-| 5.0 | 播放音频采集覆盖所有 usage | `audio/AudioPlaybackCapture.java` |
-| 5.0 | 新显示器 resize 时用 `constrain(..., false)` 并固定 dpi | `video/NewDisplayCapture.java` |
+| 4.1 | VP8 / VP9 video encoders | `video/VideoCodec.java` (adds `VP8(0x00767038)`, `VP9(0x00767039)`) |
+| 4.1 | Encoder size constraints changed to "fail first, then tighten"; adds `--ignore-video-encoder-constraints` | `video/VideoConstraints.java`, `video/SurfaceEncoder.java`, `model/Size.java`, `util/BinarySearch.java`, `Options.java`, `OptionsParsing.java` |
+| 4.1 | MediaStore scan triggered after file push (control message 22) | `control/ControlMessage.java`, `control/ControlMessageReader.java`, `control/ControllerMessageHandler.java` (`TYPE_SCAN_FILE`), `device/Device.java` (`sendBroadcast`) |
+| 4.1 | Camera target size auto-adapts; avoids `camera capture failed` noise on stop | `video/CameraCapture.java` |
+| 5.0 | Audio playback capture covers all usages | `audio/AudioPlaybackCapture.java` |
+| 5.0 | New-display resize uses `constrain(..., false)` and pins dpi | `video/NewDisplayCapture.java` |
 
-未同步的部分：`app/`（桌面 C/SDL 客户端）与 `doc/` 仍是 4.0 源码 —— 本仓库只构建设备端 `scrcpy-server`，桌面客户端从不编译，故未移植其 5.0 硬解代码（`--hwdec`）。若以后要构建桌面客户端，需整目录同步并重做 `app/src/cloud_phone` 的接缝。
+Not synced: `app/` (the desktop C/SDL client) and `doc/` remain at 4.0 source — this repo only builds the device-side `scrcpy-server`; the desktop client is never compiled, so its 5.0 hardware-decode code (`--hwdec`) was not ported. If the desktop client is ever built, the whole directory must be synced and the `app/src/cloud_phone` seams redone.
 
-保留的本仓库改造（升级后逐项复核，行为不变）：
+This repo's modifications kept (reviewed item by item after the upgrade; behavior unchanged):
 
-- `ws/`（10 个类）：WebSocket 服务、`scrcpy_initial` 握手、type-101 流参数、Annex-B 组帧、PCM 音频通道
-- `video/VideoSink.java`：把 `Streamer` 抽象成接口，WebSocket 与 TCP 两种出口
-- `SurfaceEncoder`：`INFO_OUTPUT_FORMAT_CHANGED` 时用 MediaFormat 的 csd-0/csd-1 拼完整 SPS+PPS；`applyStreamTuning()` 不做采集重建；虚拟屏被拒时不再重试降分辨率
-- `Controller.resetVideo()`：客户端要关键帧改 `requestSyncFrame()`，不重建采集（Waydroid 重建后只出 CSD 的老问题）
+- `ws/` (10 classes): the WebSocket service, the `scrcpy_initial` handshake, type-101 stream parameters, Annex-B framing, the PCM audio channel
+- `video/VideoSink.java`: abstracts `Streamer` into an interface with WebSocket and TCP egress
+- `SurfaceEncoder`: on `INFO_OUTPUT_FORMAT_CHANGED` assembles a full SPS+PPS from MediaFormat csd-0/csd-1; `applyStreamTuning()` does not rebuild capture; when a virtual display is rejected it no longer retries at a lower resolution
+- `Controller.resetVideo()`: client keyframe requests go through `requestSyncFrame()` instead of rebuilding capture (the old Waydroid issue where a rebuild emitted only CSD)

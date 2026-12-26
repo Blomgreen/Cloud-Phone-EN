@@ -37,24 +37,24 @@ export async function startHarmonyCast(serial, options = {}) {
   };
 
   setHarmonyCastSession(serial, session);
-  appendHarmonyStartupLog(session, "后端：开始鸿蒙 cast/start");
+  appendHarmonyStartupLog(session, "backend: starting HarmonyOS cast/start");
   logHarmonyCastInfo(serial, "cast.start", { localPort, castOptions });
 
   try {
     const hdcTargets = await listHdcTargets();
 
     if (!hdcTargets.includes(serial)) {
-      throw new Error(`设备 ${serial} 不在 HDC 目标列表中，请确认鸿蒙设备已连接。`);
+      throw new Error(`Device ${serial} is not in the HDC target list; make sure the HarmonyOS device is connected.`);
     }
 
     await runWithHdcLock(async () => {
-      appendHarmonyStartupLog(session, "hdc：推送 uitest agent");
+      appendHarmonyStartupLog(session, "hdc: pushing the uitest agent");
       await setupHarmonyUitestAgent(serial);
       session.localPort = await forwardHarmonyUitestPort(serial, localPort);
-      appendHarmonyStartupLog(session, `hdc：fport 完成 (local:${session.localPort})`);
+      appendHarmonyStartupLog(session, `hdc: fport ready (local:${session.localPort})`);
     }, { lockKey: serial });
 
-    appendHarmonyStartupLog(session, "后端：cast/start 完成，等待 WebSocket 连接");
+    appendHarmonyStartupLog(session, "backend: cast/start complete, waiting for WebSocket connection");
 
     const displaySize = await readHarmonyDisplaySize(serial);
     session.displaySize = displaySize;

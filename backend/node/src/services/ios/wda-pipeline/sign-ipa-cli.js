@@ -25,7 +25,7 @@ async function main() {
 
   if (!inputPath || !outputPath || !p12Path || !mobileprovisionPath || !bundleId) {
     console.error(
-      "用法: node sign-ipa-cli.js --input in.ipa --output out.ipa --p12 dev.p12 --password pass --mobileprovision dev.mobileprovision --bundle-id com.example.app",
+      "Usage: node sign-ipa-cli.js --input in.ipa --output out.ipa --p12 dev.p12 --password pass --mobileprovision dev.mobileprovision --bundle-id com.example.app",
     );
     process.exit(2);
   }

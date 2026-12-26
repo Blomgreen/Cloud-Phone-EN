@@ -73,7 +73,7 @@ const activeSectionHelp = computed(() => t(`settings.sections.${activeSection.va
           @save="emit('save')"
         />
       </NTabPane>
-      <!-- 分享链接管理需要管理员会话（viewer 调 /api/share 会 403），只对管理员显示 -->
+      <!-- Share link management requires an admin session (a viewer calling /api/share gets 403); shown to admins only -->
       <NTabPane v-if="!readOnly" name="share" :tab="t('settings.nav.share')">
         <SettingsShareSection />
       </NTabPane>

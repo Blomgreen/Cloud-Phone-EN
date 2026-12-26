@@ -3,16 +3,16 @@ export function createListDirectoryError(error, devicePath) {
   const normalized = detail.trim();
 
   if (/permission denied|eacces|not permitted|access denied|权限/i.test(normalized)) {
-    return new Error("权限不足，无法访问此目录");
+    return new Error("Insufficient permissions to access this directory");
   }
 
   if (/no such file|not found|no such file or directory/i.test(normalized)) {
-    return new Error("目录不存在");
+    return new Error("Directory does not exist");
   }
 
   if (normalized) {
     return new Error(normalized);
   }
 
-  return new Error(`无法读取目录：${devicePath}`);
+  return new Error(`Unable to read directory: ${devicePath}`);
 }

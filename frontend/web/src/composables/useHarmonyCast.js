@@ -41,7 +41,7 @@ function openHarmonyCastWebSocketOnce(serial) {
 
     const timer = window.setTimeout(() => {
       ws.close();
-      finish(() => reject(new Error("鸿蒙投屏 WebSocket 连接超时。")));
+      finish(() => reject(new Error("HarmonyOS cast WebSocket connection timed out.")));
     }, 15_000);
 
     ws.onopen = () => {
@@ -51,7 +51,7 @@ function openHarmonyCastWebSocketOnce(serial) {
     };
 
     ws.onerror = () => {
-      finish(() => reject(new Error("鸿蒙投屏 WebSocket 连接失败。")));
+      finish(() => reject(new Error("HarmonyOS cast WebSocket connection failed.")));
     };
 
     ws.onclose = (event) => {
@@ -60,17 +60,17 @@ function openHarmonyCastWebSocketOnce(serial) {
       }
 
       if (event.code === 1008 || event.code === 1002) {
-        finish(() => reject(new Error("鸿蒙投屏 WebSocket 被拒绝，请先登录后再试。")));
+        finish(() => reject(new Error("HarmonyOS cast WebSocket was rejected; sign in first and try again.")));
         return;
       }
 
-      finish(() => reject(new Error("鸿蒙投屏 WebSocket 连接已关闭。")));
+      finish(() => reject(new Error("HarmonyOS cast WebSocket connection closed.")));
     };
   });
 }
 
 async function openHarmonyCastWebSocket(serial) {
-  let lastError = new Error("鸿蒙投屏 WebSocket 连接失败。");
+  let lastError = new Error("HarmonyOS cast WebSocket connection failed.");
 
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
@@ -85,7 +85,7 @@ async function openHarmonyCastWebSocket(serial) {
   }
 
   throw new Error(
-    `${lastError.message} 请从当前页面地址（${window.location.origin}）访问并保持登录；Docker 部署需 v0.13.9+ 前端镜像（含 WebSocket 代理）。`,
+    `${lastError.message} Access from the current page origin (${window.location.origin}) and stay signed in; Docker deployments require a v0.13.9+ frontend image (with the WebSocket proxy).`,
   );
 }
 
@@ -110,7 +110,7 @@ export function useHarmonyCast(serialRef, canvasRef, castOptionsRef, rotatorRef,
   const getDevice = castHooks.getDevice ?? (() => null);
   const status = ref("idle");
   const errorMessage = ref("");
-  const startupLogText = ref("等待连接日志…");
+  const startupLogText = ref("Waiting for connection logs…");
   const showStartupLogs = ref(false);
   const screenSize = ref({ width: 0, height: 0 });
   const sessionMeta = ref(null);
@@ -312,11 +312,11 @@ export function useHarmonyCast(serialRef, canvasRef, castOptionsRef, rotatorRef,
     const serial = unref(serialRef);
 
     if (!serial) {
-      throw new Error("设备序列号无效，无法开始投屏。");
+      throw new Error("Invalid device serial; cannot start casting.");
     }
 
     if (!payload?.success) {
-      throw new Error("投屏会话无效。");
+      throw new Error("Invalid cast session.");
     }
 
     errorMessage.value = "";
@@ -327,32 +327,32 @@ export function useHarmonyCast(serialRef, canvasRef, castOptionsRef, rotatorRef,
     showStartupLogs.value = true;
     backendSessionActive = true;
     sessionMeta.value = payload;
-    appendStartupLog("鸿蒙投屏：准备连接…");
+    appendStartupLog("HarmonyOS cast: preparing to connect…");
     ingestStartupLogs(payload?.startupLogs ?? []);
     logPollConsumed = Array.isArray(payload?.startupLogs) ? payload.startupLogs.length : 0;
     startLogPolling(serial);
     deviceDisplaySize = resolveHarmonyNativeDisplaySize(getDevice() ?? {}, payload);
     if (deviceDisplaySize) {
-      appendStartupLog(`鸿蒙投屏：设备分辨率 ${deviceDisplaySize.width} × ${deviceDisplaySize.height}`);
+      appendStartupLog(`HarmonyOS cast: device resolution ${deviceDisplaySize.width} × ${deviceDisplaySize.height}`);
     }
-    appendStartupLog("鸿蒙投屏：cast/start 完成，连接 WebSocket…");
+    appendStartupLog("HarmonyOS cast: cast/start complete, connecting WebSocket…");
 
     const canvas = await resolveCastCanvas(canvasRef, viewportRef);
 
     if (!canvas) {
-      throw new Error("投屏画布未就绪。");
+      throw new Error("Cast canvas not ready.");
     }
 
     try {
       const nextPlayer = new HarmonyJpegPlayer(canvas);
       player.value = nextPlayer;
       socket = await openHarmonyCastWebSocket(serial);
-      appendStartupLog("鸿蒙投屏：WebSocket 已连接，等待首帧…");
+      appendStartupLog("HarmonyOS cast: WebSocket connected, waiting for the first frame…");
 
       socket.onclose = () => {
         if (status.value === "streaming" || status.value === "starting") {
           status.value = "error";
-          errorMessage.value = "鸿蒙投屏连接已断开。";
+          errorMessage.value = "HarmonyOS cast connection lost.";
         }
       };
 
@@ -371,7 +371,7 @@ export function useHarmonyCast(serialRef, canvasRef, castOptionsRef, rotatorRef,
           if (status.value !== "streaming") {
             status.value = "streaming";
             hideStartupLogs();
-            appendStartupLog("鸿蒙投屏：首帧已渲染。");
+            appendStartupLog("HarmonyOS cast: first frame rendered.");
           }
         } catch (error) {
           status.value = "error";
@@ -385,7 +385,7 @@ export function useHarmonyCast(serialRef, canvasRef, castOptionsRef, rotatorRef,
     } catch (error) {
       status.value = "error";
       errorMessage.value = error instanceof Error ? error.message : "Harmony cast failed.";
-      appendStartupLog(`鸿蒙投屏失败：${errorMessage.value}`);
+      appendStartupLog(`HarmonyOS cast failed: ${errorMessage.value}`);
       throw error;
     }
   }

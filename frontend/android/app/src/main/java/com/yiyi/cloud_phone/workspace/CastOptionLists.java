@@ -19,20 +19,20 @@ public final class CastOptionLists {
 
     public static List<Option> castModes() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option(CastMode.MIRROR.id, "镜像投屏"));
-        items.add(new Option(CastMode.MULTI_APP.id, "多应用投屏"));
-        items.add(new Option(CastMode.CAMERA.id, "摄像头"));
+        items.add(new Option(CastMode.MIRROR.id, "Mirror cast"));
+        items.add(new Option(CastMode.MULTI_APP.id, "Multi-app cast"));
+        items.add(new Option(CastMode.CAMERA.id, "Camera"));
         return items;
     }
 
     static List<Option> resolutions() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("original", "原画（设备原生）"));
-        items.add(new Option("4k", "4K（长边 2160）"));
-        items.add(new Option("1440p", "1440p（长边 1440）"));
-        items.add(new Option("1080p", "1080p（长边 1920）"));
-        items.add(new Option("720p", "720p（长边 1280）"));
-        items.add(new Option("540p", "540p（长边 960）"));
+        items.add(new Option("original", "Original (device native)"));
+        items.add(new Option("4k", "4K (long side 2160)"));
+        items.add(new Option("1440p", "1440p (long side 1440)"));
+        items.add(new Option("1080p", "1080p (long side 1920)"));
+        items.add(new Option("720p", "720p (long side 1280)"));
+        items.add(new Option("540p", "540p (long side 960)"));
         return items;
     }
 
@@ -42,40 +42,40 @@ public final class CastOptionLists {
         items.add(new Option("90", "90°"));
         items.add(new Option("180", "180°"));
         items.add(new Option("270", "270°"));
-        items.add(new Option("flip0", "0° 翻转"));
-        items.add(new Option("flip90", "90° 翻转"));
-        items.add(new Option("flip180", "180° 翻转"));
-        items.add(new Option("flip270", "270° 翻转"));
+        items.add(new Option("flip0", "0° flip"));
+        items.add(new Option("flip90", "90° flip"));
+        items.add(new Option("flip180", "180° flip"));
+        items.add(new Option("flip270", "270° flip"));
         return items;
     }
 
     static List<Option> audioSources() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("output", "设备输出（REMOTE_SUBMIX）"));
-        items.add(new Option("playback", "播放捕获（playback）"));
-        items.add(new Option("mic", "麦克风（mic）"));
-        items.add(new Option("mic-unprocessed", "麦克风未处理"));
-        items.add(new Option("mic-camcorder", "麦克风摄像机"));
-        items.add(new Option("mic-voice-recognition", "语音识别"));
-        items.add(new Option("mic-voice-communication", "语音通话麦克风"));
-        items.add(new Option("voice-call", "通话"));
-        items.add(new Option("voice-call-uplink", "通话上行"));
-        items.add(new Option("voice-call-downlink", "通话下行"));
-        items.add(new Option("voice-performance", "语音性能 / K 歌"));
+        items.add(new Option("output", "Device output (REMOTE_SUBMIX)"));
+        items.add(new Option("playback", "Playback capture (playback)"));
+        items.add(new Option("mic", "Microphone (mic)"));
+        items.add(new Option("mic-unprocessed", "Microphone unprocessed"));
+        items.add(new Option("mic-camcorder", "Microphone camcorder"));
+        items.add(new Option("mic-voice-recognition", "Voice recognition"));
+        items.add(new Option("mic-voice-communication", "Voice communication microphone"));
+        items.add(new Option("voice-call", "Voice call"));
+        items.add(new Option("voice-call-uplink", "Voice call uplink"));
+        items.add(new Option("voice-call-downlink", "Voice call downlink"));
+        items.add(new Option("voice-performance", "Voice performance / karaoke"));
         return items;
     }
 
     static List<Option> cameraAudioSources() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("mic", "麦克风（mic）"));
-        items.add(new Option("output", "设备输出"));
-        items.add(new Option("playback", "播放捕获"));
+        items.add(new Option("mic", "Microphone (mic)"));
+        items.add(new Option("output", "Device output"));
+        items.add(new Option("playback", "Playback capture"));
         return items;
     }
 
     static List<Option> audioCodes() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("opus", "opus（默认）"));
+        items.add(new Option("opus", "opus (default)"));
         items.add(new Option("aac", "aac"));
         items.add(new Option("flac", "flac"));
         items.add(new Option("raw", "raw（PCM）"));
@@ -85,7 +85,7 @@ public final class CastOptionLists {
     static List<Option> audioBitrates() {
         List<Option> items = new ArrayList<>();
         items.add(new Option("64", "64 Kbps"));
-        items.add(new Option("128", "128 Kbps（默认）"));
+        items.add(new Option("128", "128 Kbps (default)"));
         items.add(new Option("192", "192 Kbps"));
         items.add(new Option("256", "256 Kbps"));
         return items;
@@ -93,7 +93,7 @@ public final class CastOptionLists {
 
     static List<Option> videoEncoders() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("", "自动（默认）"));
+        items.add(new Option("", "Auto (default)"));
         items.add(new Option("c2.android.avc.encoder", "c2.android.avc.encoder"));
         items.add(new Option("OMX.google.h264.encoder", "OMX.google.h264.encoder"));
         return items;
@@ -101,17 +101,17 @@ public final class CastOptionLists {
 
     static List<Option> cameraFacings() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("", "自动（首个可用）"));
-        items.add(new Option("back", "后置"));
-        items.add(new Option("front", "前置"));
-        items.add(new Option("external", "外接"));
+        items.add(new Option("", "Auto (first available)"));
+        items.add(new Option("back", "Rear"));
+        items.add(new Option("front", "Front"));
+        items.add(new Option("external", "External"));
         return items;
     }
 
     static List<Option> cameraAspectRatios() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("", "自动（最大尺寸）"));
-        items.add(new Option("sensor", "传感器比例"));
+        items.add(new Option("", "Auto (largest size)"));
+        items.add(new Option("sensor", "Sensor aspect ratio"));
         items.add(new Option("16:9", "16:9"));
         items.add(new Option("4:3", "4:3"));
         items.add(new Option("1:1", "1:1"));
@@ -124,8 +124,8 @@ public final class CastOptionLists {
 
     static List<Option> imePolicies() {
         List<Option> items = new ArrayList<>();
-        items.add(new Option("", "默认"));
-        items.add(new Option("local", "local（虚拟屏本地 IME）"));
+        items.add(new Option("", "Default"));
+        items.add(new Option("local", "local (virtual display local IME)"));
         items.add(new Option("fallback", "fallback"));
         items.add(new Option("hide", "hide"));
         return items;

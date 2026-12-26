@@ -8,7 +8,7 @@
   padding: 1.25rem;
   background: var(--overlay);
   backdrop-filter: blur(10px);
-  /* 弹窗内容超出视口时可滚动；100dvh 避免移动端地址栏把内容顶出屏幕 */
+  /* Modal content scrolls when it exceeds the viewport; 100dvh keeps the mobile address bar from pushing content off-screen */
   max-height: 100dvh;
   overflow: auto;
   overscroll-behavior: contain;
@@ -124,7 +124,7 @@
   background: var(--bg-elevated);
   backdrop-filter: blur(var(--blur));
   box-shadow: var(--shadow);
-  /* 小屏 / 横屏时弹窗不能顶出视口，用 dvh 而非 vh（移动端地址栏会吃掉 100vh） */
+  /* On small/landscape screens the modal must not exceed the viewport: use dvh, not vh (the mobile address bar eats 100vh) */
   max-height: calc(100dvh - 32px);
   overflow: auto;
   overscroll-behavior: contain;
@@ -183,7 +183,7 @@
   color: var(--text);
 }
 
-/* input 自身 outline:none，焦点环画在外层胶囊上，保证输入框有可见焦点 */
+/* The input itself has outline:none; the focus ring is drawn on the outer capsule so the field keeps visible focus */
 .field__control:focus-within {
   box-shadow: var(--focus-ring);
   border-color: var(--line-strong);
@@ -228,8 +228,8 @@
   font-size: 0.9rem;
 }
 
-/* 主按钮单一来源：登录卡、设置页、空态 CTA 共用这一套高度/圆角/字号/过渡，
-   避免再出现「三套主按钮」（同一页面里圆角 10px / 14px / 999px 混杂） */
+/* Single source for the primary button: the login card, settings page, and empty-state CTA share this height/radius/font-size/transition set,
+      avoiding three primary button styles again (10px / 14px / 999px radii mixed on one page) */
 .primary-button {
   display: inline-flex;
   align-items: center;

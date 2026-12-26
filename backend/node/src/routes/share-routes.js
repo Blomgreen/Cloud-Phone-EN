@@ -12,7 +12,7 @@ import { readProtectedJsonBody, sendProtectedJson } from "../utils/protected-htt
 const SHARE_ITEM_PATH = /^\/api\/share\/([^/]+)$/;
 
 /**
- * 只读分享链接管理（仅管理员会话可达；viewer 在 app.js 的入口闸门上就被挡掉了）。
+ * Read-only share link management (reachable only by admin sessions; viewers are blocked at the app.js entry gate).
  */
 export async function handleShareRoute(req, res, method, pathname) {
   if (method === "GET" && pathname === "/api/share") {
@@ -36,7 +36,7 @@ export async function handleShareRoute(req, res, method, pathname) {
         ttlMinutes: body.ttlMinutes,
       });
 
-      // 明文令牌只在这里出现一次：管理员复制走后服务端只留哈希
+      // The plaintext token appears exactly once here: after the admin copies it, the server keeps only the hash
       sendProtectedJson(res, 201, {
         success: true,
         version: APP_VERSION,
@@ -49,7 +49,7 @@ export async function handleShareRoute(req, res, method, pathname) {
         success: false,
         version: APP_VERSION,
         error: error?.code ?? "share_create_failed",
-        message: error instanceof Error ? error.message : "创建分享链接失败。",
+        message: error instanceof Error ? error.message : "Failed to create the share link.",
       });
     }
 
@@ -66,7 +66,7 @@ export async function handleShareRoute(req, res, method, pathname) {
       version: APP_VERSION,
       id,
       error: revoked ? undefined : "share_not_found",
-      message: revoked ? undefined : "分享链接不存在或已过期。",
+      message: revoked ? undefined : "The share link does not exist or has expired.",
     });
     return true;
   }

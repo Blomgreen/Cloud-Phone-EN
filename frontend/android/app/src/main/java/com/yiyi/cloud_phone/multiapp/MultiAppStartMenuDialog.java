@@ -82,7 +82,7 @@ public final class MultiAppStartMenuDialog {
         recycler.setAdapter(adapter);
         List<AppItem> allApps = new ArrayList<>();
         status.setVisibility(View.VISIBLE);
-        status.setText("正在加载应用…");
+        status.setText("Loading apps…");
         progress.setVisibility(View.VISIBLE);
         progress.setIndeterminate(true);
         progress.setProgress(0);
@@ -121,14 +121,14 @@ public final class MultiAppStartMenuDialog {
                 JSONObject iconStatus = null;
                 if (allowIcons) {
                     iconStatus = CloudPhoneApiClient.iconHelperStatus(activity, store.host, store.port, serial);
-                    activity.runOnUiThread(() -> status.setText("正在安装 / 更新图标服务…"));
+                    activity.runOnUiThread(() -> status.setText("Installing / updating the icon service…"));
                     activity.runOnUiThread(() -> {
                         progress.setIndeterminate(true);
                         progress.setProgress(0);
                     });
                     CloudPhoneApiClient.iconHelperEnsure(activity, store.host, store.port, serial, Boolean.FALSE);
                 } else {
-                    activity.runOnUiThread(() -> status.setText("正在加载包名…"));
+                    activity.runOnUiThread(() -> status.setText("Loading package names…"));
                     activity.runOnUiThread(() -> {
                         progress.setIndeterminate(true);
                         progress.setProgress(0);
@@ -154,8 +154,8 @@ public final class MultiAppStartMenuDialog {
                             final int safeTotal = total > 0 ? total : 0;
                             final int percent = safeTotal > 0 ? Math.max(0, Math.min(100, Math.round((done * 100f) / safeTotal))) : 0;
                             final String label = safeTotal > 0
-                                    ? "正在提取（" + done + "/" + safeTotal + "）" + (current.isEmpty() ? "" : " · " + current)
-                                    : "正在提取（" + done + "）" + (current.isEmpty() ? "" : " · " + current);
+                                    ? "Extracting (" + done + "/" + safeTotal + ")" + (current.isEmpty() ? "" : " · " + current)
+                                    : "Extracting (" + done + ")" + (current.isEmpty() ? "" : " · " + current);
                             final int safePercent = percent;
                             activity.runOnUiThread(() -> {
                                 progress.setIndeterminate(false);
@@ -168,7 +168,7 @@ public final class MultiAppStartMenuDialog {
                                 progress.setIndeterminate(false);
                                 progress.setMax(100);
                                 progress.setProgress(100);
-                                status.setText("图标提取完成");
+                                status.setText("Icon extraction complete");
                             });
                             break;
                         } else if ("error".equals(phase)) {
@@ -219,7 +219,7 @@ public final class MultiAppStartMenuDialog {
                 activity.runOnUiThread(() -> {
                     progress.setVisibility(View.GONE);
                     status.setVisibility(View.VISIBLE);
-                    status.setText(error.getMessage() == null ? "加载失败" : error.getMessage());
+                    status.setText(error.getMessage() == null ? "Load failed" : error.getMessage());
                     status.setTextColor(0xFFC42B1C);
                     recycler.setVisibility(View.GONE);
                     Toast.makeText(activity, error.getMessage(), Toast.LENGTH_SHORT).show();
@@ -283,7 +283,7 @@ public final class MultiAppStartMenuDialog {
         if (shown.isEmpty()) {
             status.setVisibility(View.VISIBLE);
             status.setTextColor(0xFF666666);
-            status.setText(query.isEmpty() ? "暂无应用" : "无匹配应用");
+            status.setText(query.isEmpty() ? "No apps" : "No matching apps");
             recycler.setVisibility(View.GONE);
         } else {
             status.setVisibility(View.GONE);
@@ -296,14 +296,14 @@ public final class MultiAppStartMenuDialog {
         AtomicBoolean allowed = new AtomicBoolean(false);
 
         activity.runOnUiThread(() -> new AlertDialog.Builder(activity)
-                .setTitle("安装图标服务应用")
-                .setMessage("需要在设备上安装一个极小的服务应用，用于提取应用名称与图标（图标将通过 ADB 读取）。是否允许安装？")
+                .setTitle("Install icon service app")
+                .setMessage("A tiny service app needs to be installed on the device to extract app names and icons (icons are read via ADB). Allow installation?")
                 .setCancelable(false)
-                .setPositiveButton("允许安装", (d, w) -> {
+                .setPositiveButton("Allow install", (d, w) -> {
                     allowed.set(true);
                     latch.countDown();
                 })
-                .setNegativeButton("暂不安装", (d, w) -> {
+                .setNegativeButton("Not now", (d, w) -> {
                     allowed.set(false);
                     latch.countDown();
                 })

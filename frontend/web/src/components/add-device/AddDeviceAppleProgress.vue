@@ -1,8 +1,8 @@
 <script setup>
 /**
- * 苹果接入向导的进度区（T-433 从 AddDeviceApplePanel 抽出）。
- * 纯展示：步骤状态由 useAppleWdaPipeline 推导后以 props 传入，
- * 这里只负责当前步高亮与图标切换，不再自己判断 pipeline 状态。
+ * The progress area of the Apple onboarding wizard (extracted from AddDeviceApplePanel in T-433).
+ * Purely presentational: step states are derived by useAppleWdaPipeline and passed in as props;
+ * this component only highlights the current step and swaps icons, without judging pipeline state itself.
  */
 import { Icon } from "@iconify/vue";
 import { useI18n } from "vue-i18n";
@@ -20,7 +20,7 @@ const props = defineProps({
     type: Array,
     required: true,
   },
-  // 流水线返回的实时文案（可能是后端给出的一步一提示），为空时回落到固定副标题。
+  // Real-time text returned by the pipeline (possibly one hint per step from the backend); falls back to a fixed subtitle when empty.
   message: {
     type: String,
     default: "",

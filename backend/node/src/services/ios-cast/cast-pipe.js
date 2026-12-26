@@ -59,7 +59,7 @@ export async function startIosCastPipe(session) {
 
   if (!session.capture.active) {
     session.capture.connect();
-    appendIosStartupLog(session, "后端：iOS MJPEG 流已连接");
+    appendIosStartupLog(session, "backend: iOS MJPEG stream connected");
     logIosCastInfo(session.serial, "cast.pipe.ready", {
       host: session.endpoint.host,
       mjpegPort: session.endpoint.mjpegPort,
@@ -78,7 +78,7 @@ export async function ensureIosCastPipe(serial) {
   }
 
   await startIosCastPipe(session);
-  appendIosStartupLog(session, "后端：iOS 投屏管道就绪");
+  appendIosStartupLog(session, "backend: iOS cast pipe ready");
   return session;
 }
 
@@ -149,7 +149,7 @@ export async function createIosCastSession(serial) {
   const endpoint = getIosDeviceEndpoint(serial);
 
   if (!endpoint) {
-    throw new Error(`iOS 设备 ${serial} 未注册，请先在「添加设备」中连接 WDA。`);
+    throw new Error(`iOS device ${serial} is not registered; connect WDA under “Add device” first.`);
   }
 
   return {

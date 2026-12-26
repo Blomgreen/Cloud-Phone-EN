@@ -1,12 +1,12 @@
 import { reactive } from "vue";
 
 /**
- * 应用级确认框的极简 Promise 桥。
+ * A minimal Promise bridge for app-level confirm dialogs.
  *
- * 为什么不用 window.confirm：
- * - 浏览器原生框在只读分享/移动端上样式与语言都不可控，且会阻塞整个渲染线程；
- * - 原生框无法标红"危险操作"、无法带持有者等富文本上下文；
- * - 组件内直接调用原生框后，测试与可访问性都很难覆盖。
+ * Why not window.confirm:
+ * - the native browser dialog has uncontrollable style and language on read-only shares/mobile, and blocks the whole render thread;
+ * - the native dialog cannot highlight "dangerous actions" in red or carry rich-text context such as the current holder;
+ * - calling the native dialog directly inside a component makes testing and accessibility hard to cover.
  */
 
 const state = reactive({
@@ -24,10 +24,10 @@ export const confirmState = state;
 
 /**
  * @param {{ title?: string, message?: string, confirmText?: string, cancelText?: string, danger?: boolean }} options
- * @returns {Promise<boolean>} true=确认，false=取消/关闭
+ * @returns {Promise<boolean>} true=confirmed, false=cancelled/closed
  */
 export function requestConfirm(options = {}) {
-  // 同一时刻只允许一个待决确认框：旧请求按"取消"结算，避免 Promise 永久悬挂。
+  // Only one pending confirm dialog is allowed at a time: an older request settles as "cancelled" so the Promise never hangs forever.
   if (state.resolve) {
     state.resolve(false);
     state.resolve = null;

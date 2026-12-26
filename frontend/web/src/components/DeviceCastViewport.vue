@@ -170,10 +170,10 @@ defineExpose({
     <button
       type="button"
       class="device-cast-viewport__fullscreen-btn"
-      :title="isFullscreen ? '退出全屏 (Esc)' : '全屏'"
+      :title="isFullscreen ? 'Exit fullscreen (Esc)' : 'Fullscreen'"
       @click="toggleFullscreen"
     >
-      {{ isFullscreen ? "退出全屏" : "全屏" }}
+      {{ isFullscreen ? "Exit fullscreen" : "Fullscreen" }}
     </button>
     <div
       class="device-cast-viewport__stage"
@@ -184,7 +184,7 @@ defineExpose({
         <canvas
           ref="canvasRef"
           class="device-cast-viewport__canvas device-cast-viewport__canvas--interactive"
-          :aria-label="`${device.displayName} 投屏`"
+          :aria-label="`${device.displayName} cast`"
         />
       </div>
     </div>
@@ -193,24 +193,24 @@ defineExpose({
       v-if="!casting || !device.connected"
       class="device-cast-viewport__placeholder"
     >
-      <p v-if="!device.connected">设备未在线，无法投屏。</p>
-      <p v-else-if="!casting">点击左侧「开始投屏」预览设备画面。</p>
+      <p v-if="!device.connected">Device is not online; cannot cast.</p>
+      <p v-else-if="!casting">Click "Start casting" on the left to preview the device screen.</p>
     </div>
     <div
       v-else-if="!isStarting && !isStreaming && !hasError"
       class="device-cast-viewport__overlay"
     >
-      <p>正在准备投屏连接…</p>
+      <p>Preparing the cast connection…</p>
     </div>
     <div v-else-if="showStartupLogs" class="device-cast-viewport__overlay device-cast-viewport__overlay--logs">
       <div class="device-cast-viewport__log-panel">
         <p class="device-cast-viewport__log-title">
           {{
             device.platform === "harmony"
-              ? "正在启动鸿蒙投屏…"
+              ? "Starting HarmonyOS casting…"
               : device.platform === "ios"
-                ? "正在启动 iOS 投屏…"
-                : "正在启动 scrcpy 投屏…"
+                ? "Starting iOS casting…"
+                : "Starting scrcpy casting…"
           }}
         </p>
         <pre class="device-cast-viewport__log-text">{{ startupLogText }}</pre>
@@ -219,7 +219,7 @@ defineExpose({
     <div v-else-if="hasError" class="device-cast-viewport__overlay device-cast-viewport__overlay--error">
       <p>{{ errorMessage }}</p>
       <span v-if="device.platform !== 'harmony' && device.platform !== 'ios'" class="device-cast-viewport__hint">
-        请确认设备已 adb 连接、已执行 node tools/build-scrcpy-server.mjs，并使用 Chrome/Edge 浏览器。
+        Make sure the device is connected via adb, that node tools/build-scrcpy-server.mjs has been run, and that you are using Chrome/Edge.
       </span>
     </div>
     <div

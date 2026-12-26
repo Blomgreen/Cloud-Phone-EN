@@ -9,14 +9,14 @@ import {
 import { getVideoCodecSupport, probeVideoCodecSupport } from "../utils/webcodecs-support.js";
 
 /**
- * 编码器下拉的"浏览器能不能解"闸门。
+ * The "can the browser decode it" gate for the encoder dropdown.
  *
- * 后端/设备可以把 video_codec 设成 h265/av1，但网页端只用 avc1.* 配置解码，
- * 选中后画面直接黑掉。这里把不支持的条目置灰，已选中的自动回退到 H.264。
+ * The backend/device can set video_codec to h265/av1, but the web page only decodes with avc1.* configurations,
+ * so selecting one just blacks out the screen. Unsupported entries are greyed out here, and a selected one automatically falls back to H.264.
  *
  * @param {import("vue").Ref<Array<{ codec?: string, value: string, label?: string }>>} encodersRef
- * @param {(() => { video: { encoder?: string, codec?: string } }) | null} getHolder 取编码器写回目标（settings / { video: settings.camera }）
- * @param {((result: { from: object, to: object }) => void) | null} onFallback 回退时的提示回调
+ * @param {(() => { video: { encoder?: string, codec?: string } }) | null} getHolder resolves the encoder write-back target (settings / { video: settings.camera })
+ * @param {((result: { from: object, to: object }) => void) | null} onFallback callback notified on fallback
  */
 export function useVideoEncoderOptions(encodersRef, getHolder = null, onFallback = null) {
   const support = ref(getVideoCodecSupport());
@@ -47,7 +47,7 @@ export function useVideoEncoderOptions(encodersRef, getHolder = null, onFallback
     const fallback = options.value.find((item) => !item.disabled);
 
     if (!fallback) {
-      // 设备只提供浏览器解不了的编码器：没有可回退项，提示用户换设备/换浏览器。
+      // The device only offers encoders the browser cannot decode: there is no fallback, so prompt the user to switch device/browser.
       onFallback?.({ from: current, to: null });
       return null;
     }
@@ -63,7 +63,7 @@ export function useVideoEncoderOptions(encodersRef, getHolder = null, onFallback
   onMounted(refreshSupport);
 
   if (!support.value.checked) {
-    // onMounted 之前的首屏也要尽快拿到结果（组件可能被缓存/延迟挂载）。
+    // The first paint before onMounted also needs results ASAP (the component may be cached/lazily mounted).
     refreshSupport();
   }
 

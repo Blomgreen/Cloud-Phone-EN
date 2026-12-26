@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  T-414：API < 31 的自动备份规则（fullBackupContent）。
-  应用本地保存了后端地址、会话 Cookie 与设备列表缓存，任何一项被 adb backup /
-  云备份带出设备都等于凭据外泄，所以这里把每个可备份域整棵排除。
-  逐个域写 exclude 而不是只写 root：root 域并不覆盖 sharedpref / database /
-  external 这些独立物理路径（见 developer.android.com/guide/topics/data/autobackup）。
+  T-414: automatic backup rules for API < 31 (fullBackupContent).
+  The app stores the backend address, session cookies, and a device-list cache locally; any of
+  them leaving the device via adb backup / cloud backup is a credential leak, so every
+  backupable domain is excluded whole here.
+  Excludes are written per domain rather than only at root: the root domain does not cover
+  sharedpref / database / external, which are separate physical paths (see
+  developer.android.com/guide/topics/data/autobackup).
 -->
 <full-backup-content>
     <exclude domain="root" path="." />

@@ -64,7 +64,7 @@ final class GroupSlotCastBootstrap {
     void requestStart() {
         showLogs = true;
         logPollConsumed = 0;
-        sink.appendLog("正在请求后端启动投屏…");
+        sink.appendLog("Requesting the backend to start casting…");
         GroupCastStartGate.acquire(slot -> new Thread(() -> {
             try {
                 if (released.get() || !started.getAsBoolean()) {
@@ -92,8 +92,8 @@ final class GroupSlotCastBootstrap {
                     if (logPollConsumed < consumed) {
                         logPollConsumed = consumed;
                     }
-                    sink.appendLog("前端：scrcpy 启动成功");
-                    sink.appendLog("正在连接 WebSocket 视频流…");
+                    sink.appendLog("Frontend: scrcpy started successfully");
+                    sink.appendLog("Connecting to the WebSocket video stream…");
                     sink.onBackendReady(streamParams, logPollConsumed);
                     startLogPolling();
                     sink.maybeConnect();
@@ -123,12 +123,12 @@ final class GroupSlotCastBootstrap {
 
                     @Override
                     public void onWebSocketOpen() {
-                        mainHandler.post(() -> sink.appendLog("WebSocket 已连接"));
+                        mainHandler.post(() -> sink.appendLog("WebSocket connected"));
                     }
 
                     @Override
                     public void onInitialInfo() {
-                        mainHandler.post(() -> sink.appendLog("收到初始流信息"));
+                        mainHandler.post(() -> sink.appendLog("Initial stream info received"));
                     }
 
                     @Override

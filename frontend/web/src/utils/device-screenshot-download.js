@@ -13,6 +13,6 @@ export async function downloadDeviceScreenshot(serial, displayName = serial) {
     anchor.click();
     URL.revokeObjectURL(objectUrl);
   } catch (error) {
-    throw new Error(error instanceof Error ? error.message : "截屏失败");
+    throw new Error(error instanceof Error ? error.message : "Screenshot failed");
   }
 }

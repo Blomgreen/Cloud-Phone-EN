@@ -87,7 +87,7 @@ export function isAgentCompatibleWithDevice(deviceAbi, agentMachine) {
 export function buildAgentAbiMismatchMessage(deviceAbi, agentMachine) {
   const agentAbi = machineToAbiLabel(agentMachine);
   return (
-    `uitest agent 架构不匹配：设备为 ${deviceAbi}，当前 agent 为 ${agentAbi}。` +
-    "请放置与设备 CPU 架构一致的 uitest agent（x86_64 模拟器需 x86_64 版 agent，真机一般为 arm64）。"
+    `uitest agent architecture mismatch: device is ${deviceAbi}, current agent is ${agentAbi}.` +
+    "Place a uitest agent matching the device CPU architecture (x86_64 emulators need the x86_64 agent; real devices are usually arm64)."
   );
 }

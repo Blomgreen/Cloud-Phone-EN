@@ -57,7 +57,7 @@ export function isSessionExpiredError(error) {
   return (
     /valid session required/i.test(message) ||
     /sign in first/i.test(message) ||
-    /缺少会话加密密钥/i.test(message)
+    /session encryption key missing/i.test(message)
   );
 }
 
@@ -84,8 +84,8 @@ async function parseResponseBody(response, options = {}) {
   if (!rawText?.trim()) {
     throw new Error(
       response.ok
-        ? "服务器返回了空响应。"
-        : `服务器错误 (${response.status})，请确认后端已启动且无崩溃。`,
+        ? "The server returned an empty response."
+        : `Server error (${response.status}). Make sure the backend is running and has not crashed.`,
     );
   }
 
@@ -95,8 +95,8 @@ async function parseResponseBody(response, options = {}) {
   } catch {
     throw new Error(
       response.ok
-        ? "服务器返回了无效 JSON。"
-        : `服务器错误 (${response.status})，请确认后端已启动且无崩溃。`,
+        ? "The server returned invalid JSON."
+        : `Server error (${response.status}). Make sure the backend is running and has not crashed.`,
     );
   }
 
@@ -113,14 +113,14 @@ async function buildRequestBody(body, options = {}) {
   }
 
   if (options.plainJson) {
-    throw new Error("明文 JSON 请求已禁用，请使用会话或 login-wire 加密。");
+    throw new Error("Plain JSON requests are disabled; use session or login-wire encryption.");
   }
 
   const sessionKey = getSessionEncryptionKey();
 
   if (!sessionKey) {
     notifySessionExpired();
-    throw new SessionExpiredError("缺少会话加密密钥，请重新登录。");
+    throw new SessionExpiredError("Session encryption key missing. Please sign in again.");
   }
 
   return JSON.stringify(await encryptPayload(body, base64ToKey(sessionKey)));
@@ -157,8 +157,8 @@ export async function requestJson(url, options = {}) {
       ? parseError
       : new Error(
           response.ok
-            ? "服务器返回了无效 JSON。"
-            : `服务器错误 (${response.status})，请确认后端已启动且无崩溃。`,
+            ? "The server returned invalid JSON."
+            : `Server error (${response.status}). Make sure the backend is running and has not crashed.`,
         );
   }
 
@@ -210,7 +210,7 @@ export async function fetchEncryptedBinary(url, options = {}) {
   }
 
   if (!result.data) {
-    throw new Error("缺少加密文件数据。");
+    throw new Error("Missing encrypted file data.");
   }
 
   const bytes = Uint8Array.from(atob(result.data), (char) => char.charCodeAt(0));
@@ -227,8 +227,8 @@ export function getErrorMessage(error, fallback) {
     const detail = error.message?.trim();
 
     if (detail && /failed to fetch|networkerror|network error|load failed/i.test(detail)) {
-      const hint = detail !== "Failed to fetch" ? `（${detail}）` : "";
-      return `无法连接后端 API${hint}。请确认后端已启动，Docker 生产环境请使用 https://<IP>:5173 并重建 v0.13.9+ 镜像。`;
+      const hint = detail !== "Failed to fetch" ? ` (${detail})` : "";
+      return `Cannot reach the backend API${hint}. Make sure the backend is running; for Docker production use https://<IP>:5173 and rebuild the v0.13.9+ image.`;
     }
 
     return detail || fallback;

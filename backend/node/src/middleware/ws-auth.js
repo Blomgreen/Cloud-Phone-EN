@@ -34,8 +34,8 @@ export function isAllowedWsOrigin(request) {
 }
 
 /**
- * 只要管理员会话（viewer 视为无会话）。语义与改造前一致：判空即「没有管理员凭据」。
- * 复用 resolveWebSocketPrincipal，避免两处各写一遍 cookie 解析。
+ * Admin session only (a viewer counts as no session). Semantics unchanged from before: null means "no admin credential".
+ * Reuses resolveWebSocketPrincipal so cookie parsing is not written twice.
  *
  * @returns {Promise<{token: string, encryptionKey: Buffer, expiresAt: number} | null>}
  */
@@ -46,13 +46,13 @@ export async function verifyWebSocketSession(request) {
 }
 
 /**
- * WS 握手身份解析：管理员会话优先，其次只读分享令牌（viewer）。
+ * WS handshake identity resolution: admin session first, then the read-only share token (viewer).
  *
- * 为什么管理员优先：同一个浏览器可能既有管理员会话又有分享 cookie（开发者点了别人的分享链接），
- * 此时按权限更高的身份放行，与 HTTP 侧 app.js 的判定顺序保持一致。
+ * Why admin wins: the same browser may hold both an admin session and a share cookie (a developer clicked someone else's share link);
+ * the higher-privileged identity is used, matching the HTTP-side order in app.js.
  *
- * 顺序也保证了「有会话但会话已失效」时不会凭空降级成 viewer：
- * requireApiSession 返回 null 才继续尝试分享令牌。
+ * The order also prevents a silent downgrade to viewer when "a session exists but has expired":
+ * the share token is only tried after requireApiSession returns null.
  *
  * @param {import("node:http").IncomingMessage} request
  * @returns {Promise<null | {role: "admin", sessionToken: string, session: object}

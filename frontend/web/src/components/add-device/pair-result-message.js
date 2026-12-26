@@ -1,9 +1,9 @@
 /**
- * 配对结果文案拼装（T-430 从 AddDeviceModal 抽出）。
+ * Pairing-result copy assembly (extracted from AddDeviceModal in T-430).
  *
- * 配对码与二维码两条路径、成功与异常两种结局，一共四处都要产出同一个
- * `{ok, message, connectOk, connectMessage}` 形状；放在这里保证它们不会各写一套、
- * 也不会出现「配对失败但连接提示还是成功」这种漂移。
+ * The pair-code and QR paths, with success and failure outcomes - four places in total - must all
+ * produce the same `{ok, message, connectOk, connectMessage}` shape; keeping them here ensures they
+ * do not each write their own version, and avoids drift like "pairing failed but the connect hint still says success".
  */
 export function formatPairConnectMessage(connect, translate) {
   if (!connect) {

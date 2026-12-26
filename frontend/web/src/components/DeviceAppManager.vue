@@ -110,7 +110,7 @@ const showDeniedHint = computed(() => {
     return false;
   }
   const serial = String(props.device?.serial || "").trim();
-  // Preference「始终允许」时不应出现「未安装服务」提示；仅用户明确关闭时显示。
+  // The "service not installed" hint should not appear when the preference is "always allow"; show it only when the user explicitly denied.
   if (resolveIconHelperConsent(serial) !== "denied") {
     return false;
   }
@@ -180,14 +180,14 @@ watch(
         class="device-apps"
         role="dialog"
         aria-modal="true"
-        aria-label="应用管理"
+        aria-label="App manager"
         @click.stop
       >
         <header class="device-apps__header">
           <div class="device-apps__title">
             <AppIcon name="apps" />
             <div>
-              <h3>应用管理</h3>
+              <h3>App manager</h3>
               <p>{{ device.displayName }} · {{ device.serial }}</p>
             </div>
           </div>
@@ -203,21 +203,21 @@ watch(
               type="button"
               class="device-apps__btn device-apps__btn--primary"
               :disabled="installBusy || !device.connected"
-              title="选择本地 APK 安装到设备（需已连接 ADB）"
+              title="Pick a local APK to install on the device (ADB must be connected)"
               @click="triggerInstallPick"
             >
-              {{ installBusy ? "安装中…" : "安装应用" }}
+              {{ installBusy ? "Installing…" : "Install app" }}
             </button>
             <button
               type="button"
               class="device-apps__nav-btn"
-              title="刷新列表"
+              title="Refresh list"
               :disabled="listLoading || gateBusy"
               @click="loadList({ packageNamesOnly })"
             >
               <AppIcon name="refresh" />
             </button>
-            <button type="button" class="device-files__close" title="关闭" @click="handleClose">
+            <button type="button" class="device-files__close" title="Close" @click="handleClose">
               ×
             </button>
           </div>
@@ -237,13 +237,13 @@ watch(
         />
 
         <div class="device-apps__search">
-          <label class="visually-hidden" for="device-apps-q">搜索包名</label>
+          <label class="visually-hidden" for="device-apps-q">Search package names</label>
           <input
             id="device-apps-q"
             v-model="query"
             type="search"
             class="device-apps__search-input"
-            placeholder="筛选应用名或包名…"
+            placeholder="Filter by app name or package name…"
             autocomplete="off"
           />
         </div>
@@ -253,9 +253,9 @@ watch(
         <div class="device-apps__body">
           <div class="device-apps__list-wrap">
             <p v-if="listLoading && !filteredApps.length" class="device-files__status">
-              正在加载应用…
+              Loading apps…
             </p>
-            <p v-else-if="!filteredApps.length" class="device-files__status">无匹配应用</p>
+            <p v-else-if="!filteredApps.length" class="device-files__status">No matching apps</p>
             <ul v-else class="device-apps__list" role="list">
               <li v-for="row in filteredApps" :key="row.packageName">
                 <button
@@ -281,9 +281,9 @@ watch(
                       row.packageName
                     }}</span>
                     <span class="device-apps__badges">
-                      <span v-if="row.system" class="device-apps__badge">系统</span>
+                      <span v-if="row.system" class="device-apps__badge">System</span>
                       <span v-if="!row.enabled" class="device-apps__badge device-apps__badge--warn"
-                        >已冻结</span
+                        >Frozen</span
                       >
                     </span>
                   </span>

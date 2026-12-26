@@ -14,11 +14,11 @@ const DEFAULT_UPLOAD_BODY_BYTES = 256 * 1024 * 1024;
 const MAX_UPLOAD_BODY_BYTES = 1024 * 1024 * 1024;
 
 /**
- * 携带文件/安装包字节的路径：
- * - PUT /api/devices/:serial/files          （整包加密 body）
- * - PUT /api/devices/:serial/files/upload   （二进制流式上传）
- * - POST /api/devices/:serial/apps/install  （APK）
- * 少写 files/upload 会让 5 MiB 上传在进路由前就被 1 MiB 的 JSON 上限拦成 413。
+ * Paths carrying file/installer bytes:
+ * - PUT /api/devices/:serial/files          (whole encrypted body)
+ * - PUT /api/devices/:serial/files/upload   (binary streaming upload)
+ * - POST /api/devices/:serial/apps/install  (APK)
+ * Missing files/upload would make a 5 MiB upload fail with 413 at the 1 MiB JSON limit before it ever reaches the route.
  */
 const UPLOAD_PATH_PATTERN = /^\/api\/devices\/[^/]+\/(files(\/upload)?|apps\/install)$/;
 

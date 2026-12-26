@@ -12,10 +12,10 @@ export function createToolbarActionPresentation({
 }) {
   const screenOffActionLabel = (screenOn) => {
     if (!isCasting.value) {
-      return "关闭屏幕";
+      return "Screen off";
     }
 
-    return screenOn ? "关闭屏幕" : "点亮屏幕";
+    return screenOn ? "Screen off" : "Screen on";
   };
 
   function isCastViewportRecording() {
@@ -35,7 +35,7 @@ export function createToolbarActionPresentation({
     if (action.id === "record" && isCastViewportRecording()) {
       void recordingLabelTick.value;
       const elapsed = readExposedNumber(castViewportRef.value?.recordingElapsedMs, 0);
-      return `录制中 ${formatRecordingDuration(elapsed)}`;
+      return `Recording ${formatRecordingDuration(elapsed)}`;
     }
 
     return action.label;
@@ -103,49 +103,49 @@ export function createToolbarActionPresentation({
   function actionTitle(action) {
     if (action.kind === "apps") {
       if (!device.connected) {
-        return "设备未在线";
+        return "Device offline";
       }
 
-      return action.title ?? "管理已安装应用";
+      return action.title ?? "Manage installed apps";
     }
 
     if (action.kind === "files") {
       if (!device.connected) {
-        return "设备未在线";
+        return "Device offline";
       }
 
-      return action.title ?? "浏览设备文件";
+      return action.title ?? "Browse device files";
     }
 
     if (action.kind === "terminal") {
       if (!device.connected) {
-        return "设备未在线";
+        return "Device offline";
       }
 
-      return action.title ?? "打开 ADB Shell 终端";
+      return action.title ?? "Open ADB Shell terminal";
     }
 
     if (action.kind === "record") {
       if (!isCasting.value) {
-        return "请先开始投屏";
+        return "Start casting first";
       }
 
       if (castViewportRef.value?.isCastRecordingSupported?.(castOptions?.value) === false) {
         return castOptions?.value?.mirror?.video?.disabled === true
-          ? "当前浏览器不支持 MP3 录制"
-          : "当前浏览器不支持 MP4 录屏";
+          ? "This browser does not support MP3 recording"
+          : "This browser does not support MP4 screen recording";
       }
 
       if (isCastViewportRecording()) {
         const ext = castOptions?.value?.mirror?.video?.disabled === true ? "MP3" : "MP4";
-        return `点击结束录制并保存为 ${ext}`;
+        return `Click to stop recording and save as ${ext}`;
       }
 
       if (castOptions?.value?.mirror?.video?.disabled === true) {
-        return "开始录制设备音频（保存为 MP3）";
+        return "Start recording device audio (save as MP3)";
       }
 
-      return action.title ?? "开始录制投屏画面（保存为 MP4）";
+      return action.title ?? "Start recording the cast (save as MP4)";
     }
 
     return action.title ?? "";

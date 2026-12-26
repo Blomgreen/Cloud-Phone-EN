@@ -1,4 +1,4 @@
-export const DEFAULT_LOCALE = "zh-CN";
+export const DEFAULT_LOCALE = "en-US";
 
 import {
   getCachedSettings,

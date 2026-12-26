@@ -1,11 +1,11 @@
 /**
- * WebSocket 连接句柄 + 控制帧发送 + START_APP 延迟发送（T-433 从 useDeviceScrcpyCast 抽出）。
+ * WebSocket connection handle + control frame sending + delayed START_APP (extracted from useDeviceScrcpyCast in T-433).
  *
- * 为什么把 sendControl 放在最底层：它是所有控制通道（导航、文本注入、剪贴板、相机、
- * 流参数）唯一的出口，二进制帧必须保持「独立的一帧」，一旦被上层各自包装就会
- * 出现 ArrayBuffer/Uint8Array 视图偏移问题（见下面的 copy）。
- * close() 负责把一次会话的全部旁挂资源（player、audio、canvas/keyboard 解绑）收干净，
- * 所以它也必须留在这个持有 socket 的模块里。
+ * Why sendControl sits at the bottom layer: it is the single exit for all control channels (navigation, text injection, clipboard, camera,
+ * stream parameters). Binary frames must stay "one self-contained frame"; if upper layers each wrap them,
+ * ArrayBuffer/Uint8Array view-offset problems appear (see the copy below).
+ * close() is responsible for cleaning up all side resources of a session (player, audio, canvas/keyboard unbinding),
+ * so it must also stay in this module that holds the socket.
  */
 import { unref } from "vue";
 
@@ -21,8 +21,8 @@ export function createCastSocket({ ctx, castOptionsRef, onControlSent }) {
       return;
     }
 
-    // ws.send 只接受完整的一帧：TypedArray 若带 offset 必须重新拷一份，
-    // 否则浏览器会把整个底层 ArrayBuffer 发出去，后端解出的指令就错位了。
+    // ws.send only accepts a complete frame: a TypedArray with an offset must be copied again,
+    // otherwise the browser sends the whole underlying ArrayBuffer and the backend decodes misaligned commands.
     if (buffer instanceof ArrayBuffer) {
       ctx.socket.send(buffer);
     } else if (ArrayBuffer.isView(buffer)) {

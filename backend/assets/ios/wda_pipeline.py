@@ -46,36 +46,36 @@ def main():
     udid = (config.get("udid") or "").strip() or None
 
     try:
-        emit("prepare", "running", "检查 IPA 与 Python 依赖…", 5)
+        emit("prepare", "running", "Checking IPA and Python dependencies…", 5)
 
         if not ipa_path or not os.path.exists(ipa_path):
             if skip_install and skip_sign:
-                emit("prepare", "running", "未找到 IPA，已跳过签名与安装，将直接连接设备…", 7)
+                emit("prepare", "running", "IPA not found; skipping signing and install, connecting to the device directly…", 7)
             else:
-                raise RuntimeError(f"未找到 WDA IPA：{ipa_path or 'backend/bin/wda/wda.ipa'}")
+                raise RuntimeError(f"WDA IPA not found: {ipa_path or 'backend/bin/wda/wda.ipa'}")
 
         try:
             import pymobiledevice3  # noqa: F401
         except ImportError as error:
             raise RuntimeError(
-                "未安装 pymobiledevice3，请执行: python -m pip install -r backend/assets/ios/requirements.txt"
+                "pymobiledevice3 not installed; run: python -m pip install -r backend/assets/ios/requirements.txt"
             ) from error
 
         os.makedirs(signed_dir, exist_ok=True)
         signed_ipa = os.path.join(signed_dir, "wda-signed.ipa")
 
-        emit("prepare", "done", "准备工作完成", 10)
+        emit("prepare", "done", "Preparation complete", 10)
 
         if skip_sign:
-            emit("sign", "running", "已跳过签名…", 60)
+            emit("sign", "running", "Signing skipped…", 60)
             if ipa_path and os.path.exists(ipa_path):
                 shutil.copyfile(ipa_path, signed_ipa)
-            emit("sign", "done", "已跳过签名", 60)
+            emit("sign", "done", "Signing skipped", 60)
         else:
             if not apple_id or not password:
-                raise RuntimeError("签名需要 Apple ID 与密码。")
+                raise RuntimeError("Signing requires an Apple ID and password.")
 
-            emit("login", "running", "正在验证 Apple ID…", 20)
+            emit("login", "running", "Verifying Apple ID…", 20)
 
             try:
                 sign_ipa(
@@ -92,36 +92,36 @@ def main():
             except AppleSignError as error:
                 raise RuntimeError(str(error)) from error
 
-            emit("login", "done", "Apple ID 登录成功", 30)
-            emit("sign", "done", "IPA 签名完成", 60)
+            emit("login", "done", "Apple ID sign-in succeeded", 30)
+            emit("sign", "done", "IPA signing complete", 60)
 
-        emit("install", "running", "正在检测 USB 设备…", 65)
+        emit("install", "running", "Detecting USB devices…", 65)
         devices = list_usb_devices()
         device = pick_device(devices, udid)
         device_udid = resolve_udid(device)
 
         if skip_install:
-            emit("install", "done", "已跳过安装（假定 WDA 已安装）", 75)
+            emit("install", "done", "Install skipped (assuming WDA is already installed)", 75)
         else:
             if is_wda_installed(device_udid, bundle_id):
-                emit("install", "running", "检测到 WDA 已安装，跳过安装步骤…", 72)
+                emit("install", "running", "WDA already installed; skipping the install step…", 72)
             else:
-                emit("install", "running", "正在安装 WDA 到设备…", 70)
+                emit("install", "running", "Installing WDA on the device…", 70)
                 install_ipa(device_udid, signed_ipa)
 
-            emit("install", "done", "WDA 安装完成", 75)
+            emit("install", "done", "WDA installed", 75)
 
-        emit("discover", "running", "正在转发端口并启动 WDA…", 80)
+        emit("discover", "running", "Forwarding ports and starting WDA…", 80)
         forward_port(device_udid, http_port, http_port)
         forward_port(device_udid, mjpeg_port, mjpeg_port)
         launch_wda(device_udid, bundle_id)
         status_payload = wait_for_wda(http_port)
-        emit("discover", "done", "已检测到 WDA HTTP 服务", 90, {"status": status_payload})
+        emit("discover", "done", "WDA HTTP service detected", 90, {"status": status_payload})
 
         emit(
             "connect",
             "done",
-            "设备已就绪，可开始连接",
+            "Device is ready; you can start connecting",
             100,
             {
                 "result": {
@@ -139,9 +139,9 @@ def main():
 
         if "Apple ID" in str(error):
             step = "login"
-        elif "签名" in str(error) or "zsign" in str(error) or "wasm" in str(error):
+        elif "sign" in str(error).lower() or "zsign" in str(error).lower() or "wasm" in str(error).lower():
             step = "sign"
-        elif "安装" in str(error):
+        elif "install" in str(error).lower():
             step = "install"
         elif "WDA" in str(error) or "USB" in str(error):
             step = "discover"

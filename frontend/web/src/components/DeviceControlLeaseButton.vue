@@ -9,11 +9,12 @@ import { buildControlLabel, useDeviceControl } from "../composables/useDeviceCon
 import { logWarn } from "../utils/app-event-logger.js";
 
 /**
- * 设备控制权按钮（T-422）。
+ * Device control lease button (T-422).
  *
- * 为什么独立成组件：租约的申请/心跳/释放与文案都只关心「这一台设备」，
- * 放进 DeviceWorkspace 会把一个 600 行的页面再撑大，也没法在画廊复用。
- * 只读状态向上抛（update:readonly），由工作区决定哪些工具栏按键要置灰。
+ * Why it is a separate component: lease acquire/heartbeat/release and the copy only concern
+ * this one device; putting it inside DeviceWorkspace would bloat a 600-line page further and
+ * prevent reuse in the gallery. The read-only state is emitted upward (update:readonly) and
+ * the workspace decides which toolbar buttons to disable.
  */
 const props = defineProps({
   device: {
@@ -35,7 +36,7 @@ const holderName = computed(
   () => lease.holderLabel.value || t("devices.control.anonymousHolder"),
 );
 
-// 被他人持有即只读。advisory 模式下服务端不会拦，但 UI 也不该让两个人对着同一块屏乱点。
+// Held by someone else means read-only. In advisory mode the server does not block, but the UI should not let two people click blindly at the same screen.
 const readonly = computed(() => Boolean(lease.control.value?.held) && !lease.mine.value);
 
 watch(readonly, (value) => emit("update:readonly", value), { immediate: true });
@@ -44,8 +45,8 @@ watch(holderName, (value) => emit("update:holder", value), { immediate: true });
 watch(
   () => lease.error.value,
   (message) => {
-    // 失败原因（例如「设备正被其他会话控制」）进应用日志，不静默吞掉；
-    // 界面上已经用按钮文案表达状态，不再叠一层 toast。
+    // Failure reasons (e.g. "device is controlled by another session") go to the app log,
+    // not silently swallowed; the UI already expresses state via button text, so no extra toast.
     if (message) {
       logWarn("device", "control.lease.error", message, { deviceSerial: props.device?.serial });
     }
@@ -93,7 +94,7 @@ const button = computed(() => {
 });
 
 async function handleTakeOver() {
-  // 抢占会打断对方正在进行的操作，必须二次确认；确认框文案里带上持有者标识
+  // Taking over interrupts the other party's in-progress operation, so it needs a second confirmation; the confirm copy includes the holder label
   const confirmed = await requestConfirm({
     message: t("devices.control.takeOverConfirm", { name: holderName.value }),
     danger: true,

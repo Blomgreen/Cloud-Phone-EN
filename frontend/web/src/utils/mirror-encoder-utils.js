@@ -129,14 +129,14 @@ export function ensureDefaultVideoEncoder(settings, encoders) {
   applyVideoEncoderSelection(settings, options[0]);
 }
 
-/** 不可用编码器在下拉里的说明后缀。 */
+/** Suffix explaining unavailable encoders in the dropdown. */
 const UNSUPPORTED_ENCODER_SUFFIXES = {
-  player: "（网页端仅支持 H.264）",
-  browser: "（浏览器无法解码）",
+  player: "(web only supports H.264)",
+  browser: "(browser cannot decode)",
 };
 
 /**
- * 标记网页端解不了的编码器条目：播放器不实现（player）或浏览器 WebCodecs 不支持（browser）。
+ * Mark encoder entries the web player cannot decode: not implemented by the player (player) or unsupported by browser WebCodecs (browser).
  *
  * @param {{ codec: string, value: string, label: string }[]} options
  * @param {{ checked: boolean, supported: Set<string> } | null | undefined} support

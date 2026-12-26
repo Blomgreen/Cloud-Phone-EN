@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <footer class="win11-taskbar" aria-label="Windows 11 任务栏">
+  <footer class="win11-taskbar" aria-label="Windows 11 taskbar">
     <div class="win11-taskbar__center">
       <NPopover
         v-model:show="startOpen"
@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
             type="button"
             class="win11-taskbar__btn win11-taskbar__btn--start"
             :class="{ 'is-active': startOpen }"
-            aria-label="开始"
+            aria-label="Start"
           >
             <Win11TaskbarIcon name="start" :size="26" />
           </button>
@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
         />
       </NPopover>
 
-      <div class="win11-taskbar__apps" aria-label="打开的应用">
+      <div class="win11-taskbar__apps" aria-label="Open apps">
         <button
           v-for="win in windows"
           :key="win.id"
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="win11-taskbar__tray" aria-label="系统托盘">
+    <div class="win11-taskbar__tray" aria-label="System tray">
       <NPopover
         v-model:show="quickSettingsOpen"
         trigger="click"
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
             type="button"
             class="win11-taskbar__sys-cell"
             :class="{ 'is-active': quickSettingsOpen }"
-            aria-label="快速设置"
+            aria-label="Quick settings"
           >
             <Icon :icon="trayWifiIcon" :width="18" :height="18" />
             <Icon :icon="trayVolumeIcon" :width="18" :height="18" />
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
             type="button"
             class="win11-taskbar__clock"
             :class="{ 'is-active': clockOpen }"
-            aria-label="通知中心和日历"
+            aria-label="Notification center and calendar"
           >
             <span class="win11-taskbar__clock-time">{{ timeText }}</span>
             <span class="win11-taskbar__clock-date">{{ dateText }}</span>

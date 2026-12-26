@@ -6,15 +6,16 @@ import path from "node:path";
 import { BACKEND_DATA_PATH } from "../config/paths.js";
 
 /**
- * 后端自身的 TLS。
+ * TLS for the backend itself.
  *
- * 为什么需要：Web 端有 https（server.mjs 自签），但后端 3000 端口一直是裸 http。
- * 浏览器页面走 https、接口走 http 时，Cookie 的 Secure 标不上；Android 客户端因为
- * 只有 http 也只能开 usesCleartextTraffic。把后端也上 TLS 之后，这两处才能真正收紧。
+ * Why it is needed: the web side has https (server.mjs self-signed), but the backend on port 3000 has always been plain http.
+ * With an https page calling http APIs, cookies cannot carry Secure, and Android clients must keep usesCleartextTraffic enabled
+ * because only http exists. Serving TLS on the backend too is what finally lets both be tightened.
  *
- * 证书来源优先级：
- * 1. BACKEND_TLS_CERT + BACKEND_TLS_KEY（用户提供的 PEM，适配合规证书或已有 CA）；
- * 2. 自动生成自签证书并落盘复用（换 SAN 或剩余 < 7 天才重签，避免每次启动换指纹）。
+ * Certificate source priority:
+ * 1. BACKEND_TLS_CERT + BACKEND_TLS_KEY (user-provided PEM, for compliant certs or an existing CA);
+ * 2. Auto-generate a self-signed certificate and reuse it from disk (re-signed only when the SAN changes or less than 7 days remain,
+ *    so the fingerprint does not change on every start).
  */
 
 const TLS_DIR_PATH = path.resolve(process.env.BACKEND_TLS_DIR || path.join(BACKEND_DATA_PATH, ".tls"));
@@ -37,7 +38,7 @@ export function loadBackendTlsOptions() {
   }
 
   if (certPath || keyPath) {
-    throw new Error("BACKEND_TLS_CERT 与 BACKEND_TLS_KEY 必须同时设置。");
+    throw new Error("BACKEND_TLS_CERT and BACKEND_TLS_KEY must both be set.");
   }
 
   return createSelfSignedTlsOptions(readExtraSans());
@@ -56,7 +57,7 @@ function createSelfSignedTlsOptions(extraSans) {
 
   fs.mkdirSync(TLS_DIR_PATH, { recursive: true, mode: 0o700 });
 
-  // openssl 是部署机最常见的依赖；没有它时给出可操作的错误，而不是静默退回 http。
+  // openssl is the most common dependency on deploy hosts; when missing, give an actionable error instead of silently falling back to http.
   try {
     execFileSync(
       "openssl",
@@ -83,8 +84,8 @@ function createSelfSignedTlsOptions(extraSans) {
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `后端 TLS 证书生成失败（需要 openssl）：${detail}。` +
-        "也可以直接提供 BACKEND_TLS_CERT / BACKEND_TLS_KEY。",
+      `Backend TLS certificate generation failed (openssl is required): ${detail}.` +
+        "You can also provide BACKEND_TLS_CERT / BACKEND_TLS_KEY directly.",
     );
   }
 
@@ -119,7 +120,7 @@ function readCachedCertificate(fingerprint) {
 
     return { key: fs.readFileSync(KEY_FILE_PATH), cert: fs.readFileSync(CERT_FILE_PATH) };
   } catch {
-    // 证书损坏就当没有缓存，重新签一张。
+    // A corrupt certificate is treated as no cache; sign a new one.
     return null;
   }
 }
@@ -150,7 +151,7 @@ function buildSanList(extraSans) {
   return [...entries].sort();
 }
 
-/** 供启动日志使用：证书指纹便于用户核对信任的是哪一张。 */
+/** For the startup log: the certificate fingerprint lets users verify which certificate is trusted. */
 export function describeTlsCertificate(options) {
   try {
     const cert = new crypto.X509Certificate(options.cert);

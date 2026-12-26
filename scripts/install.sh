@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cloud Phone — 安装入口（Linux / macOS / Termux）
+# Cloud Phone — installer entry point (Linux / macOS / Termux)
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,10 +14,10 @@ case "$(uname -s)" in
   Darwin)
     exec bash "$SCRIPT_DIR/install-macos.sh" "$@";;
   MINGW*|MSYS*|CYGWIN*)
-    echo "检测到 Windows 环境，请运行:"
+    echo "Windows environment detected; run:"
     echo "  powershell -ExecutionPolicy Bypass -File scripts/install-windows.ps1"
     exit 1;;
   *)
-    echo "不支持的操作系统: $(uname -s)"
+    echo "Unsupported operating system: $(uname -s)"
     exit 1;;
 esac

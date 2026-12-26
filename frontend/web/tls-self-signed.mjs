@@ -7,21 +7,21 @@ import selfsigned from "selfsigned";
 
 const currentDirPath = path.dirname(fileURLToPath(import.meta.url));
 
-// 证书落盘目录：把证书固定下来，用户只需信任一次；每次启动重生成会让浏览器
-// 反复告警，用户为了能用就习惯性点「继续访问」，反而放大中间人风险。
+// Certificate persistence directory: pinning the certificate means the user trusts it once; regenerating on every
+// start makes the browser warn repeatedly, and users habitually click proceed, amplifying man-in-the-middle risk.
 const tlsDirPath = path.resolve(currentDirPath, ".tls");
 const keyFilePath = path.join(tlsDirPath, "server-key.pem");
 const certFilePath = path.join(tlsDirPath, "server-cert.pem");
 const metaFilePath = path.join(tlsDirPath, "cert-meta.json");
 
-// 剩余有效期低于该阈值就重生成，避免浏览器端在会话中途遇到过期证书
+// Regenerate when remaining validity drops below this threshold, so browsers never hit an expired cert mid-session
 const minRemainingMs = 7 * 24 * 60 * 60 * 1000;
-// 本地自签证书不受公开 CA 的 398 天上限约束，有效期拉长可减少重签次数
+// Local self-signed certs are not bound by public-CA 398-day limits; a longer validity reduces re-signing
 const validityDays = 825;
 
 export async function createSelfSignedTlsOptions(extraSans = []) {
   const altNames = buildAltNames(extraSans);
-  // SAN 变化（换机器 IP、加域名）会让已信任的证书失效，所以用指纹比对触发重生成
+  // SAN changes (new machine IP, added domain) invalidate the trusted cert, so a fingerprint comparison triggers regeneration
   const sanFingerprint = fingerprintAltNames(altNames);
 
   const cached = readCachedCertificate(sanFingerprint);
@@ -56,7 +56,7 @@ function buildAltNames(extraSans) {
     ...extraSans.map(parseSanEntry).filter(Boolean),
   ];
 
-  // 去重并排序，保证同一组 SAN 得到的指纹稳定，不会因顺序差异误判为变更
+  // Deduplicate and sort so the same SAN set yields a stable fingerprint and order differences are not misread as changes
   const seen = new Set();
   const altNames = [];
 
@@ -91,7 +91,7 @@ function readCachedCertificate(sanFingerprint) {
   try {
     const meta = JSON.parse(fs.readFileSync(metaFilePath, "utf8"));
 
-    // SAN 指纹不一致说明证书覆盖不到当前访问地址，直接重生成
+    // A SAN fingerprint mismatch means the cert does not cover the current address; regenerate immediately
     if (meta?.sanFingerprint !== sanFingerprint) {
       return null;
     }
@@ -100,7 +100,7 @@ function readCachedCertificate(sanFingerprint) {
     const cert = fs.readFileSync(certFilePath, "utf8");
     const parsed = new crypto.X509Certificate(cert);
 
-    // 剩余有效期不足 7 天就换新证书，避免浏览器端中途报过期
+    // Replace the cert when remaining validity is under 7 days to avoid mid-session expiry warnings
     if (Date.parse(parsed.validTo) - Date.now() <= minRemainingMs) {
       return null;
     }
@@ -111,7 +111,7 @@ function readCachedCertificate(sanFingerprint) {
 
     return { key, cert };
   } catch {
-    // 文件缺失/损坏/权限异常都按「无缓存」处理，走重新生成，不阻塞启动
+    // Missing/corrupt/inaccessible files are treated as no-cache: regenerate without blocking startup
     return null;
   }
 }
@@ -130,7 +130,7 @@ function isKeyPairMatched(keyPem, certificate) {
 
 function persistCertificate(cert, altNames, sanFingerprint) {
   try {
-    // 私钥目录必须 0700：同机其它用户读到 key 就能完整冒充本服务
+    // The key directory must be 0700: another user on the machine could fully impersonate this service with the key
     fs.mkdirSync(tlsDirPath, { recursive: true, mode: 0o700 });
     fs.chmodSync(tlsDirPath, 0o700);
 
@@ -150,17 +150,17 @@ function persistCertificate(cert, altNames, sanFingerprint) {
       0o600,
     );
 
-    // 让 .tls 自忽略：私钥属于运行期机密，绝不能因为误 git add 进仓库
+    // Make .tls self-ignore: the private key is a runtime secret and must never be git-added by accident
     writeFileWithMode(path.join(tlsDirPath, ".gitignore"), "*\n", 0o644);
   } catch (error) {
-    // 磁盘只读等情况下仍用内存证书启动，但必须留下可诊断的告警
-    console.warn(`TLS 证书持久化失败，将使用本次启动的内存证书: ${error.message}`);
+    // On read-only disks etc. still start with an in-memory cert, but leave a diagnosable warning
+    console.warn(`TLS certificate persistence failed; using an in-memory certificate for this run: ${error.message}`);
   }
 }
 
 function writeFileWithMode(filePath, content, mode) {
   fs.writeFileSync(filePath, content, { mode });
-  // writeFileSync 的 mode 只在新建文件时生效，已有文件需显式收紧权限
+  // writeFileSync mode only applies to new files; existing files need explicit permission tightening
   fs.chmodSync(filePath, mode);
 }
 

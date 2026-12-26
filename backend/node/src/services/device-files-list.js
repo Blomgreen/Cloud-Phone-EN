@@ -10,7 +10,7 @@ function parseLsLine(line) {
   }
 
   if (/^ls:\s/i.test(trimmed) || /permission denied/i.test(trimmed)) {
-    throw new Error("权限不足，无法访问此目录");
+    throw new Error("Insufficient permissions to access this directory");
   }
 
   let working = trimmed;
@@ -151,7 +151,7 @@ export async function listDirectoryRaw(serial, devicePath) {
   }
 
   if (/permission denied/i.test(stdout)) {
-    throw new Error("权限不足，无法访问此目录");
+    throw new Error("Insufficient permissions to access this directory");
   }
 
   const entries = [];
