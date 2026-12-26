@@ -10,6 +10,8 @@ Current version: **v1.29.1** · Node backend + Vue 3 web + Android app · Androi
 
 </div>
 
+**New here?** Follow the plain-language, step-by-step [setup guide](SETUP.md) — Docker install, phone authorization, first launch, troubleshooting.
+
 ---
 
 ## Links
