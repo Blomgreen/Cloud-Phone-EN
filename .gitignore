@@ -1,6 +1,7 @@
 .codex/
 projects/
 .npm-cache/
+logs/
 
 .env
 

@@ -96,11 +96,22 @@ server on your PC, so the phone must be authorized **on the PC first**.
 
 ## Prefer no Docker at all? (source run)
 
-Needs Node.js 20+ and the adb setup from step 2:
+Needs Node.js 20+ and the adb setup from step 2. The repository ships a
+one-command host script for exactly this:
+
+```bash
+./host.sh start     # starts backend + web console in the background
+./host.sh status    # shows whether each part is running
+./host.sh stop      # stops both
+./host.sh restart   # stop then start
+```
+
+Then open <https://localhost:5174> (same cert warning as above). Logs land in
+`logs/backend.log` and `logs/web.log` if you ever need to look.
+
+Prefer two terminals instead? That works too:
 
 ```bash
 cd backend/node && npm install && node src/index.js   # terminal 1
 cd frontend/web && npm install && npm run dev         # terminal 2
 ```
-
-Then open <https://localhost:5174> (same cert warning as above).
